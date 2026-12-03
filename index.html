@@ -25,30 +25,50 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 1px 3px 0 rgb(15 23 42 / 0.05), 0 1px 2px -1px rgb(15 23 42 / 0.05)',
+            'elevated': '0 10px 25px -5px rgb(15 23 42 / 0.08), 0 4px 10px -6px rgb(15 23 42 / 0.05)',
+          }
+        }
+      }
+    };
+  </script>
   <style>
     html, body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       background-color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
       max-width: 100%;
       min-height: 100dvh;
+      overflow-x: clip;
     }
     .safe-top {
       padding-top: env(safe-area-inset-top, 0px);
     }
     .safe-bottom {
-      padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+      padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px));
     }
     .custom-scrollbar::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     .custom-scrollbar::-webkit-scrollbar-track {
       background: #f1f5f9;
+      border-radius: 9999px;
     }
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -77,38 +97,44 @@
       text-justify: inter-word;
       hyphens: auto;
     }
+    /* Highlight tab aktif mobile secara konsisten */
+    .mnav-active {
+      color: #2563eb !important;
+      background-color: #eff6ff !important;
+      box-shadow: inset 0 0 0 1px #bfdbfe;
+    }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col">
+<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col bg-slate-50">
 
   <!-- Top Navigation Bar (sticky top-0 z-30 sesuai panduan agar tidak ikut tergulir) -->
-  <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30 shadow-2xs w-full safe-top">
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 shadow-card w-full safe-top">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 min-w-0">
-      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0" onclick="switchTab('study')">
-        <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-md shadow-blue-500/20 shrink-0 object-cover" />
+      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0 group" onclick="switchTab('study')">
+        <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm ring-1 ring-slate-200/80 shrink-0 object-cover transition-transform group-active:scale-95" />
         <div class="min-w-0">
           <div class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent truncate">
             Pejuang NIP
           </div>
-          <div class="text-[9px] sm:text-[10px] text-slate-400 font-semibold tracking-wide truncate">MODUL & BANK SOAL SKD</div>
+          <div class="text-[9px] sm:text-[10px] text-slate-400 font-semibold tracking-wider truncate">WEB APP &amp; SIMULASI SKD</div>
         </div>
       </div>
 
       <!-- Desktop Main Navigation Tabs -->
       <nav class="hidden md:flex items-center space-x-1 text-sm font-semibold shrink-0">
-        <button id="nav-study" onclick="switchTab('study')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-blue-600 bg-blue-50">
+        <button id="nav-study" onclick="switchTab('study')" class="px-3.5 py-2 rounded-xl transition-all flex items-center space-x-2 text-blue-600 bg-blue-50">
           <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-          <span>Kursus & Modul</span>
+          <span>Kursus &amp; Modul</span>
         </button>
-        <button id="nav-sim" onclick="switchTab('sim')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-sim" onclick="switchTab('sim')" class="px-3.5 py-2 rounded-xl transition-all flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="monitor" class="w-4 h-4"></i>
           <span>Simulasi CAT</span>
         </button>
-        <button id="nav-quiz" onclick="switchTab('quiz')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-quiz" onclick="switchTab('quiz')" class="px-3.5 py-2 rounded-xl transition-all flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="zap" class="w-4 h-4"></i>
           <span>Drill Kilat</span>
         </button>
-        <button id="nav-tips" onclick="switchTab('tips')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-tips" onclick="switchTab('tips')" class="px-3.5 py-2 rounded-xl transition-all flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
           <span>Tips Lulus</span>
         </button>
@@ -116,14 +142,14 @@
 
       <!-- Quick Audio / PWA Install / Action (Compact & Safe on Mobile) -->
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-        <button id="btnInstall" onclick="installApp()" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center space-x-1" title="Pasang Web App Pejuang NIP di HP">
+        <button id="btnInstall" onclick="installApp()" class="bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-xl transition flex items-center space-x-1" title="Pasang Web App Pejuang NIP di HP">
           <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
           <span class="hidden sm:inline">Install App</span>
         </button>
-        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 sm:p-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" title="Toggle Suara Responsif">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 transition" title="Toggle Suara Responsif">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg shadow-sm shadow-blue-500/20 transition flex items-center space-x-1">
+        <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-sm shadow-blue-600/20 transition flex items-center space-x-1">
           <i data-lucide="play" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           <span>Mulai CAT</span>
         </button>
@@ -131,20 +157,20 @@
     </div>
 
     <!-- Mobile Tab Bar (Dilengkapi safe-bottom agar aman di HP dengan gesture bar) -->
-    <div class="md:hidden grid grid-cols-4 border-t border-slate-200 bg-white px-1 py-1 safe-bottom text-[11px] font-bold text-slate-600">
-      <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center text-blue-600 bg-blue-50/80 min-w-0">
+    <div class="md:hidden grid grid-cols-4 gap-1 border-t border-slate-100 bg-white/95 px-2 py-1.5 safe-bottom text-[11px] font-bold text-slate-600">
+      <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center mnav-active min-w-0 transition-colors">
         <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Modul</span>
       </button>
-      <button id="mnav-sim" onclick="switchTab('sim')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+      <button id="mnav-sim" onclick="switchTab('sim')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center hover:bg-slate-50 min-w-0 transition-colors">
         <i data-lucide="monitor" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">CAT</span>
       </button>
-      <button id="mnav-quiz" onclick="switchTab('quiz')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+      <button id="mnav-quiz" onclick="switchTab('quiz')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center hover:bg-slate-50 min-w-0 transition-colors">
         <i data-lucide="zap" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Drill</span>
       </button>
-      <button id="mnav-tips" onclick="switchTab('tips')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+      <button id="mnav-tips" onclick="switchTab('tips')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center hover:bg-slate-50 min-w-0 transition-colors">
         <i data-lucide="compass" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Tips</span>
       </button>
@@ -158,28 +184,24 @@
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6">
 
     <!-- TAB 1: KURSUS & RANGKUMAN MATERI (COURSE LMS SYSTEM) -->
-    <section id="tab-study-content" class="block space-y-5 sm:space-y-6 min-w-0">
+    <section id="tab-study-content" class="block space-y-4 sm:space-y-6 min-w-0">
       
-      <!-- Hero Banner Pejuang NIP (Teks rata kiri-kanan) -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-xl relative overflow-hidden">
-        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="max-w-3xl relative z-10 space-y-2.5 sm:space-y-3">
-      <!-- Hero Banner Pejuang NIP (Badge "Kurikulum Terpadu" dihapus, teks rata kiri-kanan) -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-xl relative overflow-hidden">
-        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="max-w-3xl relative z-10 space-y-2.5 sm:space-y-3">
+      <!-- Hero Banner Pejuang NIP (Teks rata kiri-kanan, tampilan bersih & progresif) -->
+      <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-elevated relative overflow-hidden border border-slate-800/80">
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-3xl relative z-10 space-y-3">
           <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-            Akademi Belajar Mandiri: Materi Ringkas & Bahasa Mudah Dipahami
+            Akademi Belajar Mandiri: Materi Ringkas &amp; Bahasa Mudah Dipahami
           </h1>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed text-justify">
             Materi hasil ekstraksi dan sintesis buku resmi CPNS: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 45, Bhinneka Tunggal Ika, NKRI), Anti-Radikalisme, Penalaran Verbal/Numerik/Figural, hingga Mindset Skor 5 TKP. Pelajari bab materi secara mendalam dan uji pemahaman langsung di kuis checkpoint!
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
-            <div class="flex items-center space-x-1.5 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">
+            <div class="flex items-center space-x-1.5 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-400/20 font-medium">
               <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
-              <span id="course-progress-label">Progres Belajar: 0 Modul Selesai</span>
+              <span id="course-progress-label">Progres Belajar: 0/10 Modul Selesai (0%)</span>
             </div>
-            <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-1.5 rounded-lg transition text-xs flex items-center space-x-1.5">
+            <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold px-4 py-1.5 rounded-xl transition text-xs flex items-center space-x-1.5 shadow-sm">
               <i data-lucide="play" class="w-3.5 h-3.5"></i>
               <span>Uji Kemampuan di Try Out</span>
             </button>
@@ -188,30 +210,30 @@
       </div>
 
       <!-- Mobile Quick Toggle Bar for Daftar Modul (Mencegah daftar panjang menutupi/mendorong pelajaran jauh ke bawah di HP) -->
-      <div class="lg:hidden bg-white border border-slate-200 rounded-2xl p-3 shadow-2xs flex items-center justify-between gap-2">
+      <div class="lg:hidden bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-card flex items-center justify-between gap-3">
         <div class="min-w-0">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Silabus Pelajaran</div>
+          <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600">Modul Aktif</div>
           <div id="mobile-active-lesson-preview" class="text-xs font-bold text-slate-800 truncate">Modul 1: Nasionalisme</div>
         </div>
-        <button id="btn-toggle-mobile-syllabus" onclick="toggleMobileSyllabus()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center space-x-1.5">
+        <button id="btn-toggle-mobile-syllabus" onclick="toggleMobileSyllabus()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs">
           <i id="mobile-syllabus-icon" data-lucide="list-filter" class="w-3.5 h-3.5"></i>
           <span id="mobile-syllabus-btn-text">Daftar Modul</span>
         </button>
       </div>
 
-      <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER (Tanpa sticky tinggi di mobile agar area baca leluasa) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start min-w-0">
+      <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start min-w-0">
         
         <!-- Left: Course Navigation Silabus (Collapsible on Mobile, Sticky Sidebar on Desktop) -->
-        <div id="syllabus-panel" class="hidden lg:block lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs lg:sticky lg:top-20 min-w-0">
+        <div id="syllabus-panel" class="hidden lg:block lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-4 shadow-card lg:sticky lg:top-20 min-w-0">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 class="font-extrabold text-slate-900 text-sm flex items-center space-x-1.5">
               <i data-lucide="list-ordered" class="w-4 h-4 text-blue-600"></i>
               <span>Daftar Modul Kursus</span>
             </h3>
             <div class="flex items-center space-x-2">
-              <span class="text-[11px] font-bold text-slate-400" id="syllabus-count">0 Bab</span>
-              <button onclick="toggleMobileSyllabus(false)" class="lg:hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" title="Tutup Daftar Modul">
+              <span class="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full" id="syllabus-count">0 Bab</span>
+              <button onclick="toggleMobileSyllabus(false)" class="lg:hidden p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100" title="Tutup Daftar Modul">
                 <i data-lucide="x" class="w-4 h-4"></i>
               </button>
             </div>
@@ -219,19 +241,19 @@
 
           <!-- Course Filter by Category -->
           <div class="flex gap-1.5 mb-3 overflow-x-auto no-scrollbar pb-1 text-[11px] font-bold">
-            <button onclick="filterCourseCategory('all', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-blue-600 text-white shrink-0">Semua</button>
-            <button onclick="filterCourseCategory('TWK', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TWK</button>
-            <button onclick="filterCourseCategory('TIU', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TIU</button>
-            <button onclick="filterCourseCategory('TKP', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TKP</button>
+            <button onclick="filterCourseCategory('all', this)" class="course-filter-btn px-3 py-1.5 rounded-xl bg-blue-600 text-white shrink-0 transition">Semua</button>
+            <button onclick="filterCourseCategory('TWK', this)" class="course-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0 transition">TWK</button>
+            <button onclick="filterCourseCategory('TIU', this)" class="course-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0 transition">TIU</button>
+            <button onclick="filterCourseCategory('TKP', this)" class="course-filter-btn px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0 transition">TKP</button>
           </div>
 
           <!-- Search in Course -->
           <div class="relative mb-3">
             <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-3 text-slate-400"></i>
-            <input type="text" id="courseSearchInput" onkeyup="searchCourseLessons(this.value)" placeholder="Cari materi, pasal, rumus..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:outline-blue-500">
+            <input type="text" id="courseSearchInput" onkeyup="searchCourseLessons(this.value)" placeholder="Cari materi, pasal, rumus..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50/90 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
           </div>
 
-          <!-- Lesson List Group (Tinggi terkontrol agar tidak memakan ruang berlebih) -->
+          <!-- Lesson List Group -->
           <div id="course-lesson-list" class="space-y-1.5 max-h-64 lg:max-h-[540px] overflow-y-auto custom-scrollbar pr-1">
             <!-- Dynamically populated via JS -->
           </div>
@@ -239,13 +261,13 @@
 
         <!-- Right: Lesson Content Viewer (8 Cols) -->
         <div id="lesson-viewer-card" class="lg:col-span-8 space-y-6 min-w-0">
-          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs min-w-0">
+          <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 lg:p-8 shadow-card min-w-0">
             
             <!-- Lesson Header -->
             <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 border-b border-slate-100 mb-5 sm:mb-6">
-              <div class="space-y-1 min-w-0">
+              <div class="space-y-1.5 min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span id="lesson-category-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-blue-100 text-blue-800 uppercase">TWK</span>
+                  <span id="lesson-category-badge" class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-blue-100 text-blue-800 uppercase">TWK</span>
                   <span id="lesson-read-time" class="text-xs text-slate-400 font-medium flex items-center space-x-1">
                     <i data-lucide="clock" class="w-3 h-3"></i>
                     <span>7 menit baca</span>
@@ -255,7 +277,7 @@
                   Memuat Modul Pembelajaran...
                 </h2>
               </div>
-              <button id="btn-mark-complete" onclick="toggleLessonComplete()" class="self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center space-x-1.5">
+              <button id="btn-mark-complete" onclick="toggleLessonComplete()" class="self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 transition flex items-center space-x-1.5">
                 <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span id="btn-complete-text">Tandai Selesai</span>
               </button>
@@ -267,8 +289,8 @@
             </div>
 
             <!-- Checkpoint Mini Quiz for this Lesson -->
-            <div class="mt-7 pt-6 border-t border-slate-200">
-              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+            <div class="mt-7 pt-6 border-t border-slate-200/80">
+              <div class="bg-slate-50/90 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-1">
                   <span class="text-xs font-extrabold text-indigo-700 flex items-center space-x-1.5 uppercase tracking-wide">
                     <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
@@ -287,12 +309,12 @@
             </div>
 
             <!-- Bottom Lesson Navigation (Prev & Next Lesson) -->
-            <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center space-x-1">
+            <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-2.5">
+              <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center space-x-1.5">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5 shrink-0"></i>
                 <span>Sebelumnya</span>
               </button>
-              <button id="btn-next-lesson" onclick="navigateLesson(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center space-x-1">
+              <button id="btn-next-lesson" onclick="navigateLesson(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs">
                 <span>Selanjutnya</span>
                 <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
               </button>
@@ -306,44 +328,44 @@
     </section>
 
     <!-- TAB 2: SIMULASI TRY OUT CAT RESMI -->
-    <section id="tab-sim-content" class="hidden space-y-5 sm:space-y-6 min-w-0">
+    <section id="tab-sim-content" class="hidden space-y-4 sm:space-y-6 min-w-0">
       
       <!-- LOBBY / PRE-START MODAL OR VIEW -->
-      <div id="sim-lobby" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 text-center max-w-2xl mx-auto shadow-xs">
-        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+      <div id="sim-lobby" class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-10 text-center max-w-2xl mx-auto shadow-card">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 border border-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <i data-lucide="laptop" class="w-7 h-7 sm:w-8 sm:h-8"></i>
         </div>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Simulasi Try Out CAT Pejuang NIP</h2>
-        <p class="text-slate-500 text-xs sm:text-sm mb-6 leading-relaxed text-justify">
-          Sistem ujian realistis berstandar CAT BKN (PermenPAN-RB No. 27/2021 & kisi-kisi resmi). Setiap kali Anda menekan mulai, <strong>soal akan diacak dan dirotasi secara otomatis</strong> dari ratusan bank soal PDF agar tidak monoton.
+        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed text-justify">
+          Sistem ujian realistis berstandar CAT BKN (PermenPAN-RB &amp; kisi-kisi resmi). Setiap kali Anda menekan mulai, <strong>soal akan diacak dan dirotasi secara otomatis</strong> dari bank soal agar variasi latihan selalu segar.
           <br><br>
-          <strong>Ketentuan Skor & Passing Grade:</strong>
+          <strong>Ketentuan Skor &amp; Passing Grade:</strong>
           <br>• TWK: Benar +5, Salah 0 (Passing Grade: 65)
           <br>• TIU: Benar +5, Salah 0 (Passing Grade: 80)
           <br>• TKP: Skala Bobot 1 sampai 5 (Passing Grade: 166)
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6 text-left">
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Standar Ujian</div>
-            <div class="text-sm font-bold text-slate-800">110 Soal Resmi</div>
+            <div class="text-sm font-bold text-slate-800 mt-0.5">110 Soal Resmi</div>
           </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Alokasi Waktu</div>
-            <div class="text-sm font-bold text-slate-800">100 Menit</div>
+            <div class="text-sm font-bold text-slate-800 mt-0.5">100 Menit</div>
           </div>
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Komposisi Soal</div>
-            <div class="text-sm font-bold text-blue-600">30 TWK | 35 TIU | 45 TKP</div>
+            <div class="text-sm font-bold text-blue-600 mt-0.5">30 TWK | 35 TIU | 45 TKP</div>
           </div>
         </div>
 
         <div class="flex flex-col sm:flex-row justify-center gap-3">
-          <button onclick="startTryOut('full')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+          <button onclick="startTryOut('full')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold px-6 py-3.5 rounded-xl shadow-md shadow-blue-600/20 transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
             <i data-lucide="play-circle" class="w-5 h-5 shrink-0"></i>
             <span>Try Out Lengkap (110 Soal - 100 Menit)</span>
           </button>
-          <button onclick="startTryOut('short')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3.5 rounded-xl transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+          <button onclick="startTryOut('short')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 font-semibold px-5 py-3.5 rounded-xl transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
             <i data-lucide="zap" class="w-5 h-5 shrink-0"></i>
             <span>Try Out Kilat (30 Soal - 27 Menit)</span>
           </button>
@@ -351,10 +373,10 @@
       </div>
 
       <!-- ACTIVE CAT INTERFACE (BKN Realism & Mobile-First Ergonomics) -->
-      <div id="sim-exam-screen" class="hidden space-y-4 min-w-0">
+      <div id="sim-exam-screen" class="hidden space-y-3.5 sm:space-y-4 min-w-0">
         
-        <!-- CAT Top Bar: Timer & Status -->
-        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+        <!-- CAT Sticky Status & Timer Bar di bawah header utama agar waktu selalu terlihat di HP -->
+        <div class="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 sticky top-[6.5rem] md:top-[4.5rem] z-20 flex flex-wrap items-center justify-between gap-2.5 shadow-card">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <div class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-[11px] uppercase" id="cat-subtest-badge">
               TWK - Tes Wawasan Kebangsaan
@@ -364,11 +386,11 @@
 
           <!-- Countdown Timer & Finish Action -->
           <div class="flex items-center gap-2 shrink-0">
-            <div class="flex items-center space-x-1.5 text-slate-700 font-bold bg-slate-100 px-2.5 py-1.5 rounded-lg">
+            <div class="flex items-center space-x-1.5 text-slate-700 font-bold bg-slate-100 px-2.5 py-1.5 rounded-xl transition-colors">
               <i data-lucide="clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
               <span id="cat-timer" class="font-mono text-sm sm:text-base tracking-wider text-slate-900">100:00</span>
             </div>
-            <button onclick="finishExamConfirmation()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3 py-2 rounded-lg transition shadow-2xs flex items-center space-x-1">
+            <button onclick="finishExamConfirmation()" class="bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-semibold text-xs px-3 py-2 rounded-xl transition shadow-2xs flex items-center space-x-1">
               <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
               <span>Selesai</span>
             </button>
@@ -376,23 +398,23 @@
         </div>
 
         <!-- Mobile Collapsible Drawer Toggle for Palet Nomor Soal -->
-        <div class="lg:hidden bg-white border border-slate-200 rounded-xl p-3 shadow-2xs flex items-center justify-between gap-2">
+        <div class="lg:hidden bg-white border border-slate-200/90 rounded-2xl p-3 shadow-card flex items-center justify-between gap-2">
           <div class="flex items-center space-x-2 min-w-0">
             <i data-lucide="grid" class="w-4 h-4 text-blue-600 shrink-0"></i>
             <span class="text-xs font-bold text-slate-800 truncate">Palet Nomor Soal</span>
             <span id="mobile-answered-counter" class="text-[11px] font-semibold text-slate-500 shrink-0">(0/110)</span>
           </div>
-          <button id="btn-toggle-palette" onclick="toggleMobilePalette()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center space-x-1 shrink-0">
+          <button id="btn-toggle-palette" onclick="toggleMobilePalette()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-800 text-xs font-bold transition flex items-center space-x-1 shrink-0">
             <span id="toggle-palette-label">Buka Nomor</span>
             <i id="toggle-palette-icon" data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
         <!-- Grid Layout: Question on Left, Numbers Navigation on Right -->
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-6 items-start min-w-0">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 items-start min-w-0">
 
           <!-- Left Main Question Card (3 Cols) -->
-          <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs flex flex-col justify-between min-h-[420px] min-w-0">
+          <div class="lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 lg:p-8 shadow-card flex flex-col justify-between min-h-[420px] min-w-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                 <span class="text-xs font-bold text-slate-400 tracking-wider uppercase" id="cat-question-header">Nomor 1</span>
@@ -412,12 +434,12 @@
 
             <!-- Bottom Actions: Prev, Ragu-ragu, Next (Selalu jelas & mudah disentuh di layar HP) -->
             <div class="pt-6 mt-6 border-t border-slate-100 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
-              <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold text-xs transition flex items-center justify-center space-x-1">
+              <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 active:scale-95 font-semibold text-xs transition flex items-center justify-center space-x-1">
                 <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
                 <span>Sebelumnya</span>
               </button>
 
-              <button id="btn-next-question" onclick="navigateQuestion(1)" class="px-4 sm:px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition flex items-center justify-center space-x-1 sm:order-3">
+              <button id="btn-next-question" onclick="navigateQuestion(1)" class="px-4 sm:px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs shadow-sm shadow-blue-600/20 transition flex items-center justify-center space-x-1 sm:order-3">
                 <span>Selanjutnya</span>
                 <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
               </button>
@@ -429,8 +451,8 @@
             </div>
           </div>
 
-          <!-- Right Sidebar: Number Palette (Collapsible on Mobile, Always Visible on Desktop) -->
-          <div id="cat-palette-panel" class="hidden lg:block bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs min-w-0">
+          <!-- Right Sidebar: Number Palette (Collapsible on Mobile, Sticky on Desktop) -->
+          <div id="cat-palette-panel" class="hidden lg:block bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-card lg:sticky lg:top-36 min-w-0">
             <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center justify-between">
               <span>Nomor Soal</span>
               <span id="answered-counter" class="text-xs font-normal text-slate-500">0/110 Terjawab</span>
@@ -458,7 +480,7 @@
             </div>
 
             <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
-              <button onclick="finishExamConfirmation()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs transition">
+              <button onclick="finishExamConfirmation()" class="w-full bg-slate-800 hover:bg-slate-900 active:scale-95 text-white font-bold py-2.5 rounded-xl text-xs transition">
                 Kumpulkan Lembar Ujian
               </button>
             </div>
@@ -468,10 +490,10 @@
       </div>
 
       <!-- RESULTS & COMPREHENSIVE DISCUSSION SCREEN -->
-      <div id="sim-result-screen" class="hidden space-y-6 sm:space-y-8 min-w-0">
+      <div id="sim-result-screen" class="hidden space-y-5 sm:space-y-7 min-w-0">
         
         <!-- Score Card Banner -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-8 shadow-card">
           <div class="text-center max-w-xl mx-auto space-y-3">
             <div id="passing-status-badge" class="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase">
               <!-- Injected by JS -->
@@ -484,7 +506,7 @@
 
           <!-- Breakdown per subtes -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 sm:mt-8">
-            <div class="p-4 rounded-xl border border-slate-100 bg-slate-50" id="card-score-twk">
+            <div class="p-4 rounded-xl border border-slate-200/70 bg-slate-50" id="card-score-twk">
               <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="font-bold">TWK</span>
                 <span id="twk-pg-target">Passing Grade: 65</span>
@@ -493,7 +515,7 @@
               <div class="text-xs mt-1" id="twk-status-label">-</div>
             </div>
 
-            <div class="p-4 rounded-xl border border-slate-100 bg-slate-50" id="card-score-tiu">
+            <div class="p-4 rounded-xl border border-slate-200/70 bg-slate-50" id="card-score-tiu">
               <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="font-bold">TIU</span>
                 <span id="tiu-pg-target">Passing Grade: 80</span>
@@ -502,7 +524,7 @@
               <div class="text-xs mt-1" id="tiu-status-label">-</div>
             </div>
 
-            <div class="p-4 rounded-xl border border-slate-100 bg-slate-50" id="card-score-tkp">
+            <div class="p-4 rounded-xl border border-slate-200/70 bg-slate-50" id="card-score-tkp">
               <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="font-bold">TKP</span>
                 <span id="tkp-pg-target">Passing Grade: 166</span>
@@ -513,11 +535,11 @@
           </div>
 
           <div class="mt-6 flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3">
-            <button onclick="restartExam()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center space-x-2">
+            <button onclick="restartExam()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-bold text-xs shadow-sm transition flex items-center justify-center space-x-2">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               <span>Coba Paket Acak Baru</span>
             </button>
-            <button onclick="scrollToId('discussion-section')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition flex items-center justify-center space-x-2">
+            <button onclick="scrollToId('discussion-section')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 active:scale-95 transition flex items-center justify-center space-x-2">
               <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i>
               <span>Lihat Pembahasan Lengkap</span>
             </button>
@@ -525,14 +547,14 @@
         </div>
 
         <!-- Section: Pembahasan Detail Soal -->
-        <div id="discussion-section" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm min-w-0">
+        <div id="discussion-section" class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-8 shadow-card min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 mb-6 gap-3">
             <div>
-              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Kunci Jawaban & Pembahasan Mendalam</h3>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Kunci Jawaban &amp; Pembahasan Mendalam</h3>
               <p class="text-xs text-slate-500">Evaluasi setiap butir soal untuk memahami konsep dan trik pengerjaan cepat</p>
             </div>
             <div class="flex items-center">
-              <select id="discussionFilter" onchange="filterDiscussion(this.value)" class="w-full sm:w-auto text-xs border border-slate-200 rounded-lg p-2 font-medium bg-slate-50">
+              <select id="discussionFilter" onchange="filterDiscussion(this.value)" class="w-full sm:w-auto text-xs border border-slate-200 rounded-xl px-3 py-2 font-semibold bg-slate-50 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/30">
                 <option value="all">Semua Soal</option>
                 <option value="wrong">Soal Salah / Belum Terjawab</option>
                 <option value="twk">Hanya TWK</option>
@@ -543,7 +565,7 @@
           </div>
 
           <!-- Dynamic Discussion List -->
-          <div id="discussion-list" class="space-y-4 sm:space-y-6">
+          <div id="discussion-list" class="space-y-4 sm:space-y-5">
             <!-- Injected by JS -->
           </div>
         </div>
@@ -553,28 +575,28 @@
     </section>
 
     <!-- TAB 3: BANK SOAL DRILL KILAT -->
-    <section id="tab-quiz-content" class="hidden space-y-6 min-w-0">
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs min-w-0">
-        <div class="max-w-3xl">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
-          <p class="text-xs text-slate-500 mb-4 leading-relaxed text-justify">
-            Pilih topik spesifik yang ingin dilatih. Seluruh soal diambil lengkap dari 4 PDF panduan resmi dengan pembahasan jelas dan mudah dipahami. Soal akan <strong>diacak terus-menerus setiap kali tombol kategori diklik</strong>.
+    <section id="tab-quiz-content" class="hidden space-y-5 min-w-0">
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 shadow-card min-w-0">
+        <div class="max-w-4xl">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4 leading-relaxed text-justify">
+            Pilih topik spesifik yang ingin dilatih dengan pembahasan ringkas dan mudah dipahami. Soal akan <strong>diacak terus-menerus setiap kali kategori dipilih</strong> agar latihan tetap menantang.
           </p>
-          <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
-            <button data-cat="all" onclick="setDrillCategory('all', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Semua Kategori</button>
-            <button data-cat="pancasila" onclick="setDrillCategory('pancasila', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pancasila & Butir P4</button>
-            <button data-cat="uud" onclick="setDrillCategory('uud', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">UUD 1945 & Konstitusi</button>
-            <button data-cat="tatanegara" onclick="setDrillCategory('tatanegara', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tata Negara & Otda</button>
-            <button data-cat="sejarah" onclick="setDrillCategory('sejarah', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Sejarah & Bela Negara</button>
-            <button data-cat="kebijakan" onclick="setDrillCategory('kebijakan', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Kebijakan Moneter & Fiskal</button>
-            <button data-cat="verbal" onclick="setDrillCategory('verbal', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Verbal</button>
-            <button data-cat="tiu" onclick="setDrillCategory('tiu', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Numerik & Logika</button>
-            <button data-cat="tkp" onclick="setDrillCategory('tkp', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP & Anti-Radikalisme</button>
+          <div class="flex gap-1.5 sm:gap-2 mb-5 sm:mb-6 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
+            <button data-cat="all" onclick="setDrillCategory('all', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 transition">Semua Kategori</button>
+            <button data-cat="pancasila" onclick="setDrillCategory('pancasila', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Pancasila &amp; Butir P4</button>
+            <button data-cat="uud" onclick="setDrillCategory('uud', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">UUD 1945 &amp; Konstitusi</button>
+            <button data-cat="tatanegara" onclick="setDrillCategory('tatanegara', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Tata Negara &amp; Otda</button>
+            <button data-cat="sejarah" onclick="setDrillCategory('sejarah', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Sejarah &amp; Bela Negara</button>
+            <button data-cat="kebijakan" onclick="setDrillCategory('kebijakan', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Kebijakan Moneter &amp; Fiskal</button>
+            <button data-cat="verbal" onclick="setDrillCategory('verbal', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TIU Verbal</button>
+            <button data-cat="tiu" onclick="setDrillCategory('tiu', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TIU Numerik &amp; Logika</button>
+            <button data-cat="tkp" onclick="setDrillCategory('tkp', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TKP &amp; Anti-Radikalisme</button>
           </div>
         </div>
 
         <!-- Drill Practice Container -->
-        <div id="drill-container" class="border border-slate-100 bg-slate-50/70 rounded-2xl p-4 sm:p-6 min-w-0">
+        <div id="drill-container" class="border border-slate-200/70 bg-slate-50/80 rounded-2xl p-4 sm:p-6 min-w-0">
           <div id="drill-question-box" class="space-y-4">
             <!-- Injected via JS -->
           </div>
@@ -583,24 +605,24 @@
     </section>
 
     <!-- TAB 4: TIPS & STRATEGI PEJUANG NIP -->
-    <section id="tab-tips-content" class="hidden space-y-6 min-w-0">
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs min-w-0">
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3 flex items-center space-x-2">
+    <section id="tab-tips-content" class="hidden space-y-5 min-w-0">
+      <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-8 shadow-card min-w-0">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 flex items-center space-x-2">
           <i data-lucide="compass" class="w-5 h-5 text-indigo-600 shrink-0"></i>
-          <span>Strategi & Tip Praktis Menembus Seleksi CPNS (Pejuang NIP)</span>
+          <span>Strategi &amp; Tip Praktis Menembus Seleksi CPNS (Pejuang NIP)</span>
         </h2>
         <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed text-justify">
-          Disarikan langsung dari buku panduan resmi BKN, E-Book BTW Bimbel CPNS 2020, Media Eduka 2021, dan Super Diktat Grasindo.
+          Panduan praktis manajemen waktu, persiapan mental, pola soal per subtes, serta cara memasang web app progresif Pejuang NIP di HP.
         </p>
 
         <!-- Panduan Pasang Aplikasi di HP (Android & iPhone) -->
-        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50/90 to-indigo-50/90 border border-blue-200/80">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2.5">
             <h4 class="font-bold text-blue-950 text-sm flex items-center space-x-2">
               <i data-lucide="smartphone" class="w-4 h-4 text-blue-600 shrink-0"></i>
-              <span>Cara Install Aplikasi Pejuang NIP di HP</span>
+              <span>Cara Install Web App Pejuang NIP di HP</span>
             </h4>
-            <button onclick="installApp()" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5">
+            <button onclick="installApp()" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5 shadow-2xs">
               <i data-lucide="download" class="w-3.5 h-3.5"></i>
               <span>Pasang Sekarang</span>
             </button>
@@ -617,11 +639,11 @@
             <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
               <h4 class="font-bold text-blue-900 text-sm flex items-center space-x-2 mb-2">
                 <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-600 shrink-0"></i>
-                <span>1. Persiapan Fisik & Mental H-1 Ujian</span>
+                <span>1. Persiapan Fisik &amp; Mental H-1 Ujian</span>
               </h4>
               <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed prose-justified">
                 <li><strong>Istirahat yang Cukup:</strong> Satu hari sebelum ujian, hentikan belajar larut malam (SKS tidak efektif untuk SKD). Tubuh dan memori harus segar.</li>
-                <li><strong>Hindari Minum Obat & Kafein Berlebih:</strong> Cegah debar jantung atau rasa mengantuk tiba-tiba yang membuyarkan fokus CAT.</li>
+                <li><strong>Hindari Minum Obat &amp; Kafein Berlebih:</strong> Cegah debar jantung atau rasa mengantuk tiba-tiba yang membuyarkan fokus CAT.</li>
                 <li><strong>Orientasi Lokasi Ujian:</strong> Cek lokasi tes 1-2 hari sebelumnya untuk memperkirakan rute perjalanan dan menghindari keterlambatan.</li>
                 <li><strong>Datang 45 Menit Lebih Awal:</strong> Memberikan waktu adaptasi suhu ruangan, ketenangan mental, dan registrasi PIN peserta.</li>
               </ul>
@@ -673,6 +695,14 @@
     </section>
 
   </main>
+
+  <!-- Footer Ringkas Web App -->
+  <footer class="border-t border-slate-200/80 bg-white py-3.5 px-4 text-center text-[11px] text-slate-400 safe-bottom">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+      <span>Pejuang NIP • Web App Belajar Mandiri &amp; Simulasi CAT</span>
+      <span>Tampilan responsif &amp; siap dipasang ke layar utama HP</span>
+    </div>
+  </footer>
 
   <!-- MODAL KONFIRMASI SELESAI UJIAN (Z-index 50) -->
   <div id="modalConfirm" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
