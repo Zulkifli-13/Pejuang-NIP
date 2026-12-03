@@ -586,11 +586,9 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed text-justify">
               Pilih kategori soal dari dropdown untuk mengacak paket latihan secara otomatis, pantau jumlah benar dan salah, atau tekan reset untuk mengulang dari awal.
             </p>
-          </div>
-
-          <!-- Bar Kontrol Drill: Urutan Kategori -> Reset -> Benar/Salah (Proporsional & Rapi di HP dan Desktop) -->
+          <!-- Bar Kontrol Drill: Dropdown di atas penuh di HP, Reset + Benar/Salah sejajar di bawahnya -->
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 w-full min-w-0">
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0 flex-1">
               <div class="w-full sm:w-56 md:w-64 min-w-0">
                 <label for="drillCategorySelect" class="sr-only">Pilih Kategori Drill</label>
                 <select id="drillCategorySelect" onchange="setDrillCategory(this.value)" class="w-full h-10 text-xs font-bold border border-slate-300 rounded-xl px-3 bg-white text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition truncate">
@@ -606,22 +604,24 @@
                 </select>
               </div>
 
-              <button onclick="resetDrillSession()" class="h-10 px-3.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center justify-center space-x-1.5 shrink-0" title="Reset hitungan benar/salah dan acak ulang drill">
-                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
-                <span>Reset</span>
-              </button>
-            </div>
+              <div class="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto min-w-0">
+                <button onclick="resetDrillSession()" class="h-10 px-3.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center justify-center space-x-1.5 shrink-0" title="Reset hitungan benar/salah dan acak ulang drill">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Reset</span>
+                </button>
 
-            <div class="h-10 flex items-center justify-center sm:justify-start space-x-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 text-xs font-extrabold shrink-0">
-              <span class="text-emerald-700 flex items-center space-x-1" title="Jumlah Benar">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
-                <span id="drill-correct-count">0</span>
-              </span>
-              <span class="text-slate-300">|</span>
-              <span class="text-red-600 flex items-center space-x-1" title="Jumlah Salah">
-                <i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0"></i>
-                <span id="drill-wrong-count">0</span>
-              </span>
+                <div class="h-10 flex items-center justify-center space-x-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 text-xs font-extrabold shrink-0">
+                  <span class="text-emerald-700 flex items-center space-x-1" title="Jumlah Benar">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span id="drill-correct-count">0</span>
+                  </span>
+                  <span class="text-slate-300">|</span>
+                  <span class="text-red-600 flex items-center space-x-1" title="Jumlah Salah">
+                    <i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span id="drill-wrong-count">0</span>
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -3015,26 +3015,40 @@
       qText.textContent = lesson.quiz.q;
       lesson.quiz.options.forEach((opt, optIdx) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = "checkpoint-opt text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 transition flex items-center justify-between gap-2 min-w-0";
         btn.innerHTML = `<span class="break-words">${opt}</span><span class="text-slate-400 font-bold shrink-0">Pilih</span>`;
-        btn.onclick = () => checkCheckpointAnswer(optIdx, lesson.quiz);
+        btn.onclick = () => checkCheckpointAnswer(optIdx, lesson.quiz, lesson.id);
         optContainer.appendChild(btn);
       });
     }
 
-    function checkCheckpointAnswer(chosenIdx, quizData) {
+    function checkCheckpointAnswer(chosenIdx, quizData, lessonId = null) {
+      const activeLesson = COURSE_LESSONS[currentLessonIdx];
+      const targetId = lessonId || (activeLesson && activeLesson.id);
+      if (targetId && window.__checkpointAnswered?.[targetId]) return;
+
+      if (targetId) {
+        window.__checkpointAnswered = window.__checkpointAnswered || {};
+        window.__checkpointAnswered[targetId] = chosenIdx;
+      }
+
       const feedback = document.getElementById('checkpoint-feedback');
       feedback.classList.remove('hidden');
 
       const allBtns = document.querySelectorAll('.checkpoint-opt');
       allBtns.forEach((b, i) => {
-        b.classList.add('pointer-events-none');
+        b.disabled = true;
+        b.classList.add('pointer-events-none', 'cursor-not-allowed');
+        b.onclick = null;
         if (i === quizData.correct) {
-          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-900 transition flex items-center justify-between gap-2";
+          b.className = "checkpoint-opt pointer-events-none cursor-not-allowed text-left p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-900 transition flex items-center justify-between gap-2";
           b.innerHTML = `<span class="break-words">${quizData.options[i]}</span><span class="text-emerald-700 font-bold shrink-0">✓ Benar</span>`;
         } else if (i === chosenIdx) {
-          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-red-400 bg-red-50 text-xs font-bold text-red-900 transition flex items-center justify-between gap-2";
+          b.className = "checkpoint-opt pointer-events-none cursor-not-allowed text-left p-3 rounded-xl border border-red-400 bg-red-50 text-xs font-bold text-red-900 transition flex items-center justify-between gap-2";
           b.innerHTML = `<span class="break-words">${quizData.options[i]}</span><span class="text-red-600 font-bold shrink-0">✗ Pilihan Anda</span>`;
+        } else {
+          b.classList.add('opacity-60');
         }
       });
 
@@ -3044,7 +3058,7 @@
         feedback.innerHTML = `<strong>Tepat Sekali!</strong> Jawaban Anda benar.<br><span class="mt-1 block text-emerald-700">${quizData.explanation}</span>`;
         
         const lesson = COURSE_LESSONS[currentLessonIdx];
-        completedLessons[lesson.id] = true;
+        if (lesson) completedLessons[lesson.id] = true;
         const btnText = document.getElementById('btn-complete-text');
         const btnMark = document.getElementById('btn-mark-complete');
         if (btnText && btnMark) {
