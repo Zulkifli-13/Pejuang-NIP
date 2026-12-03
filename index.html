@@ -103,6 +103,15 @@
       background-color: #eff6ff !important;
       box-shadow: inset 0 0 0 1px #bfdbfe;
     }
+    /* Bar navigasi soal CAT menempel agar selalu mudah diakses saat scroll di HP */
+    .cat-action-sticky {
+      position: sticky;
+      bottom: 0;
+      z-index: 20;
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    }
   </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col bg-slate-50">
@@ -432,8 +441,8 @@
               </div>
             </div>
 
-            <!-- Bottom Actions: Prev, Ragu-ragu, Next (Selalu jelas & mudah disentuh di layar HP) -->
-            <div class="pt-6 mt-6 border-t border-slate-100 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
+            <!-- Bottom Actions: Prev, Ragu-ragu, Next (Sticky di bawah kartu soal agar tetap terjangkau saat scroll) -->
+            <div class="cat-action-sticky pt-4 mt-6 -mx-4 sm:-mx-7 lg:-mx-8 px-4 sm:px-7 lg:px-8 border-t border-slate-100 rounded-b-2xl grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5 shadow-[0_-4px_12px_-4px_rgb(15_23_42/0.06)]">
               <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 active:scale-95 font-semibold text-xs transition flex items-center justify-center space-x-1">
                 <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
                 <span>Sebelumnya</span>
@@ -577,21 +586,47 @@
     <!-- TAB 3: BANK SOAL DRILL KILAT -->
     <section id="tab-quiz-content" class="hidden space-y-5 min-w-0">
       <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 shadow-card min-w-0">
-        <div class="max-w-4xl">
-          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mb-4 leading-relaxed text-justify">
-            Pilih topik spesifik yang ingin dilatih dengan pembahasan ringkas dan mudah dipahami. Soal akan <strong>diacak terus-menerus setiap kali kategori dipilih</strong> agar latihan tetap menantang.
-          </p>
-          <div class="flex gap-1.5 sm:gap-2 mb-5 sm:mb-6 overflow-x-auto no-scrollbar sm:flex-wrap pb-1">
-            <button data-cat="all" onclick="setDrillCategory('all', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shrink-0 transition">Semua Kategori</button>
-            <button data-cat="pancasila" onclick="setDrillCategory('pancasila', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Pancasila &amp; Butir P4</button>
-            <button data-cat="uud" onclick="setDrillCategory('uud', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">UUD 1945 &amp; Konstitusi</button>
-            <button data-cat="tatanegara" onclick="setDrillCategory('tatanegara', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Tata Negara &amp; Otda</button>
-            <button data-cat="sejarah" onclick="setDrillCategory('sejarah', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Sejarah &amp; Bela Negara</button>
-            <button data-cat="kebijakan" onclick="setDrillCategory('kebijakan', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">Kebijakan Moneter &amp; Fiskal</button>
-            <button data-cat="verbal" onclick="setDrillCategory('verbal', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TIU Verbal</button>
-            <button data-cat="tiu" onclick="setDrillCategory('tiu', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TIU Numerik &amp; Logika</button>
-            <button data-cat="tkp" onclick="setDrillCategory('tkp', this)" class="drill-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 shrink-0 transition">TKP &amp; Anti-Radikalisme</button>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5 sm:mb-6 pb-4 border-b border-slate-100">
+          <div class="max-w-2xl">
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed text-justify">
+              Pilih kategori soal dari dropdown untuk mengacak paket latihan secara otomatis, pantau jumlah benar dan salah, atau tekan reset untuk mengulang dari awal.
+            </p>
+          </div>
+
+          <!-- Dropdown Kategori + Indikator Benar/Salah + Tombol Reset -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <div class="min-w-[190px] flex-1 sm:flex-initial">
+              <label for="drillCategorySelect" class="sr-only">Pilih Kategori Drill</label>
+              <select id="drillCategorySelect" onchange="setDrillCategory(this.value)" class="w-full text-xs font-bold border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
+                <option value="all">Semua Kategori</option>
+                <option value="pancasila">Pancasila &amp; Butir P4</option>
+                <option value="uud">UUD 1945 &amp; Konstitusi</option>
+                <option value="tatanegara">Tata Negara &amp; Otda</option>
+                <option value="sejarah">Sejarah &amp; Bela Negara</option>
+                <option value="kebijakan">Kebijakan Moneter &amp; Fiskal</option>
+                <option value="verbal">TIU Verbal</option>
+                <option value="tiu">TIU Numerik &amp; Logika</option>
+                <option value="tkp">TKP &amp; Anti-Radikalisme</option>
+              </select>
+            </div>
+
+            <div class="flex items-center space-x-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 text-xs font-extrabold">
+              <span class="text-emerald-700 flex items-center space-x-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span id="drill-correct-count">0</span>
+              </span>
+              <span class="text-slate-300">|</span>
+              <span class="text-red-600 flex items-center space-x-1">
+                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                <span id="drill-wrong-count">0</span>
+              </span>
+            </div>
+
+            <button onclick="resetDrillSession()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center space-x-1.5" title="Reset hitungan benar/salah dan acak ulang drill">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>Reset</span>
+            </button>
           </div>
         </div>
 
@@ -2768,6 +2803,9 @@
     let isSoundEnabled = true;
     let drillQuestions = [];
     let drillIndex = 0;
+    let drillCorrectCount = 0;
+    let drillWrongCount = 0;
+    let drillAnsweredMap = {};
     let deferredPrompt = null;
 
     // Course & Mobile UI State
@@ -3534,28 +3572,41 @@
     }
 
     /* ========================================================
-       TAB 3: DRILL KILAT ENGINE (SHUFFLE DINAMIS SETIAP KALI KLIK)
+       TAB 3: DRILL KILAT ENGINE (DROPDOWN, BENAR/SALAH & RESET)
        ======================================================== */
-    function setDrillCategory(cat, targetBtn = null) {
-      playBeep(650, 0.05);
-      const buttons = document.querySelectorAll('.drill-btn');
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-blue-600', 'text-white');
-        btn.classList.add('bg-slate-100', 'text-slate-700');
-      });
+    function updateDrillScoreboard() {
+      const correctEl = document.getElementById('drill-correct-count');
+      const wrongEl = document.getElementById('drill-wrong-count');
+      if (correctEl) correctEl.textContent = String(drillCorrectCount);
+      if (wrongEl) wrongEl.textContent = String(drillWrongCount);
+    }
 
-      const activeBtn = targetBtn || (window.event && window.event.target) || document.querySelector(`.drill-btn[data-cat="${cat}"]`) || buttons[0];
-      if (activeBtn && activeBtn.classList) {
-        activeBtn.classList.add('bg-blue-600', 'text-white');
-        activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
+    function setDrillCategory(cat = null) {
+      playBeep(650, 0.05);
+      const selectEl = document.getElementById('drillCategorySelect');
+      const selectedCat = cat || (selectEl ? selectEl.value : 'all');
+      if (selectEl && selectEl.value !== selectedCat) {
+        selectEl.value = selectedCat;
       }
 
-      let filtered = MASTER_QUESTIONS.filter(q => q.category === cat || cat === 'all');
+      let filtered = MASTER_QUESTIONS.filter(q => q.category === selectedCat || selectedCat === 'all');
       if (filtered.length === 0) filtered = MASTER_QUESTIONS;
       
       drillQuestions = shuffleArray(filtered);
       drillIndex = 0;
+      drillCorrectCount = 0;
+      drillWrongCount = 0;
+      drillAnsweredMap = {};
+      updateDrillScoreboard();
       renderDrillQuestion();
+    }
+
+    function resetDrillSession() {
+      playBeep(520, 0.06);
+      const selectEl = document.getElementById('drillCategorySelect');
+      const currentCat = selectEl ? selectEl.value : 'all';
+      setDrillCategory(currentCat);
+      showToast("Drill direset: hitungan benar/salah dikembalikan ke 0 dan soal diacak ulang.");
     }
 
     function renderDrillQuestion() {
@@ -3563,15 +3614,48 @@
       const q = drillQuestions[drillIndex];
       if (!q) return;
 
+      const existingRecord = drillAnsweredMap[drillIndex];
+
       let optionsHtml = '';
       q.options.forEach((opt, idx) => {
+        let btnClass = "drill-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs transition flex items-center justify-between gap-2 min-w-0";
+        let statusLabel = `<span class="text-slate-400 font-bold shrink-0">Pilih</span>`;
+
+        if (existingRecord) {
+          btnClass += " pointer-events-none";
+          if (q.type !== 'TKP') {
+            if (idx === q.correct) {
+              btnClass = "drill-opt-btn pointer-events-none w-full text-left p-3.5 rounded-xl border border-emerald-400 bg-emerald-50 text-emerald-950 font-semibold text-xs transition flex items-center justify-between gap-2 min-w-0";
+              statusLabel = `<span class="text-emerald-700 font-bold shrink-0">✓ Benar</span>`;
+            } else if (idx === existingRecord.chosenIdx && !existingRecord.isCorrect) {
+              btnClass = "drill-opt-btn pointer-events-none w-full text-left p-3.5 rounded-xl border border-red-400 bg-red-50 text-red-950 font-semibold text-xs transition flex items-center justify-between gap-2 min-w-0";
+              statusLabel = `<span class="text-red-600 font-bold shrink-0">✗ Pilihan Anda</span>`;
+            } else {
+              statusLabel = `<span class="text-slate-300 font-bold shrink-0">-</span>`;
+            }
+          } else {
+            const w = q.weights[idx];
+            if (idx === existingRecord.chosenIdx) {
+              btnClass = "drill-opt-btn pointer-events-none w-full text-left p-3.5 rounded-xl border border-blue-400 bg-blue-50 text-blue-950 font-semibold text-xs transition flex items-center justify-between gap-2 min-w-0";
+              statusLabel = `<span class="text-blue-700 font-bold shrink-0">Anda (${w}p)</span>`;
+            } else {
+              statusLabel = `<span class="text-slate-400 font-bold shrink-0">${w}p</span>`;
+            }
+          }
+        }
+
         optionsHtml += `
-          <button onclick="checkDrillAnswer(${idx})" class="drill-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs transition flex items-center justify-between gap-2 min-w-0">
+          <button onclick="checkDrillAnswer(${idx})" class="${btnClass}">
             <span class="break-words min-w-0">${opt}</span>
-            <span class="text-slate-400 font-bold shrink-0">Pilih</span>
+            ${statusLabel}
           </button>
         `;
       });
+
+      let feedbackHtml = `<div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify"></div>`;
+      if (existingRecord) {
+        feedbackHtml = `<div id="drill-feedback" class="mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${existingRecord.feedbackClass}">${existingRecord.feedbackContent}</div>`;
+      }
 
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2">
@@ -3580,7 +3664,7 @@
         </div>
         <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words text-justify">${q.question}</div>
         <div class="space-y-2 pt-2">${optionsHtml}</div>
-        <div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify"></div>
+        ${feedbackHtml}
         <div class="flex justify-between items-center pt-4 border-t border-slate-200 gap-2">
           <button onclick="navigateDrill(-1)" ${drillIndex === 0 ? 'disabled' : ''} class="text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-30 py-1">Sebelumnya</button>
           <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700 py-1">Soal Acak Berikutnya →</button>
@@ -3590,6 +3674,8 @@
     }
 
     function checkDrillAnswer(chosenIdx) {
+      if (drillAnsweredMap[drillIndex]) return;
+
       const q = drillQuestions[drillIndex];
       const feedback = document.getElementById('drill-feedback');
       feedback.classList.remove('hidden');
@@ -3601,19 +3687,39 @@
         const isCorrect = chosenIdx === q.correct;
         if (isCorrect) {
           playBeep(850, 0.1);
-          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 text-justify";
-          feedback.innerHTML = `<strong>Tepat Sekali!</strong> Jawaban Anda benar (+5).<br><span class="mt-1 block">${q.explanation}</span>`;
+          drillCorrectCount++;
+          const fClass = "bg-emerald-50 border border-emerald-200 text-emerald-900";
+          const fContent = `<strong>Tepat Sekali!</strong> Jawaban Anda benar (+5).<br><span class="mt-1 block">${q.explanation}</span>`;
+          feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
+          feedback.innerHTML = fContent;
+          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: true, feedbackClass: fClass, feedbackContent: fContent };
         } else {
           playBeep(320, 0.15, 'sawtooth');
-          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-red-50 border border-red-200 text-red-900 text-justify";
-          feedback.innerHTML = `<strong>Kurang Tepat.</strong> Kunci yang benar adalah pilihan <strong>${String.fromCharCode(65 + q.correct)}</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
+          drillWrongCount++;
+          const fClass = "bg-red-50 border border-red-200 text-red-900";
+          const fContent = `<strong>Kurang Tepat.</strong> Kunci yang benar adalah pilihan <strong>${String.fromCharCode(65 + q.correct)}</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
+          feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
+          feedback.innerHTML = fContent;
+          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: false, feedbackClass: fClass, feedbackContent: fContent };
         }
       } else {
         playBeep(750, 0.08);
         const bobot = q.weights[chosenIdx];
-        feedback.className = "mt-4 p-4 rounded-xl text-xs bg-blue-50 border border-blue-200 text-blue-900 text-justify";
-        feedback.innerHTML = `<strong>Pilihan Diterima.</strong> Anda memperoleh bobot <strong>${bobot} dari 5 poin</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
+        const isMaxWeight = bobot === Math.max(...q.weights);
+        if (isMaxWeight) {
+          drillCorrectCount++;
+        } else {
+          drillWrongCount++;
+        }
+        const fClass = "bg-blue-50 border border-blue-200 text-blue-900";
+        const fContent = `<strong>Pilihan Diterima.</strong> Anda memperoleh bobot <strong>${bobot} dari 5 poin</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
+        feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
+        feedback.innerHTML = fContent;
+        drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: isMaxWeight, feedbackClass: fClass, feedbackContent: fContent };
       }
+
+      updateDrillScoreboard();
+      renderDrillQuestion();
     }
 
     function navigateDrill(step) {
@@ -3824,10 +3930,14 @@ self.addEventListener('fetch', (event) => {
 
     function checkStandaloneMode() {
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
-                           window.navigator.standalone === true;
+                           window.matchMedia('(display-mode: fullscreen)').matches ||
+                           window.navigator.standalone === true ||
+                           localStorage.getItem('pejuang_nip_installed') === '1';
       const btnInstall = document.getElementById('btnInstall');
-      if (btnInstall && isStandalone) {
-        btnInstall.classList.add('hidden');
+      const nativeBtn = document.getElementById('btnTriggerNativePrompt');
+      if (isStandalone) {
+        if (btnInstall) btnInstall.classList.add('hidden');
+        if (nativeBtn) nativeBtn.classList.add('hidden');
       }
     }
 
@@ -3867,6 +3977,13 @@ self.addEventListener('fetch', (event) => {
       checkStandaloneMode();
 
       window.addEventListener('beforeinstallprompt', (e) => {
+        const alreadyInstalled = localStorage.getItem('pejuang_nip_installed') === '1' ||
+                               window.matchMedia('(display-mode: standalone)').matches ||
+                               window.navigator.standalone === true;
+        if (alreadyInstalled) {
+          e.preventDefault();
+          return;
+        }
         e.preventDefault();
         deferredPrompt = e;
         const btn = document.getElementById('btnInstall');
@@ -3877,6 +3994,9 @@ self.addEventListener('fetch', (event) => {
 
       window.addEventListener('appinstalled', () => {
         deferredPrompt = null;
+        try {
+          localStorage.setItem('pejuang_nip_installed', '1');
+        } catch (err) {}
         const btn = document.getElementById('btnInstall');
         if (btn) btn.classList.add('hidden');
         const nativeBtn = document.getElementById('btnTriggerNativePrompt');
@@ -3908,14 +4028,16 @@ self.addEventListener('fetch', (event) => {
       deferredPrompt.prompt();
       deferredPrompt.userChoice.then((choiceResult) => {
         if (choiceResult.outcome === 'accepted') {
+          try {
+            localStorage.setItem('pejuang_nip_installed', '1');
+          } catch (err) {}
           showToast("Web App Pejuang NIP berhasil dipasang ke HP!");
           closeModal('modalPwaGuide');
         } else {
           showToast("Instalasi dibatalkan.");
         }
         deferredPrompt = null;
-        const nativeBtn = document.getElementById('btnTriggerNativePrompt');
-        if (nativeBtn) nativeBtn.classList.add('hidden');
+        checkStandaloneMode();
       });
     }
 
@@ -3926,8 +4048,10 @@ self.addEventListener('fetch', (event) => {
         const { outcome } = await deferredPrompt.userChoice;
         if (outcome === 'accepted') {
           deferredPrompt = null;
-          const btn = document.getElementById('btnInstall');
-          if (btn) btn.classList.add('hidden');
+          try {
+            localStorage.setItem('pejuang_nip_installed', '1');
+          } catch (err) {}
+          checkStandaloneMode();
           showToast("Web App Pejuang NIP berhasil dipasang ke HP!");
         }
       } else {
