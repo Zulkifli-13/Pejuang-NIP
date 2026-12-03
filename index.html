@@ -119,13 +119,16 @@
   <!-- Top Navigation Bar (sticky top-0 z-30 sesuai panduan agar tidak ikut tergulir) -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 shadow-card w-full safe-top">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 min-w-0">
-      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0 group" onclick="switchTab('study')">
-        <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-sm ring-1 ring-slate-200/80 shrink-0 object-cover transition-transform group-active:scale-95" />
+      <!-- Brand Identity Box (Kompak & proporsional di semua ukuran layar) -->
+      <div class="flex items-center space-x-2.5 cursor-pointer min-w-0 shrink-0" onclick="switchTab('study')">
+        <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-2xs border border-slate-200/80 shrink-0 object-cover">
         <div class="min-w-0">
-          <div class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent truncate">
+          <div class="font-extrabold text-sm sm:text-lg tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent truncate leading-tight">
             Pejuang NIP
           </div>
-          <div class="text-[9px] sm:text-[10px] text-slate-400 font-semibold tracking-wider truncate">WEB APP &amp; SIMULASI SKD</div>
+          <div class="text-[9px] sm:text-[10px] text-slate-400 font-semibold tracking-wider truncate leading-tight">
+            WEB APP &amp; SIMULASI SKD
+          </div>
         </div>
       </div>
 
@@ -143,10 +146,6 @@
           <i data-lucide="zap" class="w-4 h-4"></i>
           <span>Drill Kilat</span>
         </button>
-        <button id="nav-tips" onclick="switchTab('tips')" class="px-3.5 py-2 rounded-xl transition-all flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
-          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-          <span>Tips Lulus</span>
-        </button>
       </nav>
 
       <!-- Quick Audio / PWA Install / Action (Compact & Safe on Mobile) -->
@@ -158,15 +157,14 @@
         <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 sm:p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 transition" title="Toggle Suara Responsif">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 active:scale-95 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl shadow-sm shadow-blue-600/20 transition flex items-center space-x-1">
-          <i data-lucide="play" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
-          <span>Mulai CAT</span>
+        <button id="supportHeaderBtn" type="button" onclick="openSupportModal()" class="p-2 sm:p-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-700 hover:bg-sky-100 active:scale-95 transition flex items-center justify-center" title="Support Developer" aria-label="Support Developer">
+          <i data-lucide="gift" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
 
     <!-- Mobile Tab Bar (Dilengkapi safe-bottom agar aman di HP dengan gesture bar) -->
-    <div class="md:hidden grid grid-cols-4 gap-1 border-t border-slate-100 bg-white/95 px-2 py-1.5 safe-bottom text-[11px] font-bold text-slate-600">
+    <div class="md:hidden grid grid-cols-3 gap-1 border-t border-slate-100 bg-white/95 px-2 py-1.5 safe-bottom text-[11px] font-bold text-slate-600">
       <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center mnav-active min-w-0 transition-colors">
         <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Modul</span>
@@ -178,10 +176,6 @@
       <button id="mnav-quiz" onclick="switchTab('quiz')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center hover:bg-slate-50 min-w-0 transition-colors">
         <i data-lucide="zap" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Drill</span>
-      </button>
-      <button id="mnav-tips" onclick="switchTab('tips')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center hover:bg-slate-50 min-w-0 transition-colors">
-        <i data-lucide="compass" class="w-4 h-4 mb-0.5 shrink-0"></i>
-        <span class="truncate">Tips</span>
       </button>
     </div>
   </header>
@@ -218,13 +212,13 @@
         </div>
       </div>
 
-      <!-- Mobile Quick Toggle Bar for Daftar Modul (Mencegah daftar panjang menutupi/mendorong pelajaran jauh ke bawah di HP) -->
-      <div class="lg:hidden bg-white border border-slate-200/90 rounded-2xl p-3 sm:p-3.5 shadow-card flex items-center justify-between gap-3">
+      <!-- Mobile Quick Toggle Bar for Daftar Modul (Mengalir normal saat scroll di HP agar tidak menutupi teks) -->
+      <div class="lg:hidden bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-3.5 shadow-card flex items-center justify-between gap-2.5">
         <div class="min-w-0">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600">Modul Aktif</div>
           <div id="mobile-active-lesson-preview" class="text-xs font-bold text-slate-800 truncate">Modul 1: Nasionalisme</div>
         </div>
-        <button id="btn-toggle-mobile-syllabus" onclick="toggleMobileSyllabus()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs">
+        <button id="btn-toggle-mobile-syllabus" onclick="toggleMobileSyllabus()" class="shrink-0 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-2xs">
           <i id="mobile-syllabus-icon" data-lucide="list-filter" class="w-3.5 h-3.5"></i>
           <span id="mobile-syllabus-btn-text">Daftar Modul</span>
         </button>
@@ -586,47 +580,49 @@
     <!-- TAB 3: BANK SOAL DRILL KILAT -->
     <section id="tab-quiz-content" class="hidden space-y-5 min-w-0">
       <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 shadow-card min-w-0">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-5 sm:mb-6 pb-4 border-b border-slate-100">
-          <div class="max-w-2xl">
+        <div class="flex flex-col gap-4 mb-5 sm:mb-6 pb-4 border-b border-slate-100">
+          <div class="w-full">
             <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed text-justify">
               Pilih kategori soal dari dropdown untuk mengacak paket latihan secara otomatis, pantau jumlah benar dan salah, atau tekan reset untuk mengulang dari awal.
             </p>
           </div>
 
-          <!-- Dropdown Kategori + Indikator Benar/Salah + Tombol Reset -->
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div class="min-w-[190px] flex-1 sm:flex-initial">
-              <label for="drillCategorySelect" class="sr-only">Pilih Kategori Drill</label>
-              <select id="drillCategorySelect" onchange="setDrillCategory(this.value)" class="w-full text-xs font-bold border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition">
-                <option value="all">Semua Kategori</option>
-                <option value="pancasila">Pancasila &amp; Butir P4</option>
-                <option value="uud">UUD 1945 &amp; Konstitusi</option>
-                <option value="tatanegara">Tata Negara &amp; Otda</option>
-                <option value="sejarah">Sejarah &amp; Bela Negara</option>
-                <option value="kebijakan">Kebijakan Moneter &amp; Fiskal</option>
-                <option value="verbal">TIU Verbal</option>
-                <option value="tiu">TIU Numerik &amp; Logika</option>
-                <option value="tkp">TKP &amp; Anti-Radikalisme</option>
-              </select>
+          <!-- Bar Kontrol Drill: Urutan Kategori -> Reset -> Benar/Salah (Proporsional & Rapi di HP dan Desktop) -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 w-full min-w-0">
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 min-w-0 flex-1">
+              <div class="w-full sm:w-56 md:w-64 min-w-0">
+                <label for="drillCategorySelect" class="sr-only">Pilih Kategori Drill</label>
+                <select id="drillCategorySelect" onchange="setDrillCategory(this.value)" class="w-full h-10 text-xs font-bold border border-slate-300 rounded-xl px-3 bg-white text-slate-800 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 transition truncate">
+                  <option value="all">Semua Kategori</option>
+                  <option value="pancasila">Pancasila &amp; Butir P4</option>
+                  <option value="uud">UUD 1945 &amp; Konstitusi</option>
+                  <option value="tatanegara">Tata Negara &amp; Otda</option>
+                  <option value="sejarah">Sejarah &amp; Bela Negara</option>
+                  <option value="kebijakan">Kebijakan Moneter &amp; Fiskal</option>
+                  <option value="verbal">TIU Verbal</option>
+                  <option value="tiu">TIU Numerik &amp; Logika</option>
+                  <option value="tkp">TKP &amp; Anti-Radikalisme</option>
+                </select>
+              </div>
+
+              <button onclick="resetDrillSession()" class="h-10 px-3.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center justify-center space-x-1.5 shrink-0" title="Reset hitungan benar/salah dan acak ulang drill">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Reset</span>
+              </button>
             </div>
 
-            <div class="flex items-center space-x-2 bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2 text-xs font-extrabold">
-              <span class="text-emerald-700 flex items-center space-x-1">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+            <div class="h-10 flex items-center justify-center sm:justify-start space-x-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 text-xs font-extrabold shrink-0">
+              <span class="text-emerald-700 flex items-center space-x-1" title="Jumlah Benar">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
                 <span id="drill-correct-count">0</span>
               </span>
               <span class="text-slate-300">|</span>
-              <span class="text-red-600 flex items-center space-x-1">
-                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+              <span class="text-red-600 flex items-center space-x-1" title="Jumlah Salah">
+                <i data-lucide="x-circle" class="w-3.5 h-3.5 shrink-0"></i>
                 <span id="drill-wrong-count">0</span>
               </span>
             </div>
-
-            <button onclick="resetDrillSession()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center space-x-1.5" title="Reset hitungan benar/salah dan acak ulang drill">
-              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>Reset</span>
-            </button>
           </div>
         </div>
 
@@ -639,103 +635,12 @@
       </div>
     </section>
 
-    <!-- TAB 4: TIPS & STRATEGI PEJUANG NIP -->
-    <section id="tab-tips-content" class="hidden space-y-5 min-w-0">
-      <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-8 shadow-card min-w-0">
-        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2 flex items-center space-x-2">
-          <i data-lucide="compass" class="w-5 h-5 text-indigo-600 shrink-0"></i>
-          <span>Strategi &amp; Tip Praktis Menembus Seleksi CPNS (Pejuang NIP)</span>
-        </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed text-justify">
-          Panduan praktis manajemen waktu, persiapan mental, pola soal per subtes, serta cara memasang web app progresif Pejuang NIP di HP.
-        </p>
-
-        <!-- Panduan Pasang Aplikasi di HP (Android & iPhone) -->
-        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50/90 to-indigo-50/90 border border-blue-200/80">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2.5">
-            <h4 class="font-bold text-blue-950 text-sm flex items-center space-x-2">
-              <i data-lucide="smartphone" class="w-4 h-4 text-blue-600 shrink-0"></i>
-              <span>Cara Install Web App Pejuang NIP di HP</span>
-            </h4>
-            <button onclick="installApp()" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5 shadow-2xs">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Pasang Sekarang</span>
-            </button>
-          </div>
-          <p class="text-xs text-slate-700 leading-relaxed text-justify">
-            <strong>Android (Chrome):</strong> Tekan tombol <em>Pasang Sekarang</em> / <em>Install App</em> atau ketuk menu titik tiga (⋮) di pojok kanan atas lalu pilih <em>"Tambahkan ke Layar Utama"</em> / <em>"Install aplikasi"</em>.
-            <br><strong>iPhone / iPad (Safari):</strong> Ketuk ikon <em>Bagikan / Share</em> (kotak dengan panah ke atas) di bilah browser lalu pilih <em>"Tambah ke Layar Utama"</em> (<em>Add to Home Screen</em>). Ikon logo Pejuang NIP akan muncul di layar utama HP Anda.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-          
-          <div class="space-y-4">
-            <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
-              <h4 class="font-bold text-blue-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-600 shrink-0"></i>
-                <span>1. Persiapan Fisik &amp; Mental H-1 Ujian</span>
-              </h4>
-              <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed prose-justified">
-                <li><strong>Istirahat yang Cukup:</strong> Satu hari sebelum ujian, hentikan belajar larut malam (SKS tidak efektif untuk SKD). Tubuh dan memori harus segar.</li>
-                <li><strong>Hindari Minum Obat &amp; Kafein Berlebih:</strong> Cegah debar jantung atau rasa mengantuk tiba-tiba yang membuyarkan fokus CAT.</li>
-                <li><strong>Orientasi Lokasi Ujian:</strong> Cek lokasi tes 1-2 hari sebelumnya untuk memperkirakan rute perjalanan dan menghindari keterlambatan.</li>
-                <li><strong>Datang 45 Menit Lebih Awal:</strong> Memberikan waktu adaptasi suhu ruangan, ketenangan mental, dan registrasi PIN peserta.</li>
-              </ul>
-            </div>
-
-            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
-              <h4 class="font-bold text-amber-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="timer" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                <span>2. Manajemen Waktu 54 Detik (Strategi CAT)</span>
-              </h4>
-              <p class="text-xs text-slate-600 leading-relaxed text-justify">
-                Total waktu CAT adalah 100 menit untuk 110 butir soal (rata-rata 54 detik per butir soal).
-                <br>• <strong>Urutan Ideal:</strong> Kerjakan TKP terlebih dahulu (fokus skor 5) atau TWK hafalan, lalu terakhir TIU hitungan yang butuh coret-coretan.
-                <br>• Jangan berkutat pada 1 soal hitungan TIU lebih dari 60 detik! Jika buntu, pilih tebakan rasional, tandai ragu, dan lanjut.
-                <br>• Sistem CAT tidak menggunakan sistem minus! Pastikan seluruh nomor terjawab sebelum waktu habis.
-              </p>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
-              <h4 class="font-bold text-emerald-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                <span>3. Trik Jitu Per Subtes Ujian</span>
-              </h4>
-              <div class="text-xs text-slate-600 space-y-2 leading-relaxed prose-justified">
-                <p>• <strong>TWK (Nasionalisme, Bela Negara, Pilar):</strong> Kuasai perbedaan pokok tokoh BPUPKI/PPKI, 4 kali amandemen UUD 45, hierarki hukum UU No. 12/2011, serta perlawanan fisik vs diplomasi.</p>
-                <p>• <strong>TIU (Verbal, Numerik, Logika, Figural):</strong> Untuk sinonim/antonim jangan pilih kata berbunyi mirip soal. Gunakan trik selisih deret bertingkat dan sifat distributif bilangan.</p>
-                <p>• <strong>TKP (Integritas, Pelayanan, Jejaring, Anti-Radikalisme):</strong> Selalu pilih opsi yang proaktif, berorientasi solusi tanpa konflik, patuh SOP kedinasan, dan menolak gratifikasi/radikalisme secara santun dan tegas.</p>
-              </div>
-            </div>
-
-            <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
-              <h4 class="font-bold text-indigo-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="target" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-                <span>4. Ambang Batas Resmi Passing Grade SKD</span>
-              </h4>
-              <div class="text-xs text-slate-600 space-y-1 leading-relaxed prose-justified">
-                <p>• <strong>TWK (30 soal):</strong> Passing Grade 65 (Minimal 13 soal benar)</p>
-                <p>• <strong>TIU (35 soal):</strong> Passing Grade 80 (Minimal 16 soal benar)</p>
-                <p>• <strong>TKP (45 soal):</strong> Passing Grade 166 (Rata-rata bobot 3.69+ per butir)</p>
-                <p class="text-[11px] text-indigo-700 font-semibold pt-1">Total Skor Maksimal: 550 Poin (TWK 150 + TIU 175 + TKP 225).</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Footer Ringkas Web App -->
   <footer class="border-t border-slate-200/80 bg-white py-3.5 px-4 text-center text-[11px] text-slate-400 safe-bottom">
-    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5">
+    <div class="max-w-7xl mx-auto">
       <span>Pejuang NIP • Web App Belajar Mandiri &amp; Simulasi CAT</span>
-      <span>Tampilan responsif &amp; siap dipasang ke layar utama HP</span>
     </div>
   </footer>
 
@@ -757,6 +662,48 @@
         </button>
         <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition shadow-sm">
           Ya, Selesaikan & Hitung Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL SUPPORT DEVELOPER (QRIS) -->
+  <div id="supportModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 my-auto max-h-[88dvh] overflow-y-auto custom-scrollbar min-w-0">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center space-x-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center shrink-0">
+            <i data-lucide="gift" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Support Developer</h3>
+            <p class="text-xs text-slate-500">Jazakumullahu Khairan atas dukungan Anda</p>
+          </div>
+        </div>
+        <button id="closeSupportTopBtn" type="button" onclick="closeSupportModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0" title="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Bingkai QRIS -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex flex-col items-center justify-center text-center space-y-2.5">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Scan QRIS untuk Mendukung</div>
+        <div class="w-48 h-48 sm:w-52 sm:h-52 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-center shadow-2xs overflow-hidden">
+          <img id="qrisImage" src="./qris.png" alt="Kode QRIS Support Developer Pejuang NIP" class="w-full h-full object-contain rounded-lg hidden">
+          <div id="qrisFallbackNotice" class="text-xs text-slate-500 leading-relaxed px-2">
+            File <code class="font-mono font-bold text-slate-700">qris.png</code> atau <code class="font-mono font-bold text-slate-700">qris.jpg</code> belum ditemukan di folder sejajar <code class="font-mono text-slate-700">index.html</code>.
+          </div>
+        </div>
+      </div>
+
+      <!-- Kotak Ucapan & Doa -->
+      <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 text-xs text-slate-700 leading-relaxed text-justify">
+        Terima kasih telah menggunakan web app <strong>Pejuang NIP</strong> untuk belajar mandiri dan latihan simulasi CAT. Dukungan Anda membantu perawatan server, pembaruan modul, serta penambahan bank soal. Semoga segala kebaikan dibalas berlipat dan Anda dimudahkan lulus seleksi CPNS!
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button id="closeSupportModalBtn" type="button" onclick="closeSupportModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs font-bold transition shadow-sm">
+          Tutup
         </button>
       </div>
     </div>
@@ -2862,7 +2809,7 @@
     /* Tab Switcher (Desktop & Mobile Sync) */
     function switchTab(tabId) {
       playBeep(450, 0.05);
-      const tabs = ['study', 'sim', 'quiz', 'tips'];
+      const tabs = ['study', 'sim', 'quiz'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}-content`);
         const nav = document.getElementById(`nav-${t}`);
@@ -3383,6 +3330,51 @@
     function closeModal(id) {
       document.getElementById(id).classList.add('hidden');
       document.getElementById(id).classList.remove('flex');
+    }
+
+    /* ========================================================
+       SUPPORT DEVELOPER MODAL (QRIS + FALLBACK .JPG)
+       ======================================================== */
+    const supportModal = document.getElementById('supportModal');
+    const qrisImg = document.getElementById('qrisImage');
+    const qrisFallback = document.getElementById('qrisFallbackNotice');
+    let triedJpg = false;
+
+    function openSupportModal() {
+      playBeep(620, 0.05);
+      if (!supportModal) return;
+      supportModal.classList.remove('hidden');
+      supportModal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeSupportModal() {
+      if (!supportModal) return;
+      supportModal.classList.add('hidden');
+      supportModal.classList.remove('flex');
+    }
+
+    if (supportModal) {
+      supportModal.addEventListener('click', (e) => {
+        if (e.target === supportModal) closeSupportModal();
+      });
+    }
+
+    if (qrisImg) {
+      qrisImg.addEventListener('load', () => {
+        qrisImg.classList.remove('hidden');
+        if (qrisFallback) qrisFallback.classList.add('hidden');
+      });
+
+      qrisImg.addEventListener('error', () => {
+        if (!triedJpg) {
+          triedJpg = true;
+          qrisImg.src = './qris.jpg';
+        } else {
+          qrisImg.classList.add('hidden');
+          if (qrisFallback) qrisFallback.classList.remove('hidden');
+        }
+      });
     }
 
     function submitExam() {
