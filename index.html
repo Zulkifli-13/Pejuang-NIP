@@ -5,12 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pejuang NIP - Belajar Mandiri & Simulasi CAT SKD Terlengkap</title>
   <!-- Mobile & PWA Meta Tags -->
-  <meta name="theme-color" content="#1e3a8a">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Pejuang NIP">
-  <meta name="description" content="Aplikasi Pembelajaran Lengkap dan Simulasi Try Out CAT CPNS Pejuang NIP Berbasis E-Book Resmi BKN">
-  <link rel="manifest" id="manifest-placeholder">
+  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pejuang NIP" />
+  <meta name="description" content="Web App Pembelajaran Mandiri dan Simulasi Try Out CAT CPNS Pejuang NIP" />
+  <!-- Hubungkan Manifest & Ikon PNG + SVG -->
+  <link rel="manifest" href="./manifest.json" id="manifest-placeholder" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" id="icon-192-placeholder" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" id="icon-512-placeholder" />
+  <link rel="icon" id="favicon-svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-192.png" id="apple-touch-icon-placeholder" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons -->
@@ -25,7 +31,13 @@
       background-color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
       max-width: 100%;
-      overflow-x: clip;
+      min-height: 100dvh;
+    }
+    .safe-top {
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .safe-bottom {
+      padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -58,18 +70,22 @@
       color: #1d4ed8 !important;
       font-weight: 700 !important;
     }
+    /* Rata kiri-kanan rapi untuk paragraf & teks bacaan tanpa merusak tombol/badge */
+    .prose-justified p,
+    .prose-justified li {
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+    }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col overflow-x-clip">
+<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col">
 
-  <!-- Top Navigation Bar (Z-index 40, aman & tidak terpotong di layar sempit) -->
-  <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40 shadow-2xs w-full">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2 min-w-0">
-      <!-- Brand Logo -->
-      <div class="flex items-center space-x-2.5 cursor-pointer min-w-0 shrink" onclick="switchTab('study')">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-blue-700 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
-          <i data-lucide="award" class="w-5 h-5 sm:w-6 sm:h-6"></i>
-        </div>
+  <!-- Top Navigation Bar (sticky top-0 z-30 sesuai panduan agar tidak ikut tergulir) -->
+  <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-30 shadow-2xs w-full safe-top">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 min-w-0">
+      <div class="flex items-center space-x-2.5 sm:space-x-3 cursor-pointer min-w-0" onclick="switchTab('study')">
+        <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl shadow-md shadow-blue-500/20 shrink-0 object-cover" />
         <div class="min-w-0">
           <div class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent truncate">
             Pejuang NIP
@@ -100,9 +116,9 @@
 
       <!-- Quick Audio / PWA Install / Action (Compact & Safe on Mobile) -->
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-        <button id="btnPwaInstall" onclick="installPWA()" class="hidden bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-lg transition items-center space-x-1" title="Pasang Aplikasi di HP / Komputer">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden lg:inline">Install</span>
+        <button id="btnInstall" onclick="installApp()" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-lg transition flex items-center space-x-1" title="Pasang Web App Pejuang NIP di HP">
+          <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+          <span class="hidden sm:inline">Install App</span>
         </button>
         <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 sm:p-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" title="Toggle Suara Responsif">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -114,8 +130,8 @@
       </div>
     </div>
 
-    <!-- Mobile Tab Bar (Mudah diakses & tidak terpotong di HP 320px-430px) -->
-    <div class="md:hidden grid grid-cols-4 border-t border-slate-200 bg-white px-1 py-1 text-[11px] font-bold text-slate-600">
+    <!-- Mobile Tab Bar (Dilengkapi safe-bottom agar aman di HP dengan gesture bar) -->
+    <div class="md:hidden grid grid-cols-4 border-t border-slate-200 bg-white px-1 py-1 safe-bottom text-[11px] font-bold text-slate-600">
       <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center text-blue-600 bg-blue-50/80 min-w-0">
         <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5 shrink-0"></i>
         <span class="truncate">Modul</span>
@@ -135,27 +151,27 @@
     </div>
   </header>
 
-  <!-- Safe Toast Notification Container (Penempatan aman di atas/tengah bawah agar tidak menutupi tombol aksi utama di pojok kanan bawah HP) -->
-  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex flex-col items-center sm:items-end space-y-2 pointer-events-none"></div>
+  <!-- Safe Toast Notification Container (Di bawah header pada HP agar tidak menutupi tombol aksi atau bar bawah) -->
+  <div id="toastContainer" class="fixed top-28 md:top-20 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex flex-col items-center sm:items-end space-y-2 pointer-events-none"></div>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6 overflow-x-clip">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6">
 
     <!-- TAB 1: KURSUS & RANGKUMAN MATERI (COURSE LMS SYSTEM) -->
     <section id="tab-study-content" class="block space-y-5 sm:space-y-6 min-w-0">
       
-      <!-- Hero Banner Pejuang NIP -->
+      <!-- Hero Banner Pejuang NIP (Teks rata kiri-kanan) -->
       <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="max-w-3xl relative z-10 space-y-2.5 sm:space-y-3">
-          <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] sm:text-xs font-semibold tracking-wide border border-blue-400/30">
-            <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>Kurikulum Terpadu SKD PermenPAN-RB & Sumber Resmi</span>
-          </span>
+      <!-- Hero Banner Pejuang NIP (Badge "Kurikulum Terpadu" dihapus, teks rata kiri-kanan) -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-3xl relative z-10 space-y-2.5 sm:space-y-3">
           <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
             Akademi Belajar Mandiri: Materi Ringkas & Bahasa Mudah Dipahami
           </h1>
-          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed text-justify">
             Materi hasil ekstraksi dan sintesis buku resmi CPNS: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 45, Bhinneka Tunggal Ika, NKRI), Anti-Radikalisme, Penalaran Verbal/Numerik/Figural, hingga Mindset Skor 5 TKP. Pelajari bab materi secara mendalam dan uji pemahaman langsung di kuis checkpoint!
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
@@ -183,7 +199,7 @@
         </button>
       </div>
 
-      <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER -->
+      <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER (Tanpa sticky tinggi di mobile agar area baca leluasa) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start min-w-0">
         
         <!-- Left: Course Navigation Silabus (Collapsible on Mobile, Sticky Sidebar on Desktop) -->
@@ -246,7 +262,7 @@
             </div>
 
             <!-- Lesson Body Content -->
-            <div id="lesson-content-body" class="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed space-y-4 text-slate-700 break-words">
+            <div id="lesson-content-body" class="prose prose-slate prose-justified max-w-none text-xs sm:text-sm leading-relaxed space-y-4 text-slate-700 break-words">
               <!-- Injected via JS -->
             </div>
 
@@ -260,7 +276,7 @@
                   </span>
                   <span class="text-[11px] text-slate-400 font-medium">Checkpoint materi</span>
                 </div>
-                <p id="checkpoint-question" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
+                <p id="checkpoint-question" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed text-justify">
                   Pertanyaan kuis...
                 </p>
                 <div id="checkpoint-options" class="grid grid-cols-1 gap-2 pt-1">
@@ -298,7 +314,7 @@
           <i data-lucide="laptop" class="w-7 h-7 sm:w-8 sm:h-8"></i>
         </div>
         <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Simulasi Try Out CAT Pejuang NIP</h2>
-        <p class="text-slate-500 text-xs sm:text-sm mb-6 leading-relaxed">
+        <p class="text-slate-500 text-xs sm:text-sm mb-6 leading-relaxed text-justify">
           Sistem ujian realistis berstandar CAT BKN (PermenPAN-RB No. 27/2021 & kisi-kisi resmi). Setiap kali Anda menekan mulai, <strong>soal akan diacak dan dirotasi secara otomatis</strong> dari ratusan bank soal PDF agar tidak monoton.
           <br><br>
           <strong>Ketentuan Skor & Passing Grade:</strong>
@@ -384,7 +400,7 @@
               </div>
 
               <!-- Question Text -->
-              <p id="cat-question-text" class="text-slate-800 text-sm sm:text-lg font-medium leading-relaxed mb-5 whitespace-pre-line break-words">
+              <p id="cat-question-text" class="text-slate-800 text-sm sm:text-lg font-medium leading-relaxed mb-5 whitespace-pre-line break-words text-justify">
                 Memuat soal...
               </p>
 
@@ -541,7 +557,7 @@
       <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs min-w-0">
         <div class="max-w-3xl">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
-          <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed text-justify">
             Pilih topik spesifik yang ingin dilatih. Seluruh soal diambil lengkap dari 4 PDF panduan resmi dengan pembahasan jelas dan mudah dipahami. Soal akan <strong>diacak terus-menerus setiap kali tombol kategori diklik</strong>.
           </p>
           <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
@@ -573,9 +589,27 @@
           <i data-lucide="compass" class="w-5 h-5 text-indigo-600 shrink-0"></i>
           <span>Strategi & Tip Praktis Menembus Seleksi CPNS (Pejuang NIP)</span>
         </h2>
-        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
+        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed text-justify">
           Disarikan langsung dari buku panduan resmi BKN, E-Book BTW Bimbel CPNS 2020, Media Eduka 2021, dan Super Diktat Grasindo.
         </p>
+
+        <!-- Panduan Pasang Aplikasi di HP (Android & iPhone) -->
+        <div class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-2">
+            <h4 class="font-bold text-blue-950 text-sm flex items-center space-x-2">
+              <i data-lucide="smartphone" class="w-4 h-4 text-blue-600 shrink-0"></i>
+              <span>Cara Install Aplikasi Pejuang NIP di HP</span>
+            </h4>
+            <button onclick="installApp()" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition flex items-center space-x-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Pasang Sekarang</span>
+            </button>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed text-justify">
+            <strong>Android (Chrome):</strong> Tekan tombol <em>Pasang Sekarang</em> / <em>Install App</em> atau ketuk menu titik tiga (⋮) di pojok kanan atas lalu pilih <em>"Tambahkan ke Layar Utama"</em> / <em>"Install aplikasi"</em>.
+            <br><strong>iPhone / iPad (Safari):</strong> Ketuk ikon <em>Bagikan / Share</em> (kotak dengan panah ke atas) di bilah browser lalu pilih <em>"Tambah ke Layar Utama"</em> (<em>Add to Home Screen</em>). Ikon logo Pejuang NIP akan muncul di layar utama HP Anda.
+          </p>
+        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           
@@ -585,7 +619,7 @@
                 <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-600 shrink-0"></i>
                 <span>1. Persiapan Fisik & Mental H-1 Ujian</span>
               </h4>
-              <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
+              <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed prose-justified">
                 <li><strong>Istirahat yang Cukup:</strong> Satu hari sebelum ujian, hentikan belajar larut malam (SKS tidak efektif untuk SKD). Tubuh dan memori harus segar.</li>
                 <li><strong>Hindari Minum Obat & Kafein Berlebih:</strong> Cegah debar jantung atau rasa mengantuk tiba-tiba yang membuyarkan fokus CAT.</li>
                 <li><strong>Orientasi Lokasi Ujian:</strong> Cek lokasi tes 1-2 hari sebelumnya untuk memperkirakan rute perjalanan dan menghindari keterlambatan.</li>
@@ -598,7 +632,7 @@
                 <i data-lucide="timer" class="w-4 h-4 text-amber-600 shrink-0"></i>
                 <span>2. Manajemen Waktu 54 Detik (Strategi CAT)</span>
               </h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <p class="text-xs text-slate-600 leading-relaxed text-justify">
                 Total waktu CAT adalah 100 menit untuk 110 butir soal (rata-rata 54 detik per butir soal).
                 <br>• <strong>Urutan Ideal:</strong> Kerjakan TKP terlebih dahulu (fokus skor 5) atau TWK hafalan, lalu terakhir TIU hitungan yang butuh coret-coretan.
                 <br>• Jangan berkutat pada 1 soal hitungan TIU lebih dari 60 detik! Jika buntu, pilih tebakan rasional, tandai ragu, dan lanjut.
@@ -613,7 +647,7 @@
                 <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span>3. Trik Jitu Per Subtes Ujian</span>
               </h4>
-              <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
+              <div class="text-xs text-slate-600 space-y-2 leading-relaxed prose-justified">
                 <p>• <strong>TWK (Nasionalisme, Bela Negara, Pilar):</strong> Kuasai perbedaan pokok tokoh BPUPKI/PPKI, 4 kali amandemen UUD 45, hierarki hukum UU No. 12/2011, serta perlawanan fisik vs diplomasi.</p>
                 <p>• <strong>TIU (Verbal, Numerik, Logika, Figural):</strong> Untuk sinonim/antonim jangan pilih kata berbunyi mirip soal. Gunakan trik selisih deret bertingkat dan sifat distributif bilangan.</p>
                 <p>• <strong>TKP (Integritas, Pelayanan, Jejaring, Anti-Radikalisme):</strong> Selalu pilih opsi yang proaktif, berorientasi solusi tanpa konflik, patuh SOP kedinasan, dan menolak gratifikasi/radikalisme secara santun dan tegas.</p>
@@ -625,7 +659,7 @@
                 <i data-lucide="target" class="w-4 h-4 text-indigo-600 shrink-0"></i>
                 <span>4. Ambang Batas Resmi Passing Grade SKD</span>
               </h4>
-              <div class="text-xs text-slate-600 space-y-1 leading-relaxed">
+              <div class="text-xs text-slate-600 space-y-1 leading-relaxed prose-justified">
                 <p>• <strong>TWK (30 soal):</strong> Passing Grade 65 (Minimal 13 soal benar)</p>
                 <p>• <strong>TIU (35 soal):</strong> Passing Grade 80 (Minimal 16 soal benar)</p>
                 <p>• <strong>TKP (45 soal):</strong> Passing Grade 166 (Rata-rata bobot 3.69+ per butir)</p>
@@ -648,7 +682,7 @@
       </div>
       <div>
         <h3 class="text-lg font-bold text-slate-900">Akhiri Ujian Sekarang?</h3>
-        <p id="confirmModalDesc" class="text-xs text-slate-500 mt-1 leading-relaxed">
+        <p id="confirmModalDesc" class="text-xs text-slate-500 mt-1 leading-relaxed text-justify">
           Masih ada beberapa soal yang belum Anda jawab atau ditandai ragu-ragu. Apakah Anda yakin ingin menyelesaikan simulasi ini?
         </p>
       </div>
@@ -658,6 +692,76 @@
         </button>
         <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition shadow-sm">
           Ya, Selesaikan & Hitung Nilai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN INSTALL PWA & KODE manifest.json / sw.js -->
+  <div id="modalPwaGuide" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 my-auto max-h-[88dvh] overflow-y-auto custom-scrollbar min-w-0">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div class="flex items-center space-x-3 min-w-0">
+          <img id="pwaModalLogoPreview" alt="Logo Pejuang NIP" class="w-11 h-11 rounded-xl shadow-xs shrink-0 border border-slate-200">
+          <div class="min-w-0">
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 truncate">Install Web App Pejuang NIP di HP</h3>
+            <p class="text-xs text-slate-500">Tetap web app penuh dengan dukungan PWA, manifest.json & sw.js</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modalPwaGuide')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 shrink-0" title="Tutup">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs text-slate-700 leading-relaxed">
+        <p class="text-justify">
+          Aplikasi ini sudah mengaktifkan <strong>manifest.json</strong>, <strong>Service Worker (sw.js)</strong>, dan <strong>ikon logo SVG/PNG</strong> secara otomatis agar dapat dipasang ke layar utama HP seperti aplikasi native tanpa meninggalkan pengalaman web app.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-200">
+            <div class="font-bold text-blue-950 mb-1">Android (Chrome / Edge)</div>
+            <p class="text-justify text-slate-700">
+              Ketuk tombol <strong>Install App</strong> atau buka menu titik tiga (⋮) di browser, lalu pilih <strong>"Tambahkan ke Layar Utama"</strong> / <strong>"Install aplikasi"</strong>.
+            </p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+            <div class="font-bold text-indigo-950 mb-1">iPhone / iPad (Safari)</div>
+            <p class="text-justify text-slate-700">
+              Ketuk ikon <strong>Bagikan / Share</strong> (kotak panah ke atas) di bilah Safari, lalu gulir ke bawah dan pilih <strong>"Tambah ke Layar Utama"</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kode Siap Pakai manifest.json & sw.js untuk Deploy Hosting Mandiri -->
+      <div class="space-y-3 pt-1 min-w-0">
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-900 text-slate-100">
+          <div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-xs">
+            <span class="font-mono font-bold text-amber-300">manifest.json</span>
+            <button onclick="copySnippet('manifest')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] font-semibold text-white transition">
+              Salin manifest.json
+            </button>
+          </div>
+          <pre id="code-manifest-json" class="p-3 text-[11px] font-mono overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-900 text-slate-100">
+          <div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-xs">
+            <span class="font-mono font-bold text-emerald-300">sw.js</span>
+            <button onclick="copySnippet('sw')" class="px-2.5 py-1 rounded-md bg-slate-700 hover:bg-slate-600 text-[11px] font-semibold text-white transition">
+              Salin sw.js
+            </button>
+          </div>
+          <pre id="code-sw-js" class="p-3 text-[11px] font-mono overflow-x-auto custom-scrollbar leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-end gap-2 pt-2">
+        <button id="btnTriggerNativePrompt" onclick="triggerNativeInstallFromModal()" class="hidden px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+          Munculkan Prompt Install
+        </button>
+        <button onclick="closeModal('modalPwaGuide')" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition">
+          Mengerti
         </button>
       </div>
     </div>
@@ -2921,7 +3025,7 @@
 
       if (chosenIdx === quizData.correct) {
         playBeep(850, 0.1);
-        feedback.className = "p-3.5 rounded-xl text-xs bg-emerald-50 border border-emerald-300 text-emerald-900 leading-relaxed";
+        feedback.className = "p-3.5 rounded-xl text-xs bg-emerald-50 border border-emerald-300 text-emerald-900 leading-relaxed text-justify";
         feedback.innerHTML = `<strong>Tepat Sekali!</strong> Jawaban Anda benar.<br><span class="mt-1 block text-emerald-700">${quizData.explanation}</span>`;
         
         const lesson = COURSE_LESSONS[currentLessonIdx];
@@ -2936,7 +3040,7 @@
         renderCourseSyllabus(document.getElementById('courseSearchInput').value);
       } else {
         playBeep(320, 0.12, 'sawtooth');
-        feedback.className = "p-3.5 rounded-xl text-xs bg-red-50 border border-red-300 text-red-900 leading-relaxed";
+        feedback.className = "p-3.5 rounded-xl text-xs bg-red-50 border border-red-300 text-red-900 leading-relaxed text-justify";
         feedback.innerHTML = `<strong>Belum Tepat.</strong> Kunci jawaban yang benar: <em>${quizData.options[quizData.correct]}</em>.<br><span class="mt-1 block text-red-700">${quizData.explanation}</span>`;
       }
     }
@@ -3373,9 +3477,9 @@
             <span class="text-xs font-bold uppercase text-slate-400">No. ${idx + 1} • ${q.type}</span>
             ${statusBadge}
           </div>
-          <div class="text-xs sm:text-sm font-semibold text-slate-800 mb-3 whitespace-pre-line break-words">${q.question}</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 mb-3 whitespace-pre-line break-words text-justify">${q.question}</div>
           <div class="space-y-2 mb-4">${optionsHtml}</div>
-          <div class="p-3.5 rounded-xl bg-slate-100/90 text-xs text-slate-700 border border-slate-200 leading-relaxed break-words">
+          <div class="p-3.5 rounded-xl bg-slate-100/90 text-xs text-slate-700 border border-slate-200 leading-relaxed break-words text-justify">
             <div class="font-bold text-slate-900 mb-1 flex items-center space-x-1.5">
               <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
               <span>Pembahasan & Logika Pemecahan Masalah:</span>
@@ -3444,9 +3548,9 @@
           <span class="text-xs font-bold text-blue-600 uppercase">Drill ${drillIndex + 1}/${drillQuestions.length} (Acak)</span>
           <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase shrink-0">${q.type}</span>
         </div>
-        <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words">${q.question}</div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words text-justify">${q.question}</div>
         <div class="space-y-2 pt-2">${optionsHtml}</div>
-        <div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed break-words"></div>
+        <div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify"></div>
         <div class="flex justify-between items-center pt-4 border-t border-slate-200 gap-2">
           <button onclick="navigateDrill(-1)" ${drillIndex === 0 ? 'disabled' : ''} class="text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-30 py-1">Sebelumnya</button>
           <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700 py-1">Soal Acak Berikutnya →</button>
@@ -3467,17 +3571,17 @@
         const isCorrect = chosenIdx === q.correct;
         if (isCorrect) {
           playBeep(850, 0.1);
-          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900";
+          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-emerald-50 border border-emerald-200 text-emerald-900 text-justify";
           feedback.innerHTML = `<strong>Tepat Sekali!</strong> Jawaban Anda benar (+5).<br><span class="mt-1 block">${q.explanation}</span>`;
         } else {
           playBeep(320, 0.15, 'sawtooth');
-          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-red-50 border border-red-200 text-red-900";
+          feedback.className = "mt-4 p-4 rounded-xl text-xs bg-red-50 border border-red-200 text-red-900 text-justify";
           feedback.innerHTML = `<strong>Kurang Tepat.</strong> Kunci yang benar adalah pilihan <strong>${String.fromCharCode(65 + q.correct)}</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
         }
       } else {
         playBeep(750, 0.08);
         const bobot = q.weights[chosenIdx];
-        feedback.className = "mt-4 p-4 rounded-xl text-xs bg-blue-50 border border-blue-200 text-blue-900";
+        feedback.className = "mt-4 p-4 rounded-xl text-xs bg-blue-50 border border-blue-200 text-blue-900 text-justify";
         feedback.innerHTML = `<strong>Pilihan Diterima.</strong> Anda memperoleh bobot <strong>${bobot} dari 5 poin</strong>.<br><span class="mt-1 block">${q.explanation}</span>`;
       }
     }
@@ -3492,64 +3596,312 @@
     }
 
     /* ========================================================
-       PWA INSTALLATION & SERVICE WORKER BLOB
+       ICON LOGO SVG, MANIFEST.JSON & SERVICE WORKER (sw.js)
        ======================================================== */
-    function setupPWA() {
-      const manifest = {
-        name: "Pejuang NIP - Kursus & CAT SKD",
+    const PEJUANG_NIP_SVG_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+      <defs>
+        <linearGradient id="bgNipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#1d4ed8"/>
+          <stop offset="55%" stop-color="#3730a3"/>
+          <stop offset="100%" stop-color="#d97706"/>
+        </linearGradient>
+        <linearGradient id="badgeGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fde68a"/>
+          <stop offset="100%" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+      <rect x="24" y="24" width="464" height="464" rx="116" fill="url(#bgNipGrad)"/>
+      <rect x="44" y="44" width="424" height="424" rx="98" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="6"/>
+      <path d="M256 76 L342 110 V184 C342 238 304 280 256 298 C208 280 170 238 170 184 V110 Z" fill="rgba(255,255,255,0.14)" stroke="url(#badgeGoldGrad)" stroke-width="6"/>
+      <polygon points="256,112 274,148 314,154 285,182 292,222 256,203 220,222 227,182 198,154 238,148" fill="url(#badgeGoldGrad)"/>
+      <text x="256" y="362" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="108" font-weight="900" letter-spacing="6">NIP</text>
+      <rect x="116" y="388" width="280" height="42" rx="21" fill="rgba(255,255,255,0.16)"/>
+      <text x="256" y="416" text-anchor="middle" fill="#fef3c7" font-family="system-ui, -apple-system, 'Plus Jakarta Sans', sans-serif" font-size="21" font-weight="800" letter-spacing="3">PEJUANG NIP</text>
+    </svg>`;
+
+    function getSvgLogoDataUrl() {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(PEJUANG_NIP_SVG_ICON)}`;
+    }
+
+    function renderSvgIconToPngDataUrl(size = 512) {
+      return new Promise((resolve) => {
+        const fallback = getSvgLogoDataUrl();
+        try {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.onerror = function() {
+            resolve(fallback);
+          };
+          img.src = fallback;
+        } catch (err) {
+          resolve(fallback);
+        }
+      });
+    }
+
+    function buildManifestObject(svgIconUrl, png192, png512) {
+      return {
+        name: "Pejuang NIP - Kursus & Simulasi CAT SKD",
         short_name: "Pejuang NIP",
-        start_url: window.location.href,
+        description: "Web App belajar mandiri modul SKD dan simulasi CAT Pejuang NIP yang dapat diinstal ke layar utama HP.",
+        start_url: "./index.html",
+        scope: "./",
         display: "standalone",
+        orientation: "portrait",
         background_color: "#f8fafc",
         theme_color: "#1e3a8a",
         icons: [
           {
-            src: "https://placehold.co/192x192/1e3a8a/ffffff.png?text=NIP",
+            src: png192 || "./icon-192.png",
             sizes: "192x192",
-            type: "image/png"
+            type: "image/png",
+            purpose: "any"
           },
           {
-            src: "https://placehold.co/512x512/1e3a8a/ffffff.png?text=PejuangNIP",
+            src: png512 || "./icon-512.png",
             sizes: "512x512",
-            type: "image/png"
+            type: "image/png",
+            purpose: "any"
           }
         ]
       };
-      const stringManifest = JSON.stringify(manifest);
-      const blob = new Blob([stringManifest], { type: 'application/json' });
+    }
+
+    function getSwScriptContent() {
+      return `// Ubah versi cache (v1 -> v2 -> v3) setiap kali melakukan update besar pada kode
+const CACHE_NAME = 'pejuang-nip-v1';
+
+const CORE_ASSETS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
+];
+
+// 1. Tahap Install: Simpan aset inti ke cache
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(CORE_ASSETS))
+      .catch((err) => console.warn('Gagal cache aset awal:', err))
+  );
+});
+
+// 2. Tahap Activate: Hapus cache versi lama
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((oldKey) => caches.delete(oldKey))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+// 3. Tahap Fetch: Ambil dari internet dulu, gunakan cache jika offline
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+
+  // Abaikan request API eksternal agar tidak di-cache
+  if (event.request.url.includes('googleapis.com')) return;
+
+  event.respondWith(
+    fetch(event.request)
+      .then((networkResponse) => {
+        if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME)
+            .then((cache) => cache.put(event.request, responseClone))
+            .catch(() => {});
+        }
+        return networkResponse;
+      })
+      .catch(() => {
+        return caches.match(event.request).then((cachedResponse) => {
+          if (cachedResponse) return cachedResponse;
+          if (event.request.mode === 'navigate') {
+            return caches.match('./index.html');
+          }
+          return new Response('', { status: 503, statusText: 'Offline' });
+        });
+      })
+  );
+});`;
+    }
+
+    function populatePwaModalSnippets(svgIconUrl, png192, png512) {
+      const logoPreview = document.getElementById('pwaModalLogoPreview');
+      if (logoPreview) logoPreview.src = png192 || svgIconUrl;
+
+      const deployManifest = buildManifestObject("./icon-pejuang-nip.svg", "./icon-192.png", "./icon-512.png");
+      const manifestPre = document.getElementById('code-manifest-json');
+      if (manifestPre) manifestPre.textContent = JSON.stringify(deployManifest, null, 2);
+
+      const swPre = document.getElementById('code-sw-js');
+      if (swPre) swPre.textContent = getSwScriptContent();
+
+      const nativeBtn = document.getElementById('btnTriggerNativePrompt');
+      if (nativeBtn) {
+        nativeBtn.classList.toggle('hidden', !deferredPrompt);
+      }
+
+      window.__pejuangNipIcons = { svgIconUrl, png192, png512 };
+    }
+
+    function copySnippet(type) {
+      playBeep(680, 0.06);
+      const sourceEl = document.getElementById(type === 'manifest' ? 'code-manifest-json' : 'code-sw-js');
+      if (!sourceEl) return;
+
+      const textToCopy = sourceEl.textContent || '';
+      const tempArea = document.createElement('textarea');
+      tempArea.value = textToCopy;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      document.body.removeChild(tempArea);
+
+      if (copied) {
+        showToast(`Kode ${type === 'manifest' ? 'manifest.json' : 'sw.js'} berhasil disalin!`);
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy)
+          .then(() => showToast(`Kode ${type === 'manifest' ? 'manifest.json' : 'sw.js'} berhasil disalin!`))
+          .catch(() => showToast("Salin manual teks kode yang tampil."));
+      } else {
+        showToast("Salin manual teks kode yang tampil.");
+      }
+    }
+
+    function checkStandaloneMode() {
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                           window.navigator.standalone === true;
+      const btnInstall = document.getElementById('btnInstall');
+      if (btnInstall && isStandalone) {
+        btnInstall.classList.add('hidden');
+      }
+    }
+
+    async function setupPWA() {
+      const svgIconUrl = getSvgLogoDataUrl();
+      const faviconEl = document.getElementById('favicon-svg');
+      if (faviconEl) faviconEl.setAttribute('href', svgIconUrl);
+
+      const png192 = await renderSvgIconToPngDataUrl(192);
+      const png512 = await renderSvgIconToPngDataUrl(512);
+
+      const headerLogo = document.getElementById('headerBrandLogo');
+      if (headerLogo) headerLogo.src = png192 || svgIconUrl;
+
+      const icon192Link = document.getElementById('icon-192-placeholder');
+      if (icon192Link) icon192Link.setAttribute('href', png192);
+
+      const icon512Link = document.getElementById('icon-512-placeholder');
+      if (icon512Link) icon512Link.setAttribute('href', png512);
+
+      const appleTouchEl = document.getElementById('apple-touch-icon-placeholder');
+      if (appleTouchEl) appleTouchEl.setAttribute('href', png192);
+
+      const manifest = buildManifestObject(svgIconUrl, png192, png512);
+      const stringManifest = JSON.stringify(manifest, null, 2);
+      const blob = new Blob([stringManifest], { type: 'application/manifest+json' });
       const manifestURL = URL.createObjectURL(blob);
       document.querySelector('#manifest-placeholder').setAttribute('href', manifestURL);
 
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', (e) => { self.skipWaiting(); });
-          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-          self.addEventListener('fetch', (e) => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
-        `;
-        const swBlob = new Blob([swCode], { type: 'text/javascript' });
-        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        const swBlob = new Blob([getSwScriptContent()], { type: 'application/javascript' });
+        const swUrl = URL.createObjectURL(swBlob);
+        navigator.serviceWorker.register(swUrl).catch(() => {});
       }
+
+      populatePwaModalSnippets(svgIconUrl, png192, png512);
+      checkStandaloneMode();
 
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
         deferredPrompt = e;
-        const btn = document.getElementById('btnPwaInstall');
+        const btn = document.getElementById('btnInstall');
         if (btn) btn.classList.remove('hidden');
+        const nativeBtn = document.getElementById('btnTriggerNativePrompt');
+        if (nativeBtn) nativeBtn.classList.remove('hidden');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        const btn = document.getElementById('btnInstall');
+        if (btn) btn.classList.add('hidden');
+        const nativeBtn = document.getElementById('btnTriggerNativePrompt');
+        if (nativeBtn) nativeBtn.classList.add('hidden');
+        showToast("Pejuang NIP sudah terpasang di layar utama HP Anda!");
       });
     }
 
-    function installPWA() {
+    function openPwaGuideModal() {
+      const icons = window.__pejuangNipIcons || {};
+      populatePwaModalSnippets(
+        icons.svgIconUrl || getSvgLogoDataUrl(),
+        icons.png192 || '',
+        icons.png512 || ''
+      );
+      const modal = document.getElementById('modalPwaGuide');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        lucide.createIcons();
+      }
+    }
+
+    function triggerNativeInstallFromModal() {
+      if (!deferredPrompt) {
+        openPwaGuideModal();
+        return;
+      }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult) => {
+        if (choiceResult.outcome === 'accepted') {
+          showToast("Web App Pejuang NIP berhasil dipasang ke HP!");
+          closeModal('modalPwaGuide');
+        } else {
+          showToast("Instalasi dibatalkan.");
+        }
+        deferredPrompt = null;
+        const nativeBtn = document.getElementById('btnTriggerNativePrompt');
+        if (nativeBtn) nativeBtn.classList.add('hidden');
+      });
+    }
+
+    async function installApp() {
+      playBeep(720, 0.08);
       if (deferredPrompt) {
         deferredPrompt.prompt();
-        deferredPrompt.userChoice.then((choiceResult) => {
-          if (choiceResult.outcome === 'accepted') {
-            showToast("Aplikasi Pejuang NIP berhasil dipasang!");
-          }
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
           deferredPrompt = null;
-          document.getElementById('btnPwaInstall').classList.add('hidden');
-        });
+          const btn = document.getElementById('btnInstall');
+          if (btn) btn.classList.add('hidden');
+          showToast("Web App Pejuang NIP berhasil dipasang ke HP!");
+        }
       } else {
-        showToast("Gunakan menu 'Tambahkan ke Layar Utama' pada browser untuk memasang.");
+        openPwaGuideModal();
       }
     }
 
