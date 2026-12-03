@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Pejuang NIP - Belajar Mandiri & Simulasi CAT SKD Terlengkap</title>
   <!-- Mobile & PWA Meta Tags -->
   <meta name="theme-color" content="#1e3a8a">
@@ -20,10 +20,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
+    html, body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
+      max-width: 100%;
+      overflow-x: clip;
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -35,6 +37,13 @@
     .custom-scrollbar::-webkit-scrollbar-thumb {
       background: #cbd5e1;
       border-radius: 9999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
     .pulse-danger {
       animation: pulseAlert 1.2s infinite;
@@ -51,106 +60,107 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white">
+<body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col overflow-x-clip">
 
-  <!-- Top Navigation Bar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('study')">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-blue-700 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
-          <i data-lucide="award" class="w-6 h-6"></i>
+  <!-- Top Navigation Bar (Z-index 40, aman & tidak terpotong di layar sempit) -->
+  <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200 sticky top-0 z-40 shadow-2xs w-full">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-16 py-2 flex items-center justify-between gap-2 min-w-0">
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-2.5 cursor-pointer min-w-0 shrink" onclick="switchTab('study')">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-blue-700 to-indigo-700 flex items-center justify-center text-white shadow-md shadow-blue-500/20 shrink-0">
+          <i data-lucide="award" class="w-5 h-5 sm:w-6 sm:h-6"></i>
         </div>
-        <div>
-          <div class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent flex items-center space-x-2">
-            <span>Pejuang NIP</span>
+        <div class="min-w-0">
+          <div class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-blue-700 via-indigo-600 to-amber-600 bg-clip-text text-transparent truncate">
+            Pejuang NIP
           </div>
-          <div class="text-[10px] text-slate-400 font-semibold tracking-wide">EDISI MODUL & BANK SOAL LENGKAP</div>
+          <div class="text-[9px] sm:text-[10px] text-slate-400 font-semibold tracking-wide truncate">MODUL & BANK SOAL SKD</div>
         </div>
       </div>
 
-      <!-- Main Navigation Tabs -->
-      <nav class="hidden md:flex items-center space-x-1 text-sm font-semibold">
-        <button id="nav-study" onclick="switchTab('study')" class="px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 text-blue-600 bg-blue-50">
+      <!-- Desktop Main Navigation Tabs -->
+      <nav class="hidden md:flex items-center space-x-1 text-sm font-semibold shrink-0">
+        <button id="nav-study" onclick="switchTab('study')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-blue-600 bg-blue-50">
           <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-          <span>Kursus & Modul Terstruktur</span>
+          <span>Kursus & Modul</span>
         </button>
-        <button id="nav-sim" onclick="switchTab('sim')" class="px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-sim" onclick="switchTab('sim')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="monitor" class="w-4 h-4"></i>
-          <span>Simulasi CAT Resmi</span>
+          <span>Simulasi CAT</span>
         </button>
-        <button id="nav-quiz" onclick="switchTab('quiz')" class="px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-quiz" onclick="switchTab('quiz')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="zap" class="w-4 h-4"></i>
-          <span>Latihan Drill Kilat</span>
+          <span>Drill Kilat</span>
         </button>
-        <button id="nav-tips" onclick="switchTab('tips')" class="px-4 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
+        <button id="nav-tips" onclick="switchTab('tips')" class="px-3.5 py-2 rounded-lg transition-colors flex items-center space-x-2 text-slate-600 hover:bg-slate-100">
           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-          <span>Strategi & Tips Lulus</span>
+          <span>Tips Lulus</span>
         </button>
       </nav>
 
-      <!-- Quick Audio / PWA Install / Action -->
-      <div class="flex items-center space-x-2">
-        <button id="btnPwaInstall" onclick="installPWA()" class="hidden bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-3 py-2 rounded-lg transition flex items-center space-x-1.5" title="Pasang Aplikasi di HP / Komputer">
+      <!-- Quick Audio / PWA Install / Action (Compact & Safe on Mobile) -->
+      <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
+        <button id="btnPwaInstall" onclick="installPWA()" class="hidden bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-lg transition items-center space-x-1" title="Pasang Aplikasi di HP / Komputer">
           <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Install App</span>
+          <span class="hidden lg:inline">Install</span>
         </button>
-        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" title="Toggle Suara Responsif">
+        <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 sm:p-2.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition" title="Toggle Suara Responsif">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm px-4 py-2 rounded-lg shadow-sm shadow-blue-500/20 transition flex items-center space-x-1.5">
-          <i data-lucide="play" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Mulai CAT</span>
+        <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-lg shadow-sm shadow-blue-500/20 transition flex items-center space-x-1">
+          <i data-lucide="play" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span>Mulai CAT</span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Nav Bar -->
-    <div class="md:hidden flex border-t border-slate-200 bg-white px-2 py-1 justify-around text-xs font-semibold text-slate-600">
-      <button onclick="switchTab('study')" class="p-2 flex flex-col items-center text-blue-600">
-        <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5"></i>
-        <span>Modul</span>
+    <!-- Mobile Tab Bar (Mudah diakses & tidak terpotong di HP 320px-430px) -->
+    <div class="md:hidden grid grid-cols-4 border-t border-slate-200 bg-white px-1 py-1 text-[11px] font-bold text-slate-600">
+      <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center text-blue-600 bg-blue-50/80 min-w-0">
+        <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5 shrink-0"></i>
+        <span class="truncate">Modul</span>
       </button>
-      <button onclick="switchTab('sim')" class="p-2 flex flex-col items-center">
-        <i data-lucide="monitor" class="w-4 h-4 mb-0.5"></i>
-        <span>CAT</span>
+      <button id="mnav-sim" onclick="switchTab('sim')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+        <i data-lucide="monitor" class="w-4 h-4 mb-0.5 shrink-0"></i>
+        <span class="truncate">CAT</span>
       </button>
-      <button onclick="switchTab('quiz')" class="p-2 flex flex-col items-center">
-        <i data-lucide="zap" class="w-4 h-4 mb-0.5"></i>
-        <span>Drill</span>
+      <button id="mnav-quiz" onclick="switchTab('quiz')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+        <i data-lucide="zap" class="w-4 h-4 mb-0.5 shrink-0"></i>
+        <span class="truncate">Drill</span>
       </button>
-      <button onclick="switchTab('tips')" class="p-2 flex flex-col items-center">
-        <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
-        <span>Tips</span>
+      <button id="mnav-tips" onclick="switchTab('tips')" class="py-1.5 px-1 rounded-lg flex flex-col items-center justify-center hover:bg-slate-50 min-w-0">
+        <i data-lucide="compass" class="w-4 h-4 mb-0.5 shrink-0"></i>
+        <span class="truncate">Tips</span>
       </button>
     </div>
   </header>
 
-  <!-- Notification Toast Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+  <!-- Safe Toast Notification Container (Penempatan aman di atas/tengah bawah agar tidak menutupi tombol aksi utama di pojok kanan bawah HP) -->
+  <div id="toastContainer" class="fixed bottom-20 sm:bottom-6 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex flex-col items-center sm:items-end space-y-2 pointer-events-none"></div>
 
   <!-- MAIN APP CONTAINER -->
-  <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+  <main class="flex-1 w-full max-w-7xl mx-auto px-3 py-4 sm:px-6 lg:px-8 sm:py-6 overflow-x-clip">
 
     <!-- TAB 1: KURSUS & RANGKUMAN MATERI (COURSE LMS SYSTEM) -->
-    <section id="tab-study-content" class="block space-y-6">
+    <section id="tab-study-content" class="block space-y-5 sm:space-y-6 min-w-0">
       
       <!-- Hero Banner Pejuang NIP -->
-      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-3xl text-white p-6 sm:p-8 shadow-xl relative overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-xl relative overflow-hidden">
         <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="max-w-3xl relative z-10 space-y-3">
-          <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-xs font-semibold tracking-wide border border-blue-400/30">
-            <i data-lucide="book-marked" class="w-3.5 h-3.5"></i>
+        <div class="max-w-3xl relative z-10 space-y-2.5 sm:space-y-3">
+          <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] sm:text-xs font-semibold tracking-wide border border-blue-400/30">
+            <i data-lucide="book-marked" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Kurikulum Terpadu SKD PermenPAN-RB & Sumber Resmi</span>
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug">
             Akademi Belajar Mandiri: Materi Ringkas & Bahasa Mudah Dipahami
           </h1>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
             Materi hasil ekstraksi dan sintesis buku resmi CPNS: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 45, Bhinneka Tunggal Ika, NKRI), Anti-Radikalisme, Penalaran Verbal/Numerik/Figural, hingga Mindset Skor 5 TKP. Pelajari bab materi secara mendalam dan uji pemahaman langsung di kuis checkpoint!
           </p>
-          <div class="pt-1 flex flex-wrap items-center gap-3">
-            <div class="flex items-center space-x-2 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">
-              <i data-lucide="check-circle" class="w-4 h-4"></i>
+          <div class="pt-1 flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center space-x-1.5 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-lg border border-amber-500/20">
+              <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
               <span id="course-progress-label">Progres Belajar: 0 Modul Selesai</span>
             </div>
             <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-1.5 rounded-lg transition text-xs flex items-center space-x-1.5">
@@ -161,25 +171,42 @@
         </div>
       </div>
 
+      <!-- Mobile Quick Toggle Bar for Daftar Modul (Mencegah daftar panjang menutupi/mendorong pelajaran jauh ke bawah di HP) -->
+      <div class="lg:hidden bg-white border border-slate-200 rounded-2xl p-3 shadow-2xs flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-blue-600">Silabus Pelajaran</div>
+          <div id="mobile-active-lesson-preview" class="text-xs font-bold text-slate-800 truncate">Modul 1: Nasionalisme</div>
+        </div>
+        <button id="btn-toggle-mobile-syllabus" onclick="toggleMobileSyllabus()" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center space-x-1.5">
+          <i id="mobile-syllabus-icon" data-lucide="list-filter" class="w-3.5 h-3.5"></i>
+          <span id="mobile-syllabus-btn-text">Daftar Modul</span>
+        </button>
+      </div>
+
       <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start min-w-0">
         
-        <!-- Left: Course Navigation Silabus (4 Cols) -->
-        <div class="lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-4 shadow-xs sticky top-20">
+        <!-- Left: Course Navigation Silabus (Collapsible on Mobile, Sticky Sidebar on Desktop) -->
+        <div id="syllabus-panel" class="hidden lg:block lg:col-span-4 bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs lg:sticky lg:top-20 min-w-0">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 class="font-extrabold text-slate-900 text-sm flex items-center space-x-1.5">
               <i data-lucide="list-ordered" class="w-4 h-4 text-blue-600"></i>
               <span>Daftar Modul Kursus</span>
             </h3>
-            <span class="text-[11px] font-bold text-slate-400" id="syllabus-count">0 Bab</span>
+            <div class="flex items-center space-x-2">
+              <span class="text-[11px] font-bold text-slate-400" id="syllabus-count">0 Bab</span>
+              <button onclick="toggleMobileSyllabus(false)" class="lg:hidden p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100" title="Tutup Daftar Modul">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
           </div>
 
           <!-- Course Filter by Category -->
-          <div class="flex gap-1 mb-3 overflow-x-auto pb-1 text-[11px] font-bold">
-            <button onclick="filterCourseCategory('all', this)" class="course-filter-btn px-2.5 py-1 rounded-md bg-blue-600 text-white">Semua</button>
-            <button onclick="filterCourseCategory('TWK', this)" class="course-filter-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200">TWK</button>
-            <button onclick="filterCourseCategory('TIU', this)" class="course-filter-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200">TIU</button>
-            <button onclick="filterCourseCategory('TKP', this)" class="course-filter-btn px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 hover:bg-slate-200">TKP</button>
+          <div class="flex gap-1.5 mb-3 overflow-x-auto no-scrollbar pb-1 text-[11px] font-bold">
+            <button onclick="filterCourseCategory('all', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-blue-600 text-white shrink-0">Semua</button>
+            <button onclick="filterCourseCategory('TWK', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TWK</button>
+            <button onclick="filterCourseCategory('TIU', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TIU</button>
+            <button onclick="filterCourseCategory('TKP', this)" class="course-filter-btn px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">TKP</button>
           </div>
 
           <!-- Search in Course -->
@@ -188,52 +215,52 @@
             <input type="text" id="courseSearchInput" onkeyup="searchCourseLessons(this.value)" placeholder="Cari materi, pasal, rumus..." class="w-full text-xs pl-8 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:outline-blue-500">
           </div>
 
-          <!-- Lesson List Group -->
-          <div id="course-lesson-list" class="space-y-1.5 max-h-[560px] overflow-y-auto custom-scrollbar pr-1">
+          <!-- Lesson List Group (Tinggi terkontrol agar tidak memakan ruang berlebih) -->
+          <div id="course-lesson-list" class="space-y-1.5 max-h-64 lg:max-h-[540px] overflow-y-auto custom-scrollbar pr-1">
             <!-- Dynamically populated via JS -->
           </div>
         </div>
 
         <!-- Right: Lesson Content Viewer (8 Cols) -->
-        <div class="lg:col-span-8 space-y-6">
-          <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div id="lesson-viewer-card" class="lg:col-span-8 space-y-6 min-w-0">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs min-w-0">
             
             <!-- Lesson Header -->
-            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100 mb-6">
-              <div class="space-y-1">
-                <div class="flex items-center space-x-2">
+            <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 pb-4 border-b border-slate-100 mb-5 sm:mb-6">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
                   <span id="lesson-category-badge" class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-blue-100 text-blue-800 uppercase">TWK</span>
                   <span id="lesson-read-time" class="text-xs text-slate-400 font-medium flex items-center space-x-1">
                     <i data-lucide="clock" class="w-3 h-3"></i>
                     <span>7 menit baca</span>
                   </span>
                 </div>
-                <h2 id="lesson-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">
+                <h2 id="lesson-title" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug break-words">
                   Memuat Modul Pembelajaran...
                 </h2>
               </div>
-              <button id="btn-mark-complete" onclick="toggleLessonComplete()" class="px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center space-x-1.5">
-                <i data-lucide="check" class="w-4 h-4 text-emerald-600"></i>
+              <button id="btn-mark-complete" onclick="toggleLessonComplete()" class="self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center space-x-1.5">
+                <i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span id="btn-complete-text">Tandai Selesai</span>
               </button>
             </div>
 
             <!-- Lesson Body Content -->
-            <div id="lesson-content-body" class="prose prose-slate max-w-none text-sm leading-relaxed space-y-4 text-slate-700">
+            <div id="lesson-content-body" class="prose prose-slate max-w-none text-xs sm:text-sm leading-relaxed space-y-4 text-slate-700 break-words">
               <!-- Injected via JS -->
             </div>
 
             <!-- Checkpoint Mini Quiz for this Lesson -->
-            <div class="mt-8 pt-6 border-t border-slate-200">
-              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-3">
-                <div class="flex items-center justify-between">
+            <div class="mt-7 pt-6 border-t border-slate-200">
+              <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-1">
                   <span class="text-xs font-extrabold text-indigo-700 flex items-center space-x-1.5 uppercase tracking-wide">
-                    <i data-lucide="help-circle" class="w-4 h-4"></i>
-                    <span>Kuis Pemahaman Cepat (Checkpoint)</span>
+                    <i data-lucide="help-circle" class="w-4 h-4 shrink-0"></i>
+                    <span>Kuis Pemahaman Cepat</span>
                   </span>
-                  <span class="text-[11px] text-slate-400 font-medium">Uji pemahaman materi ini</span>
+                  <span class="text-[11px] text-slate-400 font-medium">Checkpoint materi</span>
                 </div>
-                <p id="checkpoint-question" class="text-sm font-semibold text-slate-800">
+                <p id="checkpoint-question" class="text-xs sm:text-sm font-semibold text-slate-800 leading-relaxed">
                   Pertanyaan kuis...
                 </p>
                 <div id="checkpoint-options" class="grid grid-cols-1 gap-2 pt-1">
@@ -244,14 +271,14 @@
             </div>
 
             <!-- Bottom Lesson Navigation (Prev & Next Lesson) -->
-            <div class="mt-8 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-              <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center space-x-1">
-                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
-                <span>Bab Sebelumnya</span>
+            <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-bold transition flex items-center space-x-1">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Sebelumnya</span>
               </button>
-              <button id="btn-next-lesson" onclick="navigateLesson(1)" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center space-x-1">
-                <span>Bab Selanjutnya</span>
-                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              <button id="btn-next-lesson" onclick="navigateLesson(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center space-x-1">
+                <span>Selanjutnya</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
               </button>
             </div>
 
@@ -263,15 +290,15 @@
     </section>
 
     <!-- TAB 2: SIMULASI TRY OUT CAT RESMI -->
-    <section id="tab-sim-content" class="hidden space-y-6">
+    <section id="tab-sim-content" class="hidden space-y-5 sm:space-y-6 min-w-0">
       
       <!-- LOBBY / PRE-START MODAL OR VIEW -->
-      <div id="sim-lobby" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto shadow-sm">
-        <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="laptop" class="w-8 h-8"></i>
+      <div id="sim-lobby" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 text-center max-w-2xl mx-auto shadow-xs">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <i data-lucide="laptop" class="w-7 h-7 sm:w-8 sm:h-8"></i>
         </div>
-        <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Simulasi Try Out CAT Pejuang NIP</h2>
-        <p class="text-slate-500 text-sm mb-6 leading-relaxed">
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Simulasi Try Out CAT Pejuang NIP</h2>
+        <p class="text-slate-500 text-xs sm:text-sm mb-6 leading-relaxed">
           Sistem ujian realistis berstandar CAT BKN (PermenPAN-RB No. 27/2021 & kisi-kisi resmi). Setiap kali Anda menekan mulai, <strong>soal akan diacak dan dirotasi secara otomatis</strong> dari ratusan bank soal PDF agar tidak monoton.
           <br><br>
           <strong>Ketentuan Skor & Passing Grade:</strong>
@@ -280,102 +307,114 @@
           <br>• TKP: Skala Bobot 1 sampai 5 (Passing Grade: 166)
         </p>
 
-        <div class="grid grid-cols-3 gap-3 mb-6 text-left">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mb-6 text-left">
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Standar Ujian</div>
-            <div class="text-sm sm:text-base font-bold text-slate-800">110 Soal Resmi</div>
+            <div class="text-sm font-bold text-slate-800">110 Soal Resmi</div>
           </div>
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Alokasi Waktu</div>
-            <div class="text-sm sm:text-base font-bold text-slate-800">100 Menit</div>
+            <div class="text-sm font-bold text-slate-800">100 Menit</div>
           </div>
           <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div class="text-[11px] text-slate-400 uppercase font-semibold">Komposisi Soal</div>
-            <div class="text-sm sm:text-base font-bold text-blue-600">30 TWK | 35 TIU | 45 TKP</div>
+            <div class="text-sm font-bold text-blue-600">30 TWK | 35 TIU | 45 TKP</div>
           </div>
         </div>
 
         <div class="flex flex-col sm:flex-row justify-center gap-3">
-          <button onclick="startTryOut('full')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-3.5 rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center justify-center space-x-2">
-            <i data-lucide="play-circle" class="w-5 h-5"></i>
+          <button onclick="startTryOut('full')" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-blue-500/20 transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+            <i data-lucide="play-circle" class="w-5 h-5 shrink-0"></i>
             <span>Try Out Lengkap (110 Soal - 100 Menit)</span>
           </button>
-          <button onclick="startTryOut('short')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-6 py-3.5 rounded-xl transition flex items-center justify-center space-x-2">
-            <i data-lucide="zap" class="w-5 h-5"></i>
+          <button onclick="startTryOut('short')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3.5 rounded-xl transition flex items-center justify-center space-x-2 text-xs sm:text-sm">
+            <i data-lucide="zap" class="w-5 h-5 shrink-0"></i>
             <span>Try Out Kilat (30 Soal - 27 Menit)</span>
           </button>
         </div>
       </div>
 
-      <!-- ACTIVE CAT INTERFACE (BKN Realism) -->
-      <div id="sim-exam-screen" class="hidden">
+      <!-- ACTIVE CAT INTERFACE (BKN Realism & Mobile-First Ergonomics) -->
+      <div id="sim-exam-screen" class="hidden space-y-4 min-w-0">
         
         <!-- CAT Top Bar: Timer & Status -->
-        <div class="bg-white border border-slate-200 rounded-xl p-4 mb-4 flex flex-wrap items-center justify-between gap-4 shadow-xs">
-          <div class="flex items-center space-x-3">
-            <div class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs uppercase" id="cat-subtest-badge">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2.5 shadow-2xs">
+          <div class="flex flex-wrap items-center gap-2 min-w-0">
+            <div class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-[11px] uppercase" id="cat-subtest-badge">
               TWK - Tes Wawasan Kebangsaan
             </div>
-            <span class="text-slate-400 text-xs">|</span>
             <span class="text-xs font-semibold text-slate-600" id="cat-progress-text">Soal 1 dari 110</span>
           </div>
 
-          <!-- Countdown Timer -->
-          <div class="flex items-center space-x-4">
-            <div class="flex items-center space-x-2 text-slate-700 font-bold bg-slate-100 px-3 py-1.5 rounded-lg">
-              <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
-              <span id="cat-timer" class="font-mono text-base tracking-wider text-slate-900">100:00</span>
+          <!-- Countdown Timer & Finish Action -->
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center space-x-1.5 text-slate-700 font-bold bg-slate-100 px-2.5 py-1.5 rounded-lg">
+              <i data-lucide="clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
+              <span id="cat-timer" class="font-mono text-sm sm:text-base tracking-wider text-slate-900">100:00</span>
             </div>
-            <button onclick="finishExamConfirmation()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-4 py-2 rounded-lg transition shadow-xs flex items-center space-x-1.5">
-              <i data-lucide="check-square" class="w-4 h-4"></i>
-              <span>Selesai Ujian</span>
+            <button onclick="finishExamConfirmation()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs px-3 py-2 rounded-lg transition shadow-2xs flex items-center space-x-1">
+              <i data-lucide="check-square" class="w-4 h-4 shrink-0"></i>
+              <span>Selesai</span>
             </button>
           </div>
         </div>
 
+        <!-- Mobile Collapsible Drawer Toggle for Palet Nomor Soal -->
+        <div class="lg:hidden bg-white border border-slate-200 rounded-xl p-3 shadow-2xs flex items-center justify-between gap-2">
+          <div class="flex items-center space-x-2 min-w-0">
+            <i data-lucide="grid" class="w-4 h-4 text-blue-600 shrink-0"></i>
+            <span class="text-xs font-bold text-slate-800 truncate">Palet Nomor Soal</span>
+            <span id="mobile-answered-counter" class="text-[11px] font-semibold text-slate-500 shrink-0">(0/110)</span>
+          </div>
+          <button id="btn-toggle-palette" onclick="toggleMobilePalette()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center space-x-1 shrink-0">
+            <span id="toggle-palette-label">Buka Nomor</span>
+            <i id="toggle-palette-icon" data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
         <!-- Grid Layout: Question on Left, Numbers Navigation on Right -->
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 lg:gap-6 items-start min-w-0">
 
           <!-- Left Main Question Card (3 Cols) -->
-          <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs flex flex-col justify-between min-h-[480px]">
+          <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs flex flex-col justify-between min-h-[420px] min-w-0">
             <div>
-              <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
+              <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
                 <span class="text-xs font-bold text-slate-400 tracking-wider uppercase" id="cat-question-header">Nomor 1</span>
                 <span class="text-xs text-slate-400 font-medium" id="cat-source-tag">Modul Resmi SKD</span>
               </div>
 
               <!-- Question Text -->
-              <p id="cat-question-text" class="text-slate-800 text-base sm:text-lg font-medium leading-relaxed mb-6 whitespace-pre-line">
+              <p id="cat-question-text" class="text-slate-800 text-sm sm:text-lg font-medium leading-relaxed mb-5 whitespace-pre-line break-words">
                 Memuat soal...
               </p>
 
               <!-- Option Choices -->
-              <div id="cat-options-container" class="space-y-3">
+              <div id="cat-options-container" class="space-y-2.5 sm:space-y-3">
                 <!-- Injected via JS -->
               </div>
             </div>
 
-            <!-- Bottom Actions: Prev, Ragu-ragu, Next -->
-            <div class="pt-8 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-              <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold text-xs transition flex items-center space-x-1.5">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <!-- Bottom Actions: Prev, Ragu-ragu, Next (Selalu jelas & mudah disentuh di layar HP) -->
+            <div class="pt-6 mt-6 border-t border-slate-100 grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5">
+              <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 font-semibold text-xs transition flex items-center justify-center space-x-1">
+                <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
                 <span>Sebelumnya</span>
               </button>
 
-              <label class="flex items-center space-x-2 cursor-pointer bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 px-4 py-2 rounded-xl text-xs font-bold transition select-none">
+              <button id="btn-next-question" onclick="navigateQuestion(1)" class="px-4 sm:px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition flex items-center justify-center space-x-1 sm:order-3">
+                <span>Selanjutnya</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 shrink-0"></i>
+              </button>
+
+              <label class="col-span-2 sm:col-span-1 sm:order-2 flex items-center justify-center space-x-2 cursor-pointer bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 px-4 py-2.5 rounded-xl text-xs font-bold transition select-none">
                 <input type="checkbox" id="raguCheckbox" onchange="toggleRaguCurrent()" class="rounded border-amber-400 text-amber-600 focus:ring-0">
                 <span>Ragu - Ragu</span>
               </label>
-
-              <button id="btn-next-question" onclick="navigateQuestion(1)" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-md shadow-blue-500/20 transition flex items-center space-x-1.5">
-                <span>Selanjutnya</span>
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
             </div>
           </div>
 
-          <!-- Right Sidebar: Number Palette (1 Col) -->
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs">
+          <!-- Right Sidebar: Number Palette (Collapsible on Mobile, Always Visible on Desktop) -->
+          <div id="cat-palette-panel" class="hidden lg:block bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-2xs min-w-0">
             <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center justify-between">
               <span>Nomor Soal</span>
               <span id="answered-counter" class="text-xs font-normal text-slate-500">0/110 Terjawab</span>
@@ -383,26 +422,26 @@
 
             <!-- Legend -->
             <div class="grid grid-cols-3 gap-1 mb-4 text-[10px] text-slate-500 text-center font-medium">
-              <div class="flex items-center space-x-1">
-                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <div class="flex items-center justify-center space-x-1">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
                 <span>Dijawab</span>
               </div>
-              <div class="flex items-center space-x-1">
-                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <div class="flex items-center justify-center space-x-1">
+                <span class="w-3 h-3 rounded-full bg-amber-400 shrink-0"></span>
                 <span>Ragu</span>
               </div>
-              <div class="flex items-center space-x-1">
-                <span class="w-3 h-3 rounded-full bg-slate-200"></span>
+              <div class="flex items-center justify-center space-x-1">
+                <span class="w-3 h-3 rounded-full bg-slate-200 shrink-0"></span>
                 <span>Kosong</span>
               </div>
             </div>
 
             <!-- Numbers Grid -->
-            <div id="cat-numbers-grid" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto custom-scrollbar p-1">
+            <div id="cat-numbers-grid" class="grid grid-cols-5 gap-2 max-h-60 lg:max-h-72 overflow-y-auto custom-scrollbar p-1">
               <!-- Number buttons generated via JS -->
             </div>
 
-            <div class="mt-6 pt-4 border-t border-slate-100 space-y-2">
+            <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
               <button onclick="finishExamConfirmation()" class="w-full bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl text-xs transition">
                 Kumpulkan Lembar Ujian
               </button>
@@ -413,28 +452,28 @@
       </div>
 
       <!-- RESULTS & COMPREHENSIVE DISCUSSION SCREEN -->
-      <div id="sim-result-screen" class="hidden space-y-8">
+      <div id="sim-result-screen" class="hidden space-y-6 sm:space-y-8 min-w-0">
         
         <!-- Score Card Banner -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-8 shadow-sm">
           <div class="text-center max-w-xl mx-auto space-y-3">
             <div id="passing-status-badge" class="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase">
-              <!-- Injected by JS: Lulus / Belum Lulus -->
+              <!-- Injected by JS -->
             </div>
-            <h2 class="text-3xl font-extrabold text-slate-900" id="total-score-display">Skor Akhir: 0</h2>
-            <p id="result-verdict-text" class="text-slate-500 text-sm">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="total-score-display">Skor Akhir: 0</h2>
+            <p id="result-verdict-text" class="text-slate-500 text-xs sm:text-sm">
               Analisis kelulusan berdasarkan ambang batas resmi MenPAN-RB.
             </p>
           </div>
 
           <!-- Breakdown per subtes -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 sm:mt-8">
             <div class="p-4 rounded-xl border border-slate-100 bg-slate-50" id="card-score-twk">
               <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
                 <span class="font-bold">TWK</span>
                 <span id="twk-pg-target">Passing Grade: 65</span>
               </div>
-              <div class="text-2xl font-extrabold text-slate-800" id="score-twk-val">0</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-800" id="score-twk-val">0</div>
               <div class="text-xs mt-1" id="twk-status-label">-</div>
             </div>
 
@@ -443,7 +482,7 @@
                 <span class="font-bold">TIU</span>
                 <span id="tiu-pg-target">Passing Grade: 80</span>
               </div>
-              <div class="text-2xl font-extrabold text-slate-800" id="score-tiu-val">0</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-800" id="score-tiu-val">0</div>
               <div class="text-xs mt-1" id="tiu-status-label">-</div>
             </div>
 
@@ -452,17 +491,17 @@
                 <span class="font-bold">TKP</span>
                 <span id="tkp-pg-target">Passing Grade: 166</span>
               </div>
-              <div class="text-2xl font-extrabold text-slate-800" id="score-tkp-val">0</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-800" id="score-tkp-val">0</div>
               <div class="text-xs mt-1" id="tkp-status-label">-</div>
             </div>
           </div>
 
-          <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <button onclick="restartExam()" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition flex items-center space-x-2">
+          <div class="mt-6 flex flex-col sm:flex-row justify-center gap-2.5 sm:gap-3">
+            <button onclick="restartExam()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition flex items-center justify-center space-x-2">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               <span>Coba Paket Acak Baru</span>
             </button>
-            <button onclick="scrollToId('discussion-section')" class="px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition flex items-center space-x-2">
+            <button onclick="scrollToId('discussion-section')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50 transition flex items-center justify-center space-x-2">
               <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i>
               <span>Lihat Pembahasan Lengkap</span>
             </button>
@@ -470,14 +509,14 @@
         </div>
 
         <!-- Section: Pembahasan Detail Soal -->
-        <div id="discussion-section" class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 mb-6 gap-2">
+        <div id="discussion-section" class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-sm min-w-0">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 mb-6 gap-3">
             <div>
-              <h3 class="text-lg font-extrabold text-slate-900">Kunci Jawaban & Pembahasan Mendalam</h3>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Kunci Jawaban & Pembahasan Mendalam</h3>
               <p class="text-xs text-slate-500">Evaluasi setiap butir soal untuk memahami konsep dan trik pengerjaan cepat</p>
             </div>
-            <div class="flex items-center space-x-2">
-              <select id="discussionFilter" onchange="filterDiscussion(this.value)" class="text-xs border border-slate-200 rounded-lg p-2 font-medium bg-slate-50">
+            <div class="flex items-center">
+              <select id="discussionFilter" onchange="filterDiscussion(this.value)" class="w-full sm:w-auto text-xs border border-slate-200 rounded-lg p-2 font-medium bg-slate-50">
                 <option value="all">Semua Soal</option>
                 <option value="wrong">Soal Salah / Belum Terjawab</option>
                 <option value="twk">Hanya TWK</option>
@@ -488,7 +527,7 @@
           </div>
 
           <!-- Dynamic Discussion List -->
-          <div id="discussion-list" class="space-y-6">
+          <div id="discussion-list" class="space-y-4 sm:space-y-6">
             <!-- Injected by JS -->
           </div>
         </div>
@@ -498,28 +537,28 @@
     </section>
 
     <!-- TAB 3: BANK SOAL DRILL KILAT -->
-    <section id="tab-quiz-content" class="hidden space-y-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
+    <section id="tab-quiz-content" class="hidden space-y-6 min-w-0">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-6 shadow-2xs min-w-0">
         <div class="max-w-3xl">
-          <h2 class="text-xl font-bold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
-          <p class="text-xs text-slate-500 mb-4">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-1">Drill Latihan Cepat Berdasarkan Kategori Soal</h2>
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">
             Pilih topik spesifik yang ingin dilatih. Seluruh soal diambil lengkap dari 4 PDF panduan resmi dengan pembahasan jelas dan mudah dipahami. Soal akan <strong>diacak terus-menerus setiap kali tombol kategori diklik</strong>.
           </p>
-          <div class="flex flex-wrap gap-2 mb-6">
-            <button data-cat="all" onclick="setDrillCategory('all', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Semua Kategori</button>
-            <button data-cat="pancasila" onclick="setDrillCategory('pancasila', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pancasila & Butir P4</button>
-            <button data-cat="uud" onclick="setDrillCategory('uud', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">UUD 1945 & Konstitusi</button>
-            <button data-cat="tatanegara" onclick="setDrillCategory('tatanegara', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tata Negara & Otda</button>
-            <button data-cat="sejarah" onclick="setDrillCategory('sejarah', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Sejarah & Bela Negara</button>
-            <button data-cat="kebijakan" onclick="setDrillCategory('kebijakan', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Kebijakan Moneter & Fiskal</button>
-            <button data-cat="verbal" onclick="setDrillCategory('verbal', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Verbal (Sinonim/Antonim/Analogi)</button>
-            <button data-cat="tiu" onclick="setDrillCategory('tiu', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Numerik, Deret & Logika</button>
-            <button data-cat="tkp" onclick="setDrillCategory('tkp', this)" class="drill-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP Karakteristik Pribadi & Anti-Radikalisme</button>
+          <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
+            <button data-cat="all" onclick="setDrillCategory('all', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white">Semua Kategori</button>
+            <button data-cat="pancasila" onclick="setDrillCategory('pancasila', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Pancasila & Butir P4</button>
+            <button data-cat="uud" onclick="setDrillCategory('uud', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">UUD 1945 & Konstitusi</button>
+            <button data-cat="tatanegara" onclick="setDrillCategory('tatanegara', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Tata Negara & Otda</button>
+            <button data-cat="sejarah" onclick="setDrillCategory('sejarah', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Sejarah & Bela Negara</button>
+            <button data-cat="kebijakan" onclick="setDrillCategory('kebijakan', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">Kebijakan Moneter & Fiskal</button>
+            <button data-cat="verbal" onclick="setDrillCategory('verbal', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Verbal</button>
+            <button data-cat="tiu" onclick="setDrillCategory('tiu', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TIU Numerik & Logika</button>
+            <button data-cat="tkp" onclick="setDrillCategory('tkp', this)" class="drill-btn px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">TKP & Anti-Radikalisme</button>
           </div>
         </div>
 
         <!-- Drill Practice Container -->
-        <div id="drill-container" class="border border-slate-100 bg-slate-50/50 rounded-2xl p-6">
+        <div id="drill-container" class="border border-slate-100 bg-slate-50/70 rounded-2xl p-4 sm:p-6 min-w-0">
           <div id="drill-question-box" class="space-y-4">
             <!-- Injected via JS -->
           </div>
@@ -528,22 +567,22 @@
     </section>
 
     <!-- TAB 4: TIPS & STRATEGI PEJUANG NIP -->
-    <section id="tab-tips-content" class="hidden space-y-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
-        <h2 class="text-xl font-extrabold text-slate-900 mb-4 flex items-center space-x-2">
-          <i data-lucide="compass" class="w-5 h-5 text-indigo-600"></i>
+    <section id="tab-tips-content" class="hidden space-y-6 min-w-0">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-8 shadow-2xs min-w-0">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-3 flex items-center space-x-2">
+          <i data-lucide="compass" class="w-5 h-5 text-indigo-600 shrink-0"></i>
           <span>Strategi & Tip Praktis Menembus Seleksi CPNS (Pejuang NIP)</span>
         </h2>
-        <p class="text-sm text-slate-600 mb-6">
+        <p class="text-xs sm:text-sm text-slate-600 mb-6 leading-relaxed">
           Disarikan langsung dari buku panduan resmi BKN, E-Book BTW Bimbel CPNS 2020, Media Eduka 2021, dan Super Diktat Grasindo.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           
           <div class="space-y-4">
-            <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
+            <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/60 border border-blue-100">
               <h4 class="font-bold text-blue-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-600"></i>
+                <i data-lucide="heart-pulse" class="w-4 h-4 text-blue-600 shrink-0"></i>
                 <span>1. Persiapan Fisik & Mental H-1 Ujian</span>
               </h4>
               <ul class="text-xs text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
@@ -554,9 +593,9 @@
               </ul>
             </div>
 
-            <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
+            <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border border-amber-100">
               <h4 class="font-bold text-amber-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="timer" class="w-4 h-4 text-amber-600"></i>
+                <i data-lucide="timer" class="w-4 h-4 text-amber-600 shrink-0"></i>
                 <span>2. Manajemen Waktu 54 Detik (Strategi CAT)</span>
               </h4>
               <p class="text-xs text-slate-600 leading-relaxed">
@@ -569,24 +608,24 @@
           </div>
 
           <div class="space-y-4">
-            <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+            <div class="p-4 sm:p-5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
               <h4 class="font-bold text-emerald-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
                 <span>3. Trik Jitu Per Subtes Ujian</span>
               </h4>
-              <div class="text-xs text-slate-600 space-y-2">
+              <div class="text-xs text-slate-600 space-y-2 leading-relaxed">
                 <p>• <strong>TWK (Nasionalisme, Bela Negara, Pilar):</strong> Kuasai perbedaan pokok tokoh BPUPKI/PPKI, 4 kali amandemen UUD 45, hierarki hukum UU No. 12/2011, serta perlawanan fisik vs diplomasi.</p>
                 <p>• <strong>TIU (Verbal, Numerik, Logika, Figural):</strong> Untuk sinonim/antonim jangan pilih kata berbunyi mirip soal. Gunakan trik selisih deret bertingkat dan sifat distributif bilangan.</p>
                 <p>• <strong>TKP (Integritas, Pelayanan, Jejaring, Anti-Radikalisme):</strong> Selalu pilih opsi yang proaktif, berorientasi solusi tanpa konflik, patuh SOP kedinasan, dan menolak gratifikasi/radikalisme secara santun dan tegas.</p>
               </div>
             </div>
 
-            <div class="p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+            <div class="p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
               <h4 class="font-bold text-indigo-900 text-sm flex items-center space-x-2 mb-2">
-                <i data-lucide="target" class="w-4 h-4 text-indigo-600"></i>
+                <i data-lucide="target" class="w-4 h-4 text-indigo-600 shrink-0"></i>
                 <span>4. Ambang Batas Resmi Passing Grade SKD</span>
               </h4>
-              <div class="text-xs text-slate-600 space-y-1">
+              <div class="text-xs text-slate-600 space-y-1 leading-relaxed">
                 <p>• <strong>TWK (30 soal):</strong> Passing Grade 65 (Minimal 13 soal benar)</p>
                 <p>• <strong>TIU (35 soal):</strong> Passing Grade 80 (Minimal 16 soal benar)</p>
                 <p>• <strong>TKP (45 soal):</strong> Passing Grade 166 (Rata-rata bobot 3.69+ per butir)</p>
@@ -601,9 +640,9 @@
 
   </main>
 
-  <!-- MODAL KONFIRMASI SELESAI UJIAN -->
+  <!-- MODAL KONFIRMASI SELESAI UJIAN (Z-index 50) -->
   <div id="modalConfirm" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-100">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-xl border border-slate-100">
       <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center">
         <i data-lucide="alert-circle" class="w-6 h-6"></i>
       </div>
@@ -613,11 +652,11 @@
           Masih ada beberapa soal yang belum Anda jawab atau ditandai ragu-ragu. Apakah Anda yakin ingin menyelesaikan simulasi ini?
         </p>
       </div>
-      <div class="flex items-center justify-end space-x-3 pt-3">
-        <button onclick="closeModal('modalConfirm')" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+      <div class="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-2 sm:space-x-3 pt-2">
+        <button onclick="closeModal('modalConfirm')" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
           Kembali Kerjakan
         </button>
-        <button onclick="submitExam()" class="px-5 py-2 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition shadow-sm">
+        <button onclick="submitExam()" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white transition shadow-sm">
           Ya, Selesaikan & Hitung Nilai
         </button>
       </div>
@@ -636,10 +675,10 @@
         title: "Modul 1: Konsep Nasionalisme, Bentuk-Bentuk, & Peristiwa Sejarah",
         readTime: "7 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Pengertian Sederhana Nasionalisme</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Pengertian Sederhana Nasionalisme</h4>
           <p>Secara bahasa, nasionalisme berasal dari kata <em>nation</em> (bangsa). Menurut KBBI, nasionalisme adalah paham kebangsaan yang mengajarkan cinta mendalam terhadap bangsa dan tanah air sendiri. <strong>Penting:</strong> Nasionalisme Indonesia berbeda dengan <em>Chauvinisme</em>. Chauvinisme adalah rasa cinta bangsa yang membabi-buta hingga merendahkan bangsa lain (seperti fasisme Hitler), sedangkan nasionalisme Indonesia tetap menjunjung perdamaian dunia (Pembukaan UUD 1945 alinea IV).</p>
           
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Bentuk-Bentuk Nasionalisme yang Sering Muncul di Tes</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Bentuk-Bentuk Nasionalisme yang Sering Muncul di Tes</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Nasionalisme Kewarganegaraan (Sipil):</strong> Negara memperoleh legitimasi dari partisipasi aktif rakyatnya (kehendak politik bersama).</li>
             <li><strong>Nasionalisme Etnis:</strong> Semangat kebangsaan berakar dari kesamaan budaya asal atau etnis masyarakat.</li>
@@ -648,7 +687,7 @@
             <li><strong>Nasionalisme Agama:</strong> Legitimasi politik bersumber dari persamaan agama (contoh: partai keagamaan di beberapa negara).</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Tonggak Sejarah Bukti Nasionalisme Bangsa</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Tonggak Sejarah Bukti Nasionalisme Bangsa</h4>
           <p>• <strong>Pertempuran 5 Hari di Semarang (15-20 Okt 1945):</strong> Perlawanan sengit pemuda melawan tentara Jepang pasca dr. Kariadi gugur ditembak saat memeriksa tandon air.<br>
           • <strong>Pertempuran Surabaya (10 Nov 1945):</strong> Perang terbesar pasca kemerdekaan dipicu tewasnya Brigjen Mallaby dan penolakan ultimatum Sekutu, dipimpin Bung Tomo dan Gubernur Suryo.<br>
           • <strong>Bandung Lautan Api (23 Maret 1946):</strong> Politik bumi hangus sekitar 200.000 warga Bandung agar kota tidak dijadikan markas strategis Sekutu & NICA.<br>
@@ -672,10 +711,10 @@
         title: "Modul 2: Integritas Diri, Kredibilitas, & Anti-Korupsi",
         readTime: "7 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Apa itu Integritas?</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Apa itu Integritas?</h4>
           <p>Integritas berasal dari bahasa Latin <em>integer</em>, yang berarti utuh, lengkap, dan kukuh. Orang yang berintegritas memiliki keselarasan penuh antara apa yang dipikirkan di hati, diucapkan lewat kata-kata, dan dilakukan dalam perbuatan (prinsip <em>walk the talk</em>).</p>
           
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Dua Fungsi Utama Integritas</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Dua Fungsi Utama Integritas</h4>
           <div class="space-y-2">
             <div class="p-3 bg-slate-50 border rounded-xl">
               <strong>• Fungsi Kognitif (Kepala/Otak):</strong> Mencakup kecerdasan moral dan wawasan diri (self-insight). Mendorong individu memiliki ilmu pengetahuan dan pemahaman moral yang jernih.
@@ -685,7 +724,7 @@
             </div>
           </div>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Integritas vs Kredibilitas</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Integritas vs Kredibilitas</h4>
           <p>Kredibilitas berhubungan dengan <em>head</em> (kemampuan pikir, hard skill, kompetensi, dan pengalaman), sedangkan Integritas berhubungan dengan <em>heart</em> (nurani batin, kejujuran, komitmen, dan keteguhan etika). Sukses tanpa integritas adalah kegagalan semu.</p>
         `,
         quiz: {
@@ -706,10 +745,10 @@
         title: "Modul 3: Konsepsi Bela Negara & Landasan Hukum Konstitusi",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Hakikat Bela Negara</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Hakikat Bela Negara</h4>
           <p>Bela negara adalah sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada NKRI berdasarkan Pancasila dan UUD 1945. Dilaksanakan secara <strong>Fisik</strong> (mengangkat senjata saat agresi militer mengancam kedaulatan) maupun <strong>Non-Fisik</strong> (meningkatkan pendidikan, ketaatan hukum, pengabdian sesuai profesi, dan inovasi sains).</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Dasar Hukum Bela Negara</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Dasar Hukum Bela Negara</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Pasal 27 Ayat (3) UUD 1945:</strong> Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.</li>
             <li><strong>Pasal 30 Ayat (1) UUD 1945:</strong> Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.</li>
@@ -718,7 +757,7 @@
             <li><strong>Keppres No. 28 Tahun 2006:</strong> Menetapkan tanggal <strong>19 Desember</strong> sebagai Hari Bela Negara (memperingati berdirinya PDRI Bukittinggi tahun 1948).</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Lima Nilai Dasar Bela Negara</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Lima Nilai Dasar Bela Negara</h4>
           <p>1) Cinta tanah air, 2) Sadar berbangsa dan bernegara, 3) Setia pada Pancasila sebagai ideologi, 4) Rela berkorban untuk bangsa dan negara, 5) Memiliki kemampuan awal bela negara (psikis & jasmani).</p>
         `,
         quiz: {
@@ -739,14 +778,14 @@
         title: "Modul 4: Falsafah Pancasila, Sejarah Lahirnya, & 45 Butir P4 (Tap MPR I/2003)",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Kronologi Perumusan Pancasila</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Kronologi Perumusan Pancasila</h4>
           <p>• <strong>29 Mei 1945:</strong> Mr. Muh. Yamin mengusulkan Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat.<br>
           • <strong>31 Mei 1945:</strong> Prof. Dr. Soepomo mengusulkan teori Integralistik (Persatuan, Kekeluargaan, Keseimbangan Lahir Batin, Musyawarah, Keadilan Rakyat).<br>
           • <strong>1 Juni 1945:</strong> Ir. Soekarno menyampaikan pidato calon dasar negara yang dinamai <em>Pancasila</em>. Diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan), dan diperas lagi menjadi Ekasila (Gotong Royong).<br>
           • <strong>22 Juni 1945:</strong> Panitia Sembilan menyusun Piagam Jakarta (Jakarta Charter).<br>
           • <strong>18 Agustus 1945:</strong> PPKI mengesahkan UUD 1945 dan mengganti 7 kata pada sila pertama menjadi <em>Ketuhanan Yang Maha Esa</em> demi keutuhan bangsa.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Struktur 45 Butir Pengamalan Pancasila (Tap MPR No. I/MPR/2003)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Struktur 45 Butir Pengamalan Pancasila (Tap MPR No. I/MPR/2003)</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Sila 1 (Bintang Tunggal - 7 Butir):</strong> Toleransi antarumat beragama, tidak memaksakan agama/kepercayaan, kebebasan menjalankan ibadah sesuai keyakinan.</li>
             <li><strong>Sila 2 (Rantai Emas - 10 Butir):</strong> Mengakui persamaan harkat & derajat, tenggang rasa (tepa selira), gemar kegiatan kemanusiaan, membela kebenaran.</li>
@@ -768,10 +807,10 @@
         title: "Modul 5: UUD 1945 & Rangkuman Detail 4 Tahap Amandemen",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Karakteristik Konstitusi</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Karakteristik Konstitusi</h4>
           <p>UUD 1945 memiliki sifat tertulis, singkat, supel, dan memuat norma-norma dasar hukum tertinggi. Berfungsi sebagai <em>Alat Kontrol</em> norma hukum di bawahnya, <em>Pengatur</em> pembagian kekuasaan negara, dan <em>Penentu</em> hak-kewajiban warga negara.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Empat Tahap Amandemen (1999–2002)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Empat Tahap Amandemen (1999–2002)</h4>
           <div class="space-y-2 text-xs">
             <div class="p-3 bg-slate-50 border rounded-xl">
               <strong>• Amandemen I (19 Okt 1999):</strong> Pembatasan masa jabatan Presiden/Wapres maksimal 2 periode (Pasal 7). Pergeseran kekuasaan pembentukan UU ke DPR (Pasal 20).
@@ -800,18 +839,18 @@
         title: "Modul 6: Sistem Tata Negara, Hubungan Pusat-Daerah, & Kebijakan Fiskal/Moneter",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Sistem Pembagian Kekuasaan (Checks and Balances)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Sistem Pembagian Kekuasaan (Checks and Balances)</h4>
           <p>• <strong>Eksekutif:</strong> Presiden dan Wapres memegang kekuasaan pemerintahan (rule application function).<br>
           • <strong>Legislatif:</strong> DPR (fungsi legislasi, anggaran, pengawasan), DPD (aspirasi daerah), dan MPR (mengubah/menetapkan UUD serta melantik Presiden).<br>
           • <strong>Yudikatif:</strong> MA (kasasi dan uji materiil peraturan di bawah UU) dan MK (uji materiil UU terhadap UUD, sengketa kewenangan, pembubaran parpol, perselisihan pemilu).<br>
           • <strong>Eksaminatif:</strong> BPK (pemeriksaan tanggung jawab keuangan negara bebas dan mandiri).</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Urusan Pemerintahan Pusat vs Daerah (UU No. 23/2014)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Urusan Pemerintahan Pusat vs Daerah (UU No. 23/2014)</h4>
           <p>• <strong>Urusan Absolut (Murni Pusat):</strong> 1) Politik Luar Negeri, 2) Pertahanan, 3) Keamanan, 4) Yustisi/Peradilan, 5) Moneter & Fiskal Nasional, 6) Agama.<br>
           • <strong>Urusan Konkuren:</strong> Dibagi antara pusat, provinsi, dan kabupaten/kota dengan asas akuntabilitas, efisiensi, dan eksternalitas.<br>
           • <strong>Tiga Asas Pelaksanaan:</strong> Desentralisasi (penyerahan wewenang otonom), Dekonsentrasi (pelimpahan ke gubernur/perangkat vertikal), dan Tugas Pembantuan.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Kebijakan Moneter & Kebijakan Fiskal</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Kebijakan Moneter & Kebijakan Fiskal</h4>
           <p>• <strong>Kebijakan Moneter (Bank Indonesia):</strong> Mengatur peredaran uang dan suku bunga. <em>Tight Money Policy</em> (mengurangi uang beredar untuk rem inflasi dengan menaikkan suku bunga & cadangan kas) vs <em>Easy Money Policy</em> (menambah uang beredar untuk genjot ekonomi).<br>
           • <strong>Kebijakan Fiskal (Pemerintah/Kemenkeu):</strong> Mengatur penerimaan (pajak/PNBP) dan alokasi belanja negara (APBN).</p>
         `,
@@ -833,17 +872,17 @@
         title: "Modul 7: Anti-Radikalisme, Kerukunan Sosial & Karakter Moderasi Beragama",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Pengertian dan Karakteristik Radikalisme</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Pengertian dan Karakteristik Radikalisme</h4>
           <p>Radikalisme berasal dari kata <em>radix</em> (akar), yaitu paham atau gerakan yang menginginkan perubahan atau penjebolan tatanan sosial-politik secara drastis dengan cara kekerasan, intoleransi, dan pemaksaan kehendak. Dalam konteks kebangsaan, radikalisme menolak konsensus Pancasila, UUD 1945, dan keutuhan NKRI.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Faktor Pemicu Radikalisme</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Faktor Pemicu Radikalisme</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Faktor Pemikiran Dangkal:</strong> Memahami doktrin agama secara tekstual, kaku (rigid), dan eksklusif tanpa memahami substansi kedamaian.</li>
             <li><strong>Faktor Ekonomi & Sosial:</strong> Kemiskinan dan rasa termarjinalkan yang dimanfaatkan oknum penyebar doktrin kebencian.</li>
             <li><strong>Faktor Ruang Digital (Media Sosial):</strong> Penyebaran narasi hoaks, disinformasi SARA, dan segregasi kelompok di dunia maya.</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Peran ASN dalam Menangkal Radikalisme</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Peran ASN dalam Menangkal Radikalisme</h4>
           <p>ASN wajib berperan sebagai <strong>perekat dan pemersatu bangsa</strong> (UU No. 5/2014). Sikap yang harus diambil: proaktif mengklarifikasi hoaks, mengedepankan dialog lintas keyakinan, melaporkan potensi ancaman ke atasan secara prosedural, dan menolak doktrin intoleran di lingkungan kerja.</p>
         `,
         quiz: {
@@ -864,15 +903,15 @@
         title: "Modul 8: Strategi Jitu TIU Verbal (Sinonim, Antonim, Analogi, & Silogisme)",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Trik Menaklukkan Tes Sinonim & Antonim</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Trik Menaklukkan Tes Sinonim & Antonim</h4>
           <p>• <strong>Jangan terjebak bunyi mirip:</strong> Pilihan jawaban yang bunyinya paling mirip dengan soal hampir selalu merupakan pengecoh (distractor)!<br>
           • <strong>Kembalikan ke kata dasar/bahasa asing:</strong> Misalnya kata <em>mortalitas</em> berasal dari <em>mortality</em> (kematian), <em>akselerasi</em> dari <em>acceleration</em> (percepatan).<br>
           • <strong>Pada tes Antonim:</strong> Ingat selalu bahwa yang dicari adalah <em>lawan kata</em>! Soal antonim sering menyematkan sinonim di pilihan A/B untuk menjebak peserta yang tergesa-gesa.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Rumus Analogi (Padanan Hubungan Kata)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Rumus Analogi (Padanan Hubungan Kata)</h4>
           <p>Buat kalimat penghubung spesifik antara Kata 1 dan Kata 2, lalu terapkan pola yang sama persis dari kiri ke kanan. Hubungan umum: <em>Alat : Fungsi, Sebab : Akibat, Bagian : Kesatuan, Tempat : Objek, Bahan : Produk</em>.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Tiga Kaidah Penarikan Kesimpulan (Silogisme)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Tiga Kaidah Penarikan Kesimpulan (Silogisme)</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Modus Ponens:</strong> [p &rarr; q, p] &rarr; Kesimpulan: <strong>q</strong>.</li>
             <li><strong>Modus Tollens:</strong> [p &rarr; q, ~q] &rarr; Kesimpulan: <strong>~p</strong>.</li>
@@ -898,18 +937,18 @@
         title: "Modul 9: Trik Cepat Aritmetika Sosial, Aljabar, Deret & Perbandingan",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Aritmetika Sosial & Persentase</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Aritmetika Sosial & Persentase</h4>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Untung & Rugi:</strong> Untung = Jual - Beli; %Untung = (Untung / Beli) × 100%.</li>
             <li><strong>Bruto, Neto, Tara:</strong> Bruto (kotor) = Neto (bersih) + Tara (kemasan). %Tara dihitung dari Bruto.</li>
             <li><strong>Bunga Tunggal Bank:</strong> Bunga = Modal × Persen Bunga × Waktu.</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">2. Perbandingan Senilai vs Berbalik Nilai</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Perbandingan Senilai vs Berbalik Nilai</h4>
           <p>• <strong>Senilai:</strong> Nilai A naik &rarr; B ikut naik (jarak tempuh vs bensin). Rumus: A1 / B1 = A2 / B2.<br>
           • <strong>Berbalik Nilai:</strong> Nilai A naik &rarr; B malah turun (jumlah pekerja vs lama hari pengerjaan, kecepatan vs waktu tempuh). Rumus: A1 × B1 = A2 × B2.</p>
 
-          <h4 class="font-bold text-slate-900 text-base mt-4 mb-2">3. Trik Hitung Cepat & Deret Angka</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Trik Hitung Cepat & Deret Angka</h4>
           <p>• Gunakan bentuk aljabar: $a^2 - b^2 = (a-b)(a+b)$. Misal: $65^2 - 35^2 = (65-35)(65+35) = 30 \times 100 = 3.000$.<br>
           • <strong>Pola Deret:</strong> Perhatikan selisih tetap (aritmetika), rasio (geometri), selisih bertingkat, barisan Fibonacci (jumlah 2 suku sebelumnya), atau deret larik berseling ganjil-genap.</p>
         `,
@@ -926,7 +965,7 @@
         title: "Modul 10: Mindset Skor 5 Karakteristik Pribadi (Pelayanan, Jejaring, TIK & Profesionalisme)",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-base mb-2">1. Formula Jawaban Nilai 5 TKP</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Formula Jawaban Nilai 5 TKP</h4>
           <p>TKP tidak memiliki jawaban salah bernilai 0 (skala nilai 1 sampai 5). Kunci mendapatkan skor 5 adalah memilih opsi jawaban yang paling mencerminkan <strong>profil ideal Aparatur Sipil Negara</strong>:</p>
           <ul class="list-disc list-inside space-y-1">
             <li><strong>Pelayanan Publik (Skor 5):</strong> Responsif, ramah, menomorsatukan kepuasan pemohon layanan dengan tetap mematuhi SOP resmi. Mengutamakan lansia/ibu hamil tanpa menimbulkan kekacauan antrean.</li>
@@ -2407,13 +2446,7 @@
       "e. Meminta rekan kerja lain untuk melayaninya di loket terpisah"
     ],
     "explanation": "Opsi C (Skor 5) mencerminkan kepekaan situasi pelayanan, komunikasi persuasif dengan pengguna layanan lain, dan mencegah keributan secara bijaksana.",
-    "weights": [
-      1,
-      2,
-      5,
-      3,
-      4
-    ]
+    "weights": [1, 2, 5, 3, 4]
   },
   {
     "id": 98,
@@ -2428,13 +2461,7 @@
       "e. Mencatat dengan cermat dan menyampaikan keluhan pengunjung tersebut kepada pimpinan sebagai bahan evaluasi perbaikan instansi"
     ],
     "explanation": "Opsi E (Skor 5) memandang kritik dan komplain pelanggan sebagai sarana perbaikan mutu pelayanan instansi yang wajib ditindaklanjuti secara berjenjang ke pimpinan.",
-    "weights": [
-      4,
-      1,
-      2,
-      3,
-      5
-    ]
+    "weights": [4, 1, 2, 3, 5]
   },
   {
     "id": 99,
@@ -2449,13 +2476,7 @@
       "e. Mengajak rekan kerja untuk mogok melayani pengunjung tersebut"
     ],
     "explanation": "Opsi B (Skor 5) memperlihatkan kestabilan emosi, mampu mengendalikan situasi krisis pelayanan dengan kepala dingin, dan solutif.",
-    "weights": [
-      2,
-      5,
-      3,
-      4,
-      1
-    ]
+    "weights": [2, 5, 3, 4, 1]
   },
   {
     "id": 100,
@@ -2470,13 +2491,7 @@
       "e. Menyapa dengan ramah dan memintanya menunggu dengan sabar sampai jam tugas pelayanan Anda selesai"
     ],
     "explanation": "Opsi E (Skor 5) menunjukkan profesionalisme tinggi dan mendahulukan kewajiban pelayanan publik di atas urusan pribadi pertemanan.",
-    "weights": [
-      2,
-      3,
-      1,
-      1,
-      5
-    ]
+    "weights": [2, 3, 1, 1, 5]
   },
   {
     "id": 101,
@@ -2491,13 +2506,7 @@
       "e. Menuntaskan tanggung jawab berkas Anda terlebih dahulu, kemudian berinisiatif membantu rekan yang kelelahan melayani pemohon"
     ],
     "explanation": "Opsi E (Skor 5) mencerminkan tanggung jawab tuntas atas tugas kedinasan pribadi serta inisiatif kerja sama tim yang saling mendukung.",
-    "weights": [
-      3,
-      2,
-      2,
-      1,
-      5
-    ]
+    "weights": [3, 2, 2, 1, 5]
   },
   {
     "id": 102,
@@ -2512,13 +2521,7 @@
       "e. Kesamaan visi-misi, koordinasi yang terbuka, dan komitmen bersama seluruh anggota tim"
     ],
     "explanation": "Opsi E (Skor 5) merupakan fondasi utama sinergi jejaring kerja dan kinerja tim yang solid serta terarah.",
-    "weights": [
-      1,
-      2,
-      3,
-      2,
-      5
-    ]
+    "weights": [1, 2, 3, 2, 5]
   },
   {
     "id": 103,
@@ -2533,13 +2536,7 @@
       "e. Menjaga komunikasi timbal balik secara berkala, mendengarkan kebutuhan, dan menjunjung tinggi kepercayaan bersama"
     ],
     "explanation": "Opsi E (Skor 5) mengedepankan asas saling percaya (trust), komunikasi dua arah, dan profesionalisme kemitraan jangka panjang.",
-    "weights": [
-      2,
-      1,
-      3,
-      2,
-      5
-    ]
+    "weights": [2, 1, 3, 2, 5]
   },
   {
     "id": 104,
@@ -2554,13 +2551,7 @@
       "e. Meminta pendapat rekan apakah hal itu wajar dilakukan"
     ],
     "explanation": "Opsi C (Skor 5) membuktikan integritas moral sejati aparatur sipil negara yang menolak praktik suap dan KKN.",
-    "weights": [
-      1,
-      1,
-      5,
-      2,
-      2
-    ]
+    "weights": [1, 1, 5, 2, 2]
   },
   {
     "id": 105,
@@ -2575,13 +2566,7 @@
       "e. Membayar orang lain untuk menggantikan kehadiran Anda"
     ],
     "explanation": "Opsi B (Skor 5) memahami pembagian peran teknis (job desc) secara cermat, menjaga efisiensi kinerja, sekaligus tetap menjaga kebersamaan warga.",
-    "weights": [
-      2,
-      5,
-      1,
-      1,
-      3
-    ]
+    "weights": [2, 5, 1, 1, 3]
   },
   {
     "id": 106,
@@ -2596,13 +2581,7 @@
       "e. Menggunakan aplikasi hanya jika sedang diawasi"
     ],
     "explanation": "Opsi B (Skor 5) mencerminkan kemampuan adaptasi teknologi informasi, semangat belajar mandiri, dan kepedulian tim.",
-    "weights": [
-      1,
-      5,
-      2,
-      2,
-      2
-    ]
+    "weights": [1, 5, 2, 2, 2]
   },
   {
     "id": 107,
@@ -2617,13 +2596,7 @@
       "e. Langsung menyebarkan keburukan rekan tersebut di media sosial kantor"
     ],
     "explanation": "Opsi D (Skor 5) adalah tindakan paling tepat dan terukur dalam mitigasi anti-radikalisme di lingkungan kerja aparatur sipil negara.",
-    "weights": [
-      3,
-      2,
-      4,
-      5,
-      1
-    ]
+    "weights": [3, 2, 4, 5, 1]
   },
   {
     "id": 108,
@@ -2638,13 +2611,7 @@
       "e. Kemerosotan moral di kalangan generasi muda"
     ],
     "explanation": "Opsi D (Skor 5) mendefinisikan disintegrasi secara tepat menurut KBBI, yaitu keadaan tidak bersatu padu dan hilangnya keutuhan persatuan.",
-    "weights": [
-      2,
-      2,
-      3,
-      5,
-      1
-    ]
+    "weights": [2, 2, 3, 5, 1]
   }
 ];
 
@@ -2669,10 +2636,12 @@
     let drillIndex = 0;
     let deferredPrompt = null;
 
-    // Course System State
+    // Course & Mobile UI State
     let currentLessonIdx = 0;
     let completedLessons = {};
     let activeCourseCategory = 'all';
+    let isMobileSyllabusOpen = false;
+    let isMobilePaletteOpen = false;
 
     /* Fisher-Yates Shuffle Utility */
     function shuffleArray(arr) {
@@ -2718,19 +2687,24 @@
       lucide.createIcons();
     }
 
-    /* Tab Switcher */
+    /* Tab Switcher (Desktop & Mobile Sync) */
     function switchTab(tabId) {
       playBeep(450, 0.05);
       const tabs = ['study', 'sim', 'quiz', 'tips'];
       tabs.forEach(t => {
         const sec = document.getElementById(`tab-${t}-content`);
         const nav = document.getElementById(`nav-${t}`);
+        const mnav = document.getElementById(`mnav-${t}`);
         if (t === tabId) {
           sec.classList.remove('hidden');
           sec.classList.add('block');
           if (nav) {
             nav.classList.add('text-blue-600', 'bg-blue-50');
             nav.classList.remove('text-slate-600', 'hover:bg-slate-100');
+          }
+          if (mnav) {
+            mnav.classList.add('text-blue-600', 'bg-blue-50/80');
+            mnav.classList.remove('hover:bg-slate-50');
           }
         } else {
           sec.classList.add('hidden');
@@ -2739,6 +2713,10 @@
             nav.classList.remove('text-blue-600', 'bg-blue-50');
             nav.classList.add('text-slate-600', 'hover:bg-slate-100');
           }
+          if (mnav) {
+            mnav.classList.remove('text-blue-600', 'bg-blue-50/80');
+            mnav.classList.add('hover:bg-slate-50');
+          }
         }
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2746,22 +2724,67 @@
     }
 
     /* Toast Notification */
-    function showToast(message, type = 'info') {
+    function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      toast.className = "pointer-events-auto bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg flex items-center space-x-2 border border-slate-700 transform transition duration-300 opacity-90";
-      toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-blue-400"></i><span>${message}</span>`;
+      toast.className = "pointer-events-auto max-w-sm w-full sm:w-auto bg-slate-900 text-white text-xs px-4 py-2.5 rounded-xl shadow-lg flex items-center space-x-2 border border-slate-700 transition duration-300 opacity-95";
+      toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 text-blue-400 shrink-0"></i><span class="truncate">${message}</span>`;
       container.appendChild(toast);
       lucide.createIcons();
       setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-x-4');
-        setTimeout(() => toast.remove(), 350);
-      }, 2500);
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 2400);
     }
 
     function scrollToId(id) {
       const el = document.getElementById(id);
       if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ========================================================
+       MOBILE DRAWER / COLLAPSIBLE CONTROLS
+       ======================================================== */
+    function toggleMobileSyllabus(forceState = null) {
+      playBeep(500, 0.04);
+      isMobileSyllabusOpen = (forceState !== null) ? forceState : !isMobileSyllabusOpen;
+      const panel = document.getElementById('syllabus-panel');
+      const label = document.getElementById('mobile-syllabus-btn-text');
+      const icon = document.getElementById('mobile-syllabus-icon');
+
+      if (isMobileSyllabusOpen) {
+        panel.classList.remove('hidden');
+        panel.classList.add('block');
+        if (label) label.textContent = "Tutup Daftar";
+        if (icon) icon.setAttribute('data-lucide', 'chevron-up');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+        if (label) label.textContent = "Daftar Modul";
+        if (icon) icon.setAttribute('data-lucide', 'list-filter');
+      }
+      lucide.createIcons();
+    }
+
+    function toggleMobilePalette(forceState = null) {
+      playBeep(500, 0.04);
+      isMobilePaletteOpen = (forceState !== null) ? forceState : !isMobilePaletteOpen;
+      const panel = document.getElementById('cat-palette-panel');
+      const label = document.getElementById('toggle-palette-label');
+      const icon = document.getElementById('toggle-palette-icon');
+
+      if (isMobilePaletteOpen) {
+        panel.classList.remove('hidden');
+        panel.classList.add('block');
+        if (label) label.textContent = "Tutup Nomor";
+        if (icon) icon.setAttribute('data-lucide', 'chevron-up');
+      } else {
+        panel.classList.add('hidden');
+        panel.classList.remove('block');
+        if (label) label.textContent = "Buka Nomor";
+        if (icon) icon.setAttribute('data-lucide', 'chevron-down');
+      }
+      lucide.createIcons();
     }
 
     /* ========================================================
@@ -2783,12 +2806,18 @@
         const isDone = !!completedLessons[lesson.id];
 
         const itemBtn = document.createElement('button');
-        itemBtn.className = `w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between border ${
+        itemBtn.className = `w-full text-left p-2.5 rounded-xl text-xs transition flex items-center justify-between border min-w-0 ${
           isCurrent 
-            ? 'course-active border-blue-300 shadow-xs' 
+            ? 'course-active border-blue-300 shadow-2xs' 
             : 'bg-white hover:bg-slate-50 border-slate-100 text-slate-700'
         }`;
-        itemBtn.onclick = () => selectLesson(idx);
+        itemBtn.onclick = () => {
+          selectLesson(idx);
+          // Tutup otomatis daftar modul di HP setelah memilih bab agar materi langsung terlihat jelas
+          if (window.innerWidth < 1024) {
+            toggleMobileSyllabus(false);
+          }
+        };
 
         let badgeColor = "bg-slate-100 text-slate-600";
         if (lesson.category === 'TWK') badgeColor = "bg-red-50 text-red-700 border border-red-200";
@@ -2796,7 +2825,7 @@
         if (lesson.category === 'TKP') badgeColor = "bg-amber-50 text-amber-700 border border-amber-200";
 
         itemBtn.innerHTML = `
-          <div class="flex items-center space-x-2 truncate pr-2">
+          <div class="flex items-center space-x-2 min-w-0 pr-2">
             <span class="w-2 h-2 rounded-full ${isDone ? 'bg-emerald-500' : 'bg-slate-300'} shrink-0"></span>
             <span class="truncate font-medium">${lesson.title}</span>
           </div>
@@ -2816,6 +2845,9 @@
       if (!lesson) return;
 
       document.getElementById('lesson-title').textContent = lesson.title;
+      const mobilePreview = document.getElementById('mobile-active-lesson-preview');
+      if (mobilePreview) mobilePreview.textContent = lesson.title;
+
       document.getElementById('lesson-read-time').innerHTML = `<i data-lucide="clock" class="w-3 h-3"></i><span>${lesson.readTime} baca</span>`;
       
       const badge = document.getElementById('lesson-category-badge');
@@ -2826,28 +2858,25 @@
 
       document.getElementById('lesson-content-body').innerHTML = lesson.content;
 
-      // Update completion button
       const isDone = !!completedLessons[lesson.id];
       const btnText = document.getElementById('btn-complete-text');
       const btnMark = document.getElementById('btn-mark-complete');
       if (isDone) {
-        btnText.textContent = "Selesai Dipelajari ✓";
-        btnMark.className = "px-4 py-2 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-emerald-700 transition flex items-center space-x-1.5";
+        btnText.textContent = "Selesai ✓";
+        btnMark.className = "self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-emerald-700 transition flex items-center space-x-1.5";
       } else {
         btnText.textContent = "Tandai Selesai";
-        btnMark.className = "px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center space-x-1.5";
+        btnMark.className = "self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center space-x-1.5";
       }
 
-      // Checkpoint Quiz
       renderCheckpointQuiz(lesson);
 
-      // Prev / Next button states
       document.getElementById('btn-prev-lesson').disabled = (idx === 0);
       document.getElementById('btn-prev-lesson').classList.toggle('opacity-30', idx === 0);
       document.getElementById('btn-next-lesson').disabled = (idx === COURSE_LESSONS.length - 1);
       document.getElementById('btn-next-lesson').classList.toggle('opacity-30', idx === COURSE_LESSONS.length - 1);
 
-      renderCourseSyllabus();
+      renderCourseSyllabus(document.getElementById('courseSearchInput').value);
       lucide.createIcons();
     }
 
@@ -2867,8 +2896,8 @@
       qText.textContent = lesson.quiz.q;
       lesson.quiz.options.forEach((opt, optIdx) => {
         const btn = document.createElement('button');
-        btn.className = "checkpoint-opt text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 transition flex items-center justify-between";
-        btn.innerHTML = `<span>${opt}</span><span class="text-slate-300 font-bold">Pilih</span>`;
+        btn.className = "checkpoint-opt text-left p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-xs text-slate-700 transition flex items-center justify-between gap-2 min-w-0";
+        btn.innerHTML = `<span class="break-words">${opt}</span><span class="text-slate-400 font-bold shrink-0">Pilih</span>`;
         btn.onclick = () => checkCheckpointAnswer(optIdx, lesson.quiz);
         optContainer.appendChild(btn);
       });
@@ -2882,11 +2911,11 @@
       allBtns.forEach((b, i) => {
         b.classList.add('pointer-events-none');
         if (i === quizData.correct) {
-          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-900 transition flex items-center justify-between";
-          b.innerHTML = `<span>${quizData.options[i]}</span><span class="text-emerald-700 font-bold">✓ Benar</span>`;
+          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-emerald-400 bg-emerald-50 text-xs font-bold text-emerald-900 transition flex items-center justify-between gap-2";
+          b.innerHTML = `<span class="break-words">${quizData.options[i]}</span><span class="text-emerald-700 font-bold shrink-0">✓ Benar</span>`;
         } else if (i === chosenIdx) {
-          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-red-400 bg-red-50 text-xs font-bold text-red-900 transition flex items-center justify-between";
-          b.innerHTML = `<span>${quizData.options[i]}</span><span class="text-red-600 font-bold">✗ Pilihan Anda</span>`;
+          b.className = "checkpoint-opt text-left p-3 rounded-xl border border-red-400 bg-red-50 text-xs font-bold text-red-900 transition flex items-center justify-between gap-2";
+          b.innerHTML = `<span class="break-words">${quizData.options[i]}</span><span class="text-red-600 font-bold shrink-0">✗ Pilihan Anda</span>`;
         }
       });
 
@@ -2895,17 +2924,16 @@
         feedback.className = "p-3.5 rounded-xl text-xs bg-emerald-50 border border-emerald-300 text-emerald-900 leading-relaxed";
         feedback.innerHTML = `<strong>Tepat Sekali!</strong> Jawaban Anda benar.<br><span class="mt-1 block text-emerald-700">${quizData.explanation}</span>`;
         
-        // Tandai modul sebagai selesai
         const lesson = COURSE_LESSONS[currentLessonIdx];
         completedLessons[lesson.id] = true;
         const btnText = document.getElementById('btn-complete-text');
         const btnMark = document.getElementById('btn-mark-complete');
         if (btnText && btnMark) {
-          btnText.textContent = "Selesai Dipelajari ✓";
-          btnMark.className = "px-4 py-2 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-emerald-700 transition flex items-center space-x-1.5";
+          btnText.textContent = "Selesai ✓";
+          btnMark.className = "self-start shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border border-emerald-300 bg-emerald-50 text-emerald-700 transition flex items-center space-x-1.5";
         }
         updateProgressDisplay();
-        renderCourseSyllabus();
+        renderCourseSyllabus(document.getElementById('courseSearchInput').value);
       } else {
         playBeep(320, 0.12, 'sawtooth');
         feedback.className = "p-3.5 rounded-xl text-xs bg-red-50 border border-red-300 text-red-900 leading-relaxed";
@@ -2927,7 +2955,7 @@
       const total = COURSE_LESSONS.length;
       const label = document.getElementById('course-progress-label');
       if (label) {
-        label.textContent = `Progres Belajar: ${doneCount} dari ${total} Modul Selesai (${Math.round((doneCount/total)*100)}%)`;
+        label.textContent = `Progres Belajar: ${doneCount}/${total} Modul Selesai (${Math.round((doneCount/total)*100)}%)`;
       }
     }
 
@@ -2935,6 +2963,7 @@
       const target = currentLessonIdx + step;
       if (target >= 0 && target < COURSE_LESSONS.length) {
         selectLesson(target);
+        scrollToId('lesson-viewer-card');
       }
     }
 
@@ -2976,7 +3005,6 @@
     function startTryOut(mode = 'full') {
       playBeep(700, 0.1);
 
-      // Pisahkan bank soal per tipe untuk proporsi resmi BKN
       const poolTWK = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TWK'));
       const poolTIU = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TIU'));
       const poolTKP = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TKP'));
@@ -2986,23 +3014,23 @@
       let selectedTKP = [];
 
       if (mode === 'full') {
-        // Standar Resmi BKN: 110 Soal (30 TWK, 35 TIU, 45 TKP), 100 Menit
         selectedTWK = poolTWK.slice(0, 30);
         selectedTIU = poolTIU.slice(0, 35);
         selectedTKP = poolTKP.slice(0, 45);
-        remainingSeconds = 100 * 60; // 100 menit
+        remainingSeconds = 100 * 60;
       } else {
-        // Mode Singkat: 30 Soal (10 TWK, 10 TIU, 10 TKP), 27 Menit
         selectedTWK = poolTWK.slice(0, 10);
         selectedTIU = poolTIU.slice(0, 10);
         selectedTKP = poolTKP.slice(0, 10);
-        remainingSeconds = 27 * 60; // 27 menit
+        remainingSeconds = 27 * 60;
       }
 
       currentQuestions = [...selectedTWK, ...selectedTIU, ...selectedTKP];
       userAnswers = {};
       raguMap = {};
       currentQIdx = 0;
+      isMobilePaletteOpen = false;
+      toggleMobilePalette(false);
       
       document.getElementById('sim-lobby').classList.add('hidden');
       document.getElementById('sim-result-screen').classList.add('hidden');
@@ -3011,22 +3039,24 @@
       renderNumberPalette();
       renderExamQuestion(currentQIdx);
       startTimer();
-      showToast(`Paket Try Out ${mode === 'full' ? 'Lengkap (110 Soal)' : 'Kilat (30 Soal)'} Dimulai!`, "info");
+      showToast(`Try Out ${mode === 'full' ? 'Lengkap (110 Soal)' : 'Kilat (30 Soal)'} Dimulai!`);
     }
 
     function startTimer() {
       clearInterval(timerInterval);
+      const timerBox = document.getElementById('cat-timer').parentElement;
+      timerBox.classList.remove('bg-red-100', 'text-red-700', 'pulse-danger');
       updateTimerDisplay();
       timerInterval = setInterval(() => {
         remainingSeconds--;
         updateTimerDisplay();
         if (remainingSeconds <= 300 && remainingSeconds > 0) {
-          document.getElementById('cat-timer').parentElement.classList.add('bg-red-100', 'text-red-700', 'pulse-danger');
+          timerBox.classList.add('bg-red-100', 'text-red-700', 'pulse-danger');
         }
         if (remainingSeconds <= 0) {
           clearInterval(timerInterval);
           playBeep(300, 0.6, 'sawtooth');
-          showToast("Waktu Ujian Habis! Sistem mengumpulkan lembar jawaban otomatis.");
+          showToast("Waktu Ujian Habis! Lembar jawaban dikumpulkan.");
           submitExam();
         }
       }, 1000);
@@ -3064,13 +3094,20 @@
           bgClass += " ring-2 ring-blue-600 ring-offset-1";
         }
 
-        btn.className = `w-9 h-9 rounded-xl border text-xs flex items-center justify-center transition ${bgClass}`;
+        btn.className = `w-full h-9 rounded-xl border text-xs flex items-center justify-center transition ${bgClass}`;
         btn.textContent = idx + 1;
-        btn.onclick = () => jumpToQuestion(idx);
+        btn.onclick = () => {
+          jumpToQuestion(idx);
+          if (window.innerWidth < 1024) {
+            toggleMobilePalette(false);
+          }
+        };
         grid.appendChild(btn);
       });
 
       document.getElementById('answered-counter').textContent = `${answeredCount}/${currentQuestions.length} Terjawab`;
+      const mCounter = document.getElementById('mobile-answered-counter');
+      if (mCounter) mCounter.textContent = `(${answeredCount}/${currentQuestions.length})`;
     }
 
     function renderExamQuestion(index) {
@@ -3078,29 +3115,28 @@
       if (!q) return;
 
       document.getElementById('cat-question-header').textContent = `Soal No. ${index + 1} dari ${currentQuestions.length}`;
-      document.getElementById('cat-progress-text').textContent = `Soal ${index + 1} dari ${currentQuestions.length}`;
+      document.getElementById('cat-progress-text').textContent = `Soal ${index + 1}/${currentQuestions.length}`;
       document.getElementById('cat-source-tag').textContent = `Subtes: ${q.type}`;
       
       const badge = document.getElementById('cat-subtest-badge');
-      badge.textContent = `${q.type} - Standar SKD BKN`;
+      badge.textContent = `${q.type} - SKD`;
       if (q.type === 'TWK') {
-        badge.className = "px-3 py-1.5 rounded-lg bg-red-100 text-red-800 font-bold text-xs uppercase";
+        badge.className = "px-2.5 py-1 rounded-lg bg-red-100 text-red-800 font-bold text-[11px] uppercase";
       } else if (q.type === 'TIU') {
-        badge.className = "px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs uppercase";
+        badge.className = "px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-[11px] uppercase";
       } else {
-        badge.className = "px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs uppercase";
+        badge.className = "px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-[11px] uppercase";
       }
 
       document.getElementById('cat-question-text').textContent = q.question;
 
-      // Render Options
       const optionsContainer = document.getElementById('cat-options-container');
       optionsContainer.innerHTML = '';
 
       q.options.forEach((opt, optIdx) => {
         const isSelected = userAnswers[index] === optIdx;
         const optBtn = document.createElement('button');
-        optBtn.className = `w-full text-left p-4 rounded-xl border transition text-sm flex items-start space-x-3 select-none ${
+        optBtn.className = `w-full text-left p-3.5 sm:p-4 rounded-xl border transition text-xs sm:text-sm flex items-start space-x-3 select-none min-w-0 ${
           isSelected 
             ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500 font-medium text-blue-950' 
             : 'bg-white border-slate-200 hover:bg-slate-50 text-slate-700'
@@ -3109,21 +3145,19 @@
         optBtn.onclick = () => selectOption(index, optIdx);
 
         const circle = isSelected 
-          ? `<span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 font-bold">✓</span>`
-          : `<span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] text-slate-400 shrink-0 font-bold">${String.fromCharCode(65 + optIdx)}</span>`;
+          ? `<span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] shrink-0 font-bold mt-0.5">✓</span>`
+          : `<span class="w-5 h-5 rounded-full border border-slate-300 flex items-center justify-center text-[10px] text-slate-400 shrink-0 font-bold mt-0.5">${String.fromCharCode(65 + optIdx)}</span>`;
 
         optBtn.innerHTML = `
           ${circle}
-          <span class="leading-relaxed">${opt}</span>
+          <span class="leading-relaxed break-words min-w-0">${opt}</span>
         `;
         optionsContainer.appendChild(optBtn);
       });
 
-      // Update Ragu-ragu Checkbox
       const raguCheck = document.getElementById('raguCheckbox');
       raguCheck.checked = !!raguMap[index];
 
-      // Update Prev/Next buttons
       document.getElementById('btn-prev-question').disabled = (index === 0);
       document.getElementById('btn-prev-question').classList.toggle('opacity-40', index === 0);
 
@@ -3184,7 +3218,6 @@
       clearInterval(timerInterval);
       timerInterval = null;
 
-      // Scoring Calculation
       let twkScore = 0;
       let tiuScore = 0;
       let tkpScore = 0;
@@ -3216,7 +3249,6 @@
 
       const totalScore = twkScore + tiuScore + tkpScore;
 
-      // Passing Grade Resmi (atau proporsional jika mode 30 soal)
       const isFull = currentQuestions.length === 110;
       const twkThreshold = isFull ? 65 : Math.round(twkMax * 0.43);
       const tiuThreshold = isFull ? 80 : Math.round(tiuMax * 0.45);
@@ -3227,7 +3259,6 @@
       const passTkp = tkpScore >= tkpThreshold;
       const isLolos = passTwk && passTiu && passTkp;
 
-      // Render Results Screen
       document.getElementById('sim-exam-screen').classList.add('hidden');
       document.getElementById('sim-result-screen').classList.remove('hidden');
 
@@ -3246,24 +3277,20 @@
 
       document.getElementById('total-score-display').textContent = `Total Skor: ${totalScore} (Maks: ${twkMax + tiuMax + tkpMax})`;
 
-      // Targets Label
       document.getElementById('twk-pg-target').textContent = `Target PG: ${twkThreshold}`;
       document.getElementById('tiu-pg-target').textContent = `Target PG: ${tiuThreshold}`;
       document.getElementById('tkp-pg-target').textContent = `Target PG: ${tkpThreshold}`;
 
-      // Score TWK Card
       document.getElementById('score-twk-val').textContent = `${twkScore} / ${twkMax}`;
       document.getElementById('twk-status-label').innerHTML = passTwk
         ? `<span class="text-emerald-700 font-bold">✓ Lolos (≥ ${twkThreshold})</span>`
         : `<span class="text-red-600 font-bold">✗ Belum Lolos (&lt; ${twkThreshold})</span>`;
 
-      // Score TIU Card
       document.getElementById('score-tiu-val').textContent = `${tiuScore} / ${tiuMax}`;
       document.getElementById('tiu-status-label').innerHTML = passTiu
         ? `<span class="text-emerald-700 font-bold">✓ Lolos (≥ ${tiuThreshold})</span>`
         : `<span class="text-red-600 font-bold">✗ Belum Lolos (&lt; ${tiuThreshold})</span>`;
 
-      // Score TKP Card
       document.getElementById('score-tkp-val').textContent = `${tkpScore} / ${tkpMax}`;
       document.getElementById('tkp-status-label').innerHTML = passTkp
         ? `<span class="text-emerald-700 font-bold">✓ Lolos (≥ ${tkpThreshold})</span>`
@@ -3296,18 +3323,18 @@
         if (filter === 'tkp' && q.type !== 'TKP') return;
 
         const card = document.createElement('div');
-        card.className = `p-5 rounded-2xl border transition ${
+        card.className = `p-4 sm:p-5 rounded-2xl border transition min-w-0 ${
           isCorrect ? 'bg-slate-50/50 border-emerald-200' : 'bg-red-50/20 border-red-200'
         }`;
 
         let statusBadge = '';
         if (q.type === 'TKP') {
           const userBobot = isAnswered ? q.weights[userChoice] : 0;
-          statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold ${userBobot === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Bobot Diperoleh: ${userBobot}/5</span>`;
+          statusBadge = `<span class="px-2.5 py-1 rounded-md text-xs font-bold ${userBobot === 5 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">Bobot: ${userBobot}/5</span>`;
         } else {
           statusBadge = isCorrect
-            ? `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Jawaban Benar (+5)</span>`
-            : `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-800">${isAnswered ? 'Jawaban Salah (0)' : 'Tidak Dijawab (0)'}</span>`;
+            ? `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">Benar (+5)</span>`
+            : `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-red-100 text-red-800">${isAnswered ? 'Salah (0)' : 'Kosong (0)'}</span>`;
         }
 
         let optionsHtml = '';
@@ -3318,39 +3345,39 @@
           if (q.type !== 'TKP') {
             if (optI === q.correct) {
               optStyle = "bg-emerald-50 border-emerald-500 font-semibold text-emerald-950";
-              extraNote = `<span class="ml-auto text-xs text-emerald-700 font-bold">Kunci Jawaban</span>`;
+              extraNote = `<span class="text-[11px] text-emerald-700 font-bold shrink-0">Kunci</span>`;
             } else if (optI === userChoice && !isCorrect) {
               optStyle = "bg-red-50 border-red-400 font-semibold text-red-950";
-              extraNote = `<span class="ml-auto text-xs text-red-600 font-bold">Jawaban Anda</span>`;
+              extraNote = `<span class="text-[11px] text-red-600 font-bold shrink-0">Pilihan Anda</span>`;
             }
           } else {
             const w = q.weights[optI];
             if (optI === userChoice) {
               optStyle = "bg-blue-50 border-blue-400 font-semibold text-blue-950";
-              extraNote = `<span class="ml-auto text-xs text-blue-700 font-bold">Pilihan Anda (Poin: ${w})</span>`;
+              extraNote = `<span class="text-[11px] text-blue-700 font-bold shrink-0">Anda (${w}p)</span>`;
             } else {
-              extraNote = `<span class="ml-auto text-[11px] text-slate-400">Poin: ${w}</span>`;
+              extraNote = `<span class="text-[11px] text-slate-400 shrink-0">${w}p</span>`;
             }
           }
 
           optionsHtml += `
-            <div class="p-3 rounded-xl border text-xs flex items-center justify-between ${optStyle}">
-              <span>${opt}</span>
+            <div class="p-3 rounded-xl border text-xs flex items-start sm:items-center justify-between gap-2 ${optStyle} min-w-0">
+              <span class="break-words min-w-0">${opt}</span>
               ${extraNote}
             </div>
           `;
         });
 
         card.innerHTML = `
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase text-slate-400">Nomor ${idx + 1} • Subtes ${q.type}</span>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase text-slate-400">No. ${idx + 1} • ${q.type}</span>
             ${statusBadge}
           </div>
-          <div class="text-sm font-semibold text-slate-800 mb-3 whitespace-pre-line">${q.question}</div>
+          <div class="text-xs sm:text-sm font-semibold text-slate-800 mb-3 whitespace-pre-line break-words">${q.question}</div>
           <div class="space-y-2 mb-4">${optionsHtml}</div>
-          <div class="p-3.5 rounded-xl bg-slate-100/90 text-xs text-slate-700 border border-slate-200 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-slate-100/90 text-xs text-slate-700 border border-slate-200 leading-relaxed break-words">
             <div class="font-bold text-slate-900 mb-1 flex items-center space-x-1.5">
-              <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600"></i>
+              <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
               <span>Pembahasan & Logika Pemecahan Masalah:</span>
             </div>
             <div>${q.explanation}</div>
@@ -3389,7 +3416,6 @@
         activeBtn.classList.remove('bg-slate-100', 'text-slate-700');
       }
 
-      // Filter dan acak (shuffle) bank soal
       let filtered = MASTER_QUESTIONS.filter(q => q.category === cat || cat === 'all');
       if (filtered.length === 0) filtered = MASTER_QUESTIONS;
       
@@ -3406,24 +3432,24 @@
       let optionsHtml = '';
       q.options.forEach((opt, idx) => {
         optionsHtml += `
-          <button onclick="checkDrillAnswer(${idx})" class="drill-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs transition flex items-center justify-between">
-            <span>${opt}</span>
-            <span class="text-slate-300 font-bold">Pilih</span>
+          <button onclick="checkDrillAnswer(${idx})" class="drill-opt-btn w-full text-left p-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs transition flex items-center justify-between gap-2 min-w-0">
+            <span class="break-words min-w-0">${opt}</span>
+            <span class="text-slate-400 font-bold shrink-0">Pilih</span>
           </button>
         `;
       });
 
       box.innerHTML = `
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-blue-600 uppercase">Drill Soal ${drillIndex + 1} dari ${drillQuestions.length} (Acak Otomatis)</span>
-          <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase">${q.type}</span>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-blue-600 uppercase">Drill ${drillIndex + 1}/${drillQuestions.length} (Acak)</span>
+          <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase shrink-0">${q.type}</span>
         </div>
-        <div class="text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${q.question}</div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words">${q.question}</div>
         <div class="space-y-2 pt-2">${optionsHtml}</div>
-        <div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed"></div>
-        <div class="flex justify-between items-center pt-4 border-t border-slate-200">
-          <button onclick="navigateDrill(-1)" ${drillIndex === 0 ? 'disabled' : ''} class="text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-30">Sebelumnya</button>
-          <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700">Soal Acak Berikutnya →</button>
+        <div id="drill-feedback" class="hidden mt-4 p-4 rounded-xl text-xs leading-relaxed break-words"></div>
+        <div class="flex justify-between items-center pt-4 border-t border-slate-200 gap-2">
+          <button onclick="navigateDrill(-1)" ${drillIndex === 0 ? 'disabled' : ''} class="text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-30 py-1">Sebelumnya</button>
+          <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700 py-1">Soal Acak Berikutnya →</button>
         </div>
       `;
       lucide.createIcons();
@@ -3523,7 +3549,7 @@
           document.getElementById('btnPwaInstall').classList.add('hidden');
         });
       } else {
-        showToast("Untuk menginstal di iOS/Android, gunakan menu 'Tambahkan ke Layar Utama' (Add to Home Screen) pada browser.");
+        showToast("Gunakan menu 'Tambahkan ke Layar Utama' pada browser untuk memasang.");
       }
     }
 
