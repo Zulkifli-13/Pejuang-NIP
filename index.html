@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Pejuang NIP - Belajar Mandiri & Simulasi CAT SKD Terlengkap</title>
+  <title>Pejuang NIP - Belajar Mandiri &amp; Simulasi CAT SKD Terlengkap</title>
   <!-- Mobile & PWA Meta Tags -->
   <meta name="theme-color" content="#1e3a8a" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -90,20 +90,17 @@
       color: #1d4ed8 !important;
       font-weight: 700 !important;
     }
-    /* Rata kiri-kanan rapi untuk paragraf & teks bacaan tanpa merusak tombol/badge */
     .prose-justified p,
     .prose-justified li {
       text-align: justify;
       text-justify: inter-word;
       hyphens: auto;
     }
-    /* Highlight tab aktif mobile secara konsisten */
     .mnav-active {
       color: #2563eb !important;
       background-color: #eff6ff !important;
       box-shadow: inset 0 0 0 1px #bfdbfe;
     }
-    /* Bar navigasi soal CAT menempel agar selalu mudah diakses saat scroll di HP */
     .cat-action-sticky {
       position: sticky;
       bottom: 0;
@@ -116,10 +113,10 @@
 </head>
 <body class="text-slate-800 antialiased selection:bg-blue-600 selection:text-white min-h-dvh flex flex-col bg-slate-50">
 
-  <!-- Top Navigation Bar (sticky top-0 z-30 sesuai panduan agar tidak ikut tergulir) -->
+  <!-- Top Navigation Bar -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-30 shadow-card w-full safe-top">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 min-w-0">
-      <!-- Brand Identity Box (Kompak & proporsional di semua ukuran layar) -->
+      <!-- Brand Identity Box -->
       <div class="flex items-center space-x-2.5 cursor-pointer min-w-0 shrink-0" onclick="switchTab('study')">
         <img id="headerBrandLogo" alt="Logo Pejuang NIP" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl shadow-2xs border border-slate-200/80 shrink-0 object-cover">
         <div class="min-w-0">
@@ -148,7 +145,7 @@
         </button>
       </nav>
 
-      <!-- Quick Audio / PWA Install / Action (Compact & Safe on Mobile) -->
+      <!-- Quick Audio / PWA Install / Support Action -->
       <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
         <button id="btnInstall" onclick="installApp()" class="bg-emerald-50 hover:bg-emerald-100 active:scale-95 border border-emerald-200 text-emerald-800 text-xs font-bold px-2.5 py-2 rounded-xl transition flex items-center space-x-1" title="Pasang Web App Pejuang NIP di HP">
           <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
@@ -163,7 +160,7 @@
       </div>
     </div>
 
-    <!-- Mobile Tab Bar (Dilengkapi safe-bottom agar aman di HP dengan gesture bar) -->
+    <!-- Mobile Tab Bar -->
     <div class="md:hidden grid grid-cols-3 gap-1 border-t border-slate-100 bg-white/95 px-2 py-1.5 safe-bottom text-[11px] font-bold text-slate-600">
       <button id="mnav-study" onclick="switchTab('study')" class="py-1.5 px-1 rounded-xl flex flex-col items-center justify-center mnav-active min-w-0 transition-colors">
         <i data-lucide="graduation-cap" class="w-4 h-4 mb-0.5 shrink-0"></i>
@@ -180,7 +177,7 @@
     </div>
   </header>
 
-  <!-- Safe Toast Notification Container (Di bawah header pada HP agar tidak menutupi tombol aksi atau bar bawah) -->
+  <!-- Safe Toast Notification Container -->
   <div id="toastContainer" class="fixed top-28 md:top-20 inset-x-3 sm:inset-x-auto sm:right-6 z-50 flex flex-col items-center sm:items-end space-y-2 pointer-events-none"></div>
 
   <!-- MAIN APP CONTAINER -->
@@ -189,7 +186,7 @@
     <!-- TAB 1: KURSUS & RANGKUMAN MATERI (COURSE LMS SYSTEM) -->
     <section id="tab-study-content" class="block space-y-4 sm:space-y-6 min-w-0">
       
-      <!-- Hero Banner Pejuang NIP (Teks rata kiri-kanan, tampilan bersih & progresif) -->
+      <!-- Hero Banner Pejuang NIP -->
       <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-900 rounded-2xl sm:rounded-3xl text-white p-5 sm:p-8 shadow-elevated relative overflow-hidden border border-slate-800/80">
         <div class="absolute -right-10 -bottom-10 w-72 h-72 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="max-w-3xl relative z-10 space-y-3">
@@ -197,12 +194,12 @@
             Akademi Belajar Mandiri: Materi Ringkas &amp; Bahasa Mudah Dipahami
           </h1>
           <p class="text-slate-300 text-xs sm:text-sm leading-relaxed text-justify">
-            Materi hasil ekstraksi dan sintesis buku resmi CPNS: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 45, Bhinneka Tunggal Ika, NKRI), Anti-Radikalisme, Penalaran Verbal/Numerik/Figural, hingga Mindset Skor 5 TKP. Pelajari bab materi secara mendalam dan uji pemahaman langsung di kuis checkpoint!
+            Materi hasil ekstraksi dan sintesis seluruh PDF modul &amp; bank soal SKD CPNS: Nasionalisme, Integritas &amp; Anti-Korupsi, Bela Negara &amp; Sishankamrata, Pilar Negara (Pancasila &amp; 45 Butir, UUD 1945 &amp; 4 Tahap Amandemen, NKRI &amp; Wawasan Nusantara, Bhinneka Tunggal Ika), Sistem Pemerintahan &amp; Demokrasi, Sejarah &amp; Perjanjian Penting, Anti-Radikalisme &amp; Kewaspadaan Dini, Ejaan Bahasa Indonesia (PUEBI), Penalaran Verbal, Numerik, Statistika, Kecepatan &amp; Himpunan, Deret &amp; Analitis, hingga TKP (Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti-Radikalisme). Dilengkapi sistem rotasi anti-soal-sama!
           </p>
           <div class="pt-1 flex flex-wrap items-center gap-2.5">
             <div class="flex items-center space-x-1.5 text-xs text-amber-300 bg-amber-500/10 px-3 py-1.5 rounded-xl border border-amber-400/20 font-medium">
               <i data-lucide="check-circle" class="w-4 h-4 shrink-0"></i>
-              <span id="course-progress-label">Progres Belajar: 0/10 Modul Selesai (0%)</span>
+              <span id="course-progress-label">Progres Belajar: 0/16 Modul Selesai (0%)</span>
             </div>
             <button onclick="startTryOutPrompt()" class="bg-blue-600 hover:bg-blue-500 active:scale-95 text-white font-bold px-4 py-1.5 rounded-xl transition text-xs flex items-center space-x-1.5 shadow-sm">
               <i data-lucide="play" class="w-3.5 h-3.5"></i>
@@ -212,7 +209,7 @@
         </div>
       </div>
 
-      <!-- Mobile Quick Toggle Bar for Daftar Modul (Mengalir normal saat scroll di HP agar tidak menutupi teks) -->
+      <!-- Mobile Quick Toggle Bar for Daftar Modul -->
       <div class="lg:hidden bg-white border border-slate-200/90 rounded-2xl p-2.5 sm:p-3.5 shadow-card flex items-center justify-between gap-2.5">
         <div class="min-w-0">
           <div class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600">Modul Aktif</div>
@@ -227,7 +224,7 @@
       <!-- COURSE LAYOUT: SIDEBAR SILABUS + LESSON VIEWER -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start min-w-0">
         
-        <!-- Left: Course Navigation Silabus (Collapsible on Mobile, Sticky Sidebar on Desktop) -->
+        <!-- Left: Course Navigation Silabus -->
         <div id="syllabus-panel" class="hidden lg:block lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl p-4 shadow-card lg:sticky lg:top-20 min-w-0">
           <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
             <h3 class="font-extrabold text-slate-900 text-sm flex items-center space-x-1.5">
@@ -262,7 +259,7 @@
           </div>
         </div>
 
-        <!-- Right: Lesson Content Viewer (8 Cols) -->
+        <!-- Right: Lesson Content Viewer -->
         <div id="lesson-viewer-card" class="lg:col-span-8 space-y-6 min-w-0">
           <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 lg:p-8 shadow-card min-w-0">
             
@@ -311,7 +308,7 @@
               </div>
             </div>
 
-            <!-- Bottom Lesson Navigation (Prev & Next Lesson) -->
+            <!-- Bottom Lesson Navigation -->
             <div class="mt-7 pt-4 border-t border-slate-100 flex items-center justify-between gap-2.5">
               <button id="btn-prev-lesson" onclick="navigateLesson(-1)" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 active:scale-95 text-slate-700 text-xs font-bold transition flex items-center space-x-1.5">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5 shrink-0"></i>
@@ -333,7 +330,7 @@
     <!-- TAB 2: SIMULASI TRY OUT CAT RESMI -->
     <section id="tab-sim-content" class="hidden space-y-4 sm:space-y-6 min-w-0">
       
-      <!-- LOBBY / PRE-START MODAL OR VIEW -->
+      <!-- LOBBY -->
       <div id="sim-lobby" class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-10 text-center max-w-2xl mx-auto shadow-card">
         <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 border border-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
           <i data-lucide="laptop" class="w-7 h-7 sm:w-8 sm:h-8"></i>
@@ -375,10 +372,10 @@
         </div>
       </div>
 
-      <!-- ACTIVE CAT INTERFACE (BKN Realism & Mobile-First Ergonomics) -->
+      <!-- ACTIVE CAT INTERFACE -->
       <div id="sim-exam-screen" class="hidden space-y-3.5 sm:space-y-4 min-w-0">
         
-        <!-- CAT Sticky Status & Timer Bar di bawah header utama agar waktu selalu terlihat di HP -->
+        <!-- CAT Sticky Status & Timer Bar -->
         <div class="bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3 sm:p-4 sticky top-[6.5rem] md:top-[4.5rem] z-20 flex flex-wrap items-center justify-between gap-2.5 shadow-card">
           <div class="flex flex-wrap items-center gap-2 min-w-0">
             <div class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-[11px] uppercase" id="cat-subtest-badge">
@@ -387,7 +384,6 @@
             <span class="text-xs font-semibold text-slate-600" id="cat-progress-text">Soal 1 dari 110</span>
           </div>
 
-          <!-- Countdown Timer & Finish Action -->
           <div class="flex items-center gap-2 shrink-0">
             <div class="flex items-center space-x-1.5 text-slate-700 font-bold bg-slate-100 px-2.5 py-1.5 rounded-xl transition-colors">
               <i data-lucide="clock" class="w-4 h-4 text-blue-600 shrink-0"></i>
@@ -416,7 +412,7 @@
         <!-- Grid Layout: Question on Left, Numbers Navigation on Right -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 lg:gap-6 items-start min-w-0">
 
-          <!-- Left Main Question Card (3 Cols) -->
+          <!-- Left Main Question Card -->
           <div class="lg:col-span-3 bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-7 lg:p-8 shadow-card flex flex-col justify-between min-h-[420px] min-w-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
@@ -424,18 +420,16 @@
                 <span class="text-xs text-slate-400 font-medium" id="cat-source-tag">Modul Resmi SKD</span>
               </div>
 
-              <!-- Question Text -->
               <p id="cat-question-text" class="text-slate-800 text-sm sm:text-lg font-medium leading-relaxed mb-5 whitespace-pre-line break-words text-justify">
                 Memuat soal...
               </p>
 
-              <!-- Option Choices -->
               <div id="cat-options-container" class="space-y-2.5 sm:space-y-3">
                 <!-- Injected via JS -->
               </div>
             </div>
 
-            <!-- Bottom Actions: Prev, Ragu-ragu, Next (Sticky di bawah kartu soal agar tetap terjangkau saat scroll) -->
+            <!-- Bottom Actions -->
             <div class="cat-action-sticky pt-4 mt-6 -mx-4 sm:-mx-7 lg:-mx-8 px-4 sm:px-7 lg:px-8 border-t border-slate-100 rounded-b-2xl grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-between gap-2.5 shadow-[0_-4px_12px_-4px_rgb(15_23_42/0.06)]">
               <button id="btn-prev-question" onclick="navigateQuestion(-1)" class="px-3.5 sm:px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 active:scale-95 font-semibold text-xs transition flex items-center justify-center space-x-1">
                 <i data-lucide="chevron-left" class="w-4 h-4 shrink-0"></i>
@@ -454,14 +448,13 @@
             </div>
           </div>
 
-          <!-- Right Sidebar: Number Palette (Collapsible on Mobile, Sticky on Desktop) -->
+          <!-- Right Sidebar: Number Palette -->
           <div id="cat-palette-panel" class="hidden lg:block bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-card lg:sticky lg:top-36 min-w-0">
             <h4 class="font-bold text-slate-900 text-sm mb-3 flex items-center justify-between">
               <span>Nomor Soal</span>
               <span id="answered-counter" class="text-xs font-normal text-slate-500">0/110 Terjawab</span>
             </h4>
 
-            <!-- Legend -->
             <div class="grid grid-cols-3 gap-1 mb-4 text-[10px] text-slate-500 text-center font-medium">
               <div class="flex items-center justify-center space-x-1">
                 <span class="w-3 h-3 rounded-full bg-emerald-500 shrink-0"></span>
@@ -477,7 +470,6 @@
               </div>
             </div>
 
-            <!-- Numbers Grid -->
             <div id="cat-numbers-grid" class="grid grid-cols-5 gap-2 max-h-60 lg:max-h-72 overflow-y-auto custom-scrollbar p-1">
               <!-- Number buttons generated via JS -->
             </div>
@@ -495,19 +487,15 @@
       <!-- RESULTS & COMPREHENSIVE DISCUSSION SCREEN -->
       <div id="sim-result-screen" class="hidden space-y-5 sm:space-y-7 min-w-0">
         
-        <!-- Score Card Banner -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-8 shadow-card">
           <div class="text-center max-w-xl mx-auto space-y-3">
-            <div id="passing-status-badge" class="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase">
-              <!-- Injected by JS -->
-            </div>
+            <div id="passing-status-badge" class="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-full text-xs font-extrabold uppercase"></div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900" id="total-score-display">Skor Akhir: 0</h2>
             <p id="result-verdict-text" class="text-slate-500 text-xs sm:text-sm">
               Analisis kelulusan berdasarkan ambang batas resmi MenPAN-RB.
             </p>
           </div>
 
-          <!-- Breakdown per subtes -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mt-6 sm:mt-8">
             <div class="p-4 rounded-xl border border-slate-200/70 bg-slate-50" id="card-score-twk">
               <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
@@ -549,7 +537,6 @@
           </div>
         </div>
 
-        <!-- Section: Pembahasan Detail Soal -->
         <div id="discussion-section" class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-8 shadow-card min-w-0">
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-slate-100 mb-6 gap-3">
             <div>
@@ -567,10 +554,7 @@
             </div>
           </div>
 
-          <!-- Dynamic Discussion List -->
-          <div id="discussion-list" class="space-y-4 sm:space-y-5">
-            <!-- Injected by JS -->
-          </div>
+          <div id="discussion-list" class="space-y-4 sm:space-y-5"></div>
         </div>
 
       </div>
@@ -586,7 +570,7 @@
             <p class="text-xs sm:text-sm text-slate-500 leading-relaxed text-justify">
               Pilih kategori soal dari dropdown untuk mengacak paket latihan secara otomatis, pantau jumlah benar dan salah, atau tekan reset untuk mengulang dari awal.
             </p>
-          <!-- Bar Kontrol Drill: Dropdown di atas penuh di HP, Reset + Benar/Salah sejajar di bawahnya -->
+          </div>
           <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 w-full min-w-0">
             <div class="flex flex-col sm:flex-row sm:items-center gap-2 min-w-0 flex-1">
               <div class="w-full sm:w-56 md:w-64 min-w-0">
@@ -598,6 +582,7 @@
                   <option value="tatanegara">Tata Negara &amp; Otda</option>
                   <option value="sejarah">Sejarah &amp; Bela Negara</option>
                   <option value="kebijakan">Kebijakan Moneter &amp; Fiskal</option>
+                  <option value="bahasaindonesia">Ejaan &amp; Bahasa Indonesia</option>
                   <option value="verbal">TIU Verbal</option>
                   <option value="tiu">TIU Numerik &amp; Logika</option>
                   <option value="tkp">TKP &amp; Anti-Radikalisme</option>
@@ -626,11 +611,8 @@
           </div>
         </div>
 
-        <!-- Drill Practice Container -->
         <div id="drill-container" class="border border-slate-200/70 bg-slate-50/80 rounded-2xl p-4 sm:p-6 min-w-0">
-          <div id="drill-question-box" class="space-y-4">
-            <!-- Injected via JS -->
-          </div>
+          <div id="drill-question-box" class="space-y-4"></div>
         </div>
       </div>
     </section>
@@ -644,7 +626,7 @@
     </div>
   </footer>
 
-  <!-- MODAL KONFIRMASI SELESAI UJIAN (Z-index 50) -->
+  <!-- MODAL KONFIRMASI SELESAI UJIAN -->
   <div id="modalConfirm" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 space-y-4 shadow-xl border border-slate-100">
       <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center">
@@ -685,7 +667,6 @@
         </button>
       </div>
 
-      <!-- Bingkai QRIS -->
       <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 flex flex-col items-center justify-center text-center space-y-2.5">
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Scan QRIS untuk Mendukung</div>
         <div class="w-48 h-48 sm:w-52 sm:h-52 bg-white border border-slate-200 rounded-xl p-2.5 flex items-center justify-center shadow-2xs overflow-hidden">
@@ -696,7 +677,6 @@
         </div>
       </div>
 
-      <!-- Kotak Ucapan & Doa -->
       <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80 text-xs text-slate-700 leading-relaxed text-justify">
         Terima kasih telah menggunakan web app <strong>Pejuang NIP</strong> untuk belajar mandiri dan latihan simulasi CAT. Dukungan Anda membantu perawatan server, pembaruan modul, serta penambahan bank soal. Semoga segala kebaikan dibalas berlipat dan Anda dimudahkan lulus seleksi CPNS!
       </div>
@@ -709,7 +689,7 @@
     </div>
   </div>
 
-  <!-- MODAL PANDUAN INSTALL PWA & KODE manifest.json / sw.js -->
+  <!-- MODAL PANDUAN INSTALL PWA -->
   <div id="modalPwaGuide" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-5 sm:p-6 space-y-4 shadow-2xl border border-slate-200 my-auto max-h-[88dvh] overflow-y-auto custom-scrollbar min-w-0">
       <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
@@ -745,7 +725,6 @@
         </div>
       </div>
 
-      <!-- Kode Siap Pakai manifest.json & sw.js untuk Deploy Hosting Mandiri -->
       <div class="space-y-3 pt-1 min-w-0">
         <div class="border border-slate-200 rounded-xl overflow-hidden bg-slate-900 text-slate-100">
           <div class="flex items-center justify-between px-3.5 py-2 bg-slate-800 border-b border-slate-700 text-xs">
@@ -781,8 +760,7 @@
 
   <script>
     /* ========================================================
-       DATABASE KURSUS & MODUL LENGKAP (POLA SINTESIS DARI 4 PDF)
-       Bahasa dibuat ringkas, mudah dipahami, berorientasi ujian
+       DATABASE KURSUS & MODUL LENGKAP (SINTESIS SELURUH PDF)
        ======================================================== */
     const COURSE_LESSONS = [
       {
@@ -800,14 +778,14 @@
             <li><strong>Nasionalisme Etnis:</strong> Semangat kebangsaan berakar dari kesamaan budaya asal atau etnis masyarakat.</li>
             <li><strong>Nasionalisme Romantik/Identitas/Organik:</strong> Kebenaran politik berasal secara alamiah/organik sebagai ekspresi ras atau bangsa.</li>
             <li><strong>Nasionalisme Budaya:</strong> Berdasarkan budaya bersama yang dipelajari bersama, bukan garis keturunan rasial.</li>
-            <li><strong>Nasionalisme Agama:</strong> Legitimasi politik bersumber dari persamaan agama (contoh: partai keagamaan di beberapa negara).</li>
+            <li><strong>Nasionalisme Agama:</strong> Legitimasi politik bersumber dari persamaan agama.</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Tonggak Sejarah Bukti Nasionalisme Bangsa</h4>
-          <p>• <strong>Pertempuran 5 Hari di Semarang (15-20 Okt 1945):</strong> Perlawanan sengit pemuda melawan tentara Jepang pasca dr. Kariadi gugur ditembak saat memeriksa tandon air.<br>
-          • <strong>Pertempuran Surabaya (10 Nov 1945):</strong> Perang terbesar pasca kemerdekaan dipicu tewasnya Brigjen Mallaby dan penolakan ultimatum Sekutu, dipimpin Bung Tomo dan Gubernur Suryo.<br>
-          • <strong>Bandung Lautan Api (23 Maret 1946):</strong> Politik bumi hangus sekitar 200.000 warga Bandung agar kota tidak dijadikan markas strategis Sekutu & NICA.<br>
-          • <strong>Pertempuran Laut Aru (15 Jan 1962):</strong> Gugurnya Komodor Yos Sudarso di atas KRI Macan Tutul dengan seruan: <em>"Kobarkan semangat pertempuran!"</em>.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Tonggak Sejarah &amp; Kebangkitan Nasional</h4>
+          <p>• <strong>Budi Utomo (20 Mei 1908):</strong> Dipelopori Dr. Wahidin Sudirohusodo &amp; dr. Soetomo (nama diusulkan Mas Soeradji), tonggak Hari Kebangkitan Nasional.<br>
+          • <strong>Sumpah Pemuda (28 Okt 1928):</strong> Kongres Pemuda II dipimpin Sugondo Joyopuspito; mengikrarkan Satu Nusa, Satu Bangsa, Satu Bahasa Indonesia.<br>
+          • <strong>Pertempuran Surabaya (10 Nov 1945) &amp; Bandung Lautan Api (23 Maret 1946):</strong> Wujud heroisme dan pengorbanan mempertahankan kedaulatan RI.<br>
+          • <strong>Sengketa Sipadan &amp; Ligitan:</strong> Diputuskan ICJ pada 17 Desember 2002 untuk Malaysia; sedangkan <strong>Deklarasi Djuanda (13 Des 1957)</strong> meneguhkan konsep negara kepulauan berbatas laut teritorial 12 mil (diakui UNCLOS 1982 / UU No. 17 Tahun 1985).</p>
         `,
         quiz: {
           q: "Perbedaan mendasar antara paham Nasionalisme Indonesia dengan paham Chauvinisme terletak pada....",
@@ -824,24 +802,19 @@
       {
         id: "twk-integritas",
         category: "TWK",
-        title: "Modul 2: Integritas Diri, Kredibilitas, & Anti-Korupsi",
+        title: "Modul 2: Integritas Diri, Kredibilitas, &amp; Pemberantasan Korupsi",
         readTime: "7 menit",
         content: `
           <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Apa itu Integritas?</h4>
-          <p>Integritas berasal dari bahasa Latin <em>integer</em>, yang berarti utuh, lengkap, dan kukuh. Orang yang berintegritas memiliki keselarasan penuh antara apa yang dipikirkan di hati, diucapkan lewat kata-kata, dan dilakukan dalam perbuatan (prinsip <em>walk the talk</em>).</p>
+          <p>Integritas berasal dari kata <em>integer</em> yang berarti keutuhan, mutu, dan keteguhan prinsip. Integritas adalah konsistensi sikap dan tindakan yang selaras antara hati nurani, ucapan, dan perbuatan (prinsip <em>walk the talk</em>).</p>
           
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Dua Fungsi Utama Integritas</h4>
-          <div class="space-y-2">
-            <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Fungsi Kognitif (Kepala/Otak):</strong> Mencakup kecerdasan moral dan wawasan diri (self-insight). Mendorong individu memiliki ilmu pengetahuan dan pemahaman moral yang jernih.
-            </div>
-            <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Fungsi Afektif (Hati Nurani):</strong> Mencakup nurani batin dan harga diri. Menjaga manusia agar tetap peka terhadap kebenaran dan tidak terjebak kemunafikan.
-            </div>
-          </div>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Fungsi &amp; 9 Nilai Integritas</h4>
+          <p>• <strong>Fungsi Kognitif:</strong> Kecerdasan moral dan refleksi diri untuk memelihara prinsip kebenaran.<br>
+          • <strong>Fungsi Afektif:</strong> Memelihara hati nurani, empati, dan harga diri.<br>
+          • <strong>9 Nilai Integritas KPK:</strong> Jujur, Peduli, Mandiri, Disiplin, Tanggung Jawab, Kerja Keras, Sederhana, Berani, dan Adil.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Integritas vs Kredibilitas</h4>
-          <p>Kredibilitas berhubungan dengan <em>head</em> (kemampuan pikir, hard skill, kompetensi, dan pengalaman), sedangkan Integritas berhubungan dengan <em>heart</em> (nurani batin, kejujuran, komitmen, dan keteguhan etika). Sukses tanpa integritas adalah kegagalan semu.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. 7 Jenis Tindak Pidana Korupsi &amp; Strategi Pemberantasan</h4>
+          <p>Tujuh bentuk korupsi menurut UU Tipikor (UU No. 31/1999 jo. UU No. 20/2001): (1) Kerugian keuangan negara, (2) Suap-menyuap, (3) Penggelapan dalam jabatan, (4) Pemerasan, (5) Perbuatan curang, (6) Benturan kepentingan dalam pengadaan, dan (7) Gratifikasi (wajib lapor ke KPK dalam 30 hari kerja). Pemberantasannya melalui strategi <strong>Preventif</strong> (edukasi, sistem transparan), <strong>Detektif</strong> (pelaporan LHKPN, audit/pengawasan), dan <strong>Represif</strong> (penyidikan, penuntutan, hukuman).</p>
         `,
         quiz: {
           q: "Fungsi afektif dari integritas pribadi seseorang berkaitan erat dengan....",
@@ -858,57 +831,51 @@
       {
         id: "twk-bela-negara",
         category: "TWK",
-        title: "Modul 3: Konsepsi Bela Negara & Landasan Hukum Konstitusi",
+        title: "Modul 3: Konsepsi Bela Negara, Sishankamrata, &amp; Kesiapsiagaan",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Hakikat Bela Negara</h4>
-          <p>Bela negara adalah sikap dan perilaku warga negara yang dijiwai oleh kecintaannya kepada NKRI berdasarkan Pancasila dan UUD 1945. Dilaksanakan secara <strong>Fisik</strong> (mengangkat senjata saat agresi militer mengancam kedaulatan) maupun <strong>Non-Fisik</strong> (meningkatkan pendidikan, ketaatan hukum, pengabdian sesuai profesi, dan inovasi sains).</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Hakikat &amp; Dasar Hukum Bela Negara</h4>
+          <p>Bela negara adalah tekad, sikap, dan perilaku warga negara yang dijiwai kecintaan kepada NKRI berdasarkan Pancasila dan UUD 1945. Dasar hukum utamanya: <strong>Pasal 27 ayat (3)</strong> dan <strong>Pasal 30 ayat (1)–(5) UUD 1945</strong> serta <strong>UU No. 3 Tahun 2002</strong> tentang Pertahanan Negara. Keikutsertaan warga negara mencakup pendidikan kewarganegaraan, pelatihan dasar kemiliteran, pengabdian sebagai prajurit TNI/Polri, dan <strong>pengabdian sesuai profesi</strong>.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Dasar Hukum Bela Negara</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Sishankamrata &amp; Klasifikasi Ancaman (AGHT)</h4>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>Pasal 27 Ayat (3) UUD 1945:</strong> Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.</li>
-            <li><strong>Pasal 30 Ayat (1) UUD 1945:</strong> Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.</li>
-            <li><strong>Pasal 30 Ayat (2) UUD 1945:</strong> Sistem pertahanan keamanan rakyat semesta (Sishankamrata) menempatkan TNI dan Polri sebagai kekuatan utama, rakyat sebagai kekuatan pendukung.</li>
-            <li><strong>UU No. 23 Tahun 2019:</strong> Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara.</li>
-            <li><strong>Keppres No. 28 Tahun 2006:</strong> Menetapkan tanggal <strong>19 Desember</strong> sebagai Hari Bela Negara (memperingati berdirinya PDRI Bukittinggi tahun 1948).</li>
+            <li><strong>Sishankamrata:</strong> Kekuatan utama adalah TNI dan Polri; kekuatan pendukung adalah rakyat, sumber daya alam, sumber daya buatan, dan sarana prasarana nasional.</li>
+            <li><strong>Ancaman Militer:</strong> Agresi/invasi, pelanggaran wilayah, spionase, sabotase, aksi terorisme bersenjata, dan pemberontakan bersenjata.</li>
+            <li><strong>Ancaman Non-Militer:</strong> Berdimensi ideologi, politik, ekonomi, sosial budaya, teknologi/siber, demografi, geografi, dan lingkungan hidup.</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Lima Nilai Dasar Bela Negara</h4>
-          <p>1) Cinta tanah air, 2) Sadar berbangsa dan bernegara, 3) Setia pada Pancasila sebagai ideologi, 4) Rela berkorban untuk bangsa dan negara, 5) Memiliki kemampuan awal bela negara (psikis & jasmani).</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Lima Unsur Dasar Bela Negara &amp; Model Pentahelix</h4>
+          <p>Lima unsur dasar: (1) Cinta tanah air, (2) Kesadaran berbangsa dan bernegara, (3) Yakin pada Pancasila sebagai ideologi negara, (4) Rela berkorban untuk bangsa dan negara, (5) Memiliki kemampuan awal bela negara (jasmani, mental, kewaspadaan dini). Sinergi aksi nasional melibatkan <strong>Pentahelix</strong>: <em>Government, Academics, Business, Community, dan Media</em>.</p>
         `,
         quiz: {
-          q: "Peringatan Hari Bela Negara setiap tanggal 19 Desember dilatarbelakangi oleh peristiwa sejarah....",
+          q: "Dalam sistem pertahanan dan keamanan rakyat semesta (Sishankamrata) menurut Pasal 30 ayat (2) UUD 1945, kedudukan rakyat adalah sebagai....",
           options: [
-            "Deklarasi Djuanda batas laut 12 mil",
-            "Terbentuknya Pemerintahan Darurat Republik Indonesia (PDRI) di Bukittinggi akibat Agresi Militer Belanda II",
-            "Peristiwa Bandung Lautan Api",
-            "Serangan Umum 1 Maret 1949 di Yogyakarta"
+            "Kekuatan utama bersama TNI dan Polri",
+            "Kekuatan pendukung yang melengkapi TNI dan Polri sebagai kekuatan utama",
+            "Pelaksana tunggal kebijakan pertahanan militer",
+            "Pengganti fungsi kepolisian di daerah"
           ],
           correct: 1,
-          explanation: "Hari Bela Negara ditetapkan untuk memperingati deklarasi Pemerintahan Darurat RI (PDRI) oleh Mr. Syafruddin Prawiranegara di Bukittinggi pada 19 Desember 1948 ketika pimpinan negara ditawan Belanda."
+          explanation: "Pasal 30 ayat (2) UUD 1945 menegaskan usaha pertahanan dan keamanan negara dilaksanakan melalui Sishankamrata oleh TNI dan Polri sebagai kekuatan utama, dan rakyat sebagai kekuatan pendukung."
         }
       },
       {
         id: "twk-pancasila-butir",
         category: "TWK",
-        title: "Modul 4: Falsafah Pancasila, Sejarah Lahirnya, & 45 Butir P4 (Tap MPR I/2003)",
+        title: "Modul 4: Falsafah Pancasila, Sejarah Lahirnya, &amp; 45 Butir P4",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Kronologi Perumusan Pancasila</h4>
-          <p>• <strong>29 Mei 1945:</strong> Mr. Muh. Yamin mengusulkan Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat.<br>
-          • <strong>31 Mei 1945:</strong> Prof. Dr. Soepomo mengusulkan teori Integralistik (Persatuan, Kekeluargaan, Keseimbangan Lahir Batin, Musyawarah, Keadilan Rakyat).<br>
-          • <strong>1 Juni 1945:</strong> Ir. Soekarno menyampaikan pidato calon dasar negara yang dinamai <em>Pancasila</em>. Diperas menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan), dan diperas lagi menjadi Ekasila (Gotong Royong).<br>
-          • <strong>22 Juni 1945:</strong> Panitia Sembilan menyusun Piagam Jakarta (Jakarta Charter).<br>
-          • <strong>18 Agustus 1945:</strong> PPKI mengesahkan UUD 1945 dan mengganti 7 kata pada sila pertama menjadi <em>Ketuhanan Yang Maha Esa</em> demi keutuhan bangsa.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Kronologi Perumusan &amp; Pengesahan Pancasila</h4>
+          <p>• <strong>29 Mei 1945:</strong> Mr. Muh. Yamin menyampaikan usulan asas (Peri Kebangsaan, Peri Kemanusiaan, Peri Ketuhanan, Peri Kerakyatan, Kesejahteraan Rakyat).<br>
+          • <strong>31 Mei 1945:</strong> Prof. Dr. Soepomo menguraikan paham negara integralistik serta asas kekeluargaan dan keseimbangan lahir batin.<br>
+          • <strong>1 Juni 1945:</strong> Ir. Soekarno mengusulkan nama <em>Pancasila</em>, pemerasan menjadi Trisila (Sosio-nasionalisme, Sosio-demokrasi, Ketuhanan), dan Ekasila (Gotong Royong).<br>
+          • <strong>22 Juni 1945:</strong> Panitia Sembilan merumuskan Piagam Jakarta (Jakarta Charter).<br>
+          • <strong>18 Agustus 1945:</strong> PPKI mengesahkan Pembukaan UUD 1945 dengan redaksi final sila pertama <em>Ketuhanan Yang Maha Esa</em>.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Struktur 45 Butir Pengamalan Pancasila (Tap MPR No. I/MPR/2003)</h4>
-          <ul class="list-disc list-inside space-y-1">
-            <li><strong>Sila 1 (Bintang Tunggal - 7 Butir):</strong> Toleransi antarumat beragama, tidak memaksakan agama/kepercayaan, kebebasan menjalankan ibadah sesuai keyakinan.</li>
-            <li><strong>Sila 2 (Rantai Emas - 10 Butir):</strong> Mengakui persamaan harkat & derajat, tenggang rasa (tepa selira), gemar kegiatan kemanusiaan, membela kebenaran.</li>
-            <li><strong>Sila 3 (Pohon Beringin - 7 Butir):</strong> Mengutamakan persatuan bangsa di atas pribadi/golongan, cinta tanah air, bangga produk Indonesia.</li>
-            <li><strong>Sila 4 (Kepala Banteng - 10 Butir):</strong> Mengutamakan musyawarah mufakat, tidak memaksakan kehendak, menghormati hasil keputusan bersama.</li>
-            <li><strong>Sila 5 (Padi & Kapas - 11 Butir):</strong> Keadilan sosial, suka bekerja keras, hidup hemat (menolak gaya hidup mewah/pemborosan), menghargai karya orang lain.</li>
-          </ul>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Causa Pancasila, Dimensi Ideologi Terbuka, &amp; Lambang Negara</h4>
+          <p>• <strong>Causa Pancasila:</strong> Materialis (budaya/adat/agama bangsa), Formalis (bentuk rumusan dalam Pembukaan UUD 1945), Efisien (karya BPUPKI &amp; PPKI), Finalis (tujuan sebagai dasar negara).<br>
+          • <strong>3 Dimensi Ideologi Terbuka (Dr. Alfian):</strong> Dimensi Realitas, Dimensi Idealisme, dan Dimensi Fleksibilitas.<br>
+          • <strong>Garuda Pancasila:</strong> Dirancang Sultan Hamid II (diresmikan 11 Februari 1950; PP No. 66/1951); bulu sayap 17, ekor 8, pangkal ekor 19, leher 45; pita bertuliskan <em>Bhinneka Tunggal Ika</em> dari Kitab Sutasoma karya Mpu Tantular.</p>
         `,
         quiz: {
           q: "Sikap seorang pegawai yang menolak bergaya hidup mewah dan tidak menggunakan fasilitas kantor untuk kepentingan pribadi mencerminkan butir pengamalan sila ke....",
@@ -920,25 +887,25 @@
       {
         id: "twk-uud45-amandemen",
         category: "TWK",
-        title: "Modul 5: UUD 1945 & Rangkuman Detail 4 Tahap Amandemen",
+        title: "Modul 5: UUD 1945, Pokok Pikiran, &amp; 4 Tahap Amandemen",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Karakteristik Konstitusi</h4>
-          <p>UUD 1945 memiliki sifat tertulis, singkat, supel, dan memuat norma-norma dasar hukum tertinggi. Berfungsi sebagai <em>Alat Kontrol</em> norma hukum di bawahnya, <em>Pengatur</em> pembagian kekuasaan negara, dan <em>Penentu</em> hak-kewajiban warga negara.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Sistematika &amp; Empat Pokok Pikiran Pembukaan UUD 1945</h4>
+          <p>UUD 1945 hasil amandemen terdiri atas Pembukaan (4 alinea) dan Pasal-Pasal (20 bab, 73 pasal, 194 ayat, 3 pasal Aturan Peralihan, 2 pasal Aturan Tambahan; Bab IV DPA dihapus dan Penjelasan tidak lagi menjadi bagian UUD). Empat Pokok Pikiran Pembukaan: (1) Persatuan (Sila 3), (2) Keadilan sosial (Sila 5), (3) Kedaulatan rakyat/permusyawaratan perwakilan (Sila 4), dan (4) Ketuhanan Yang Maha Esa menurut kemanusiaan yang adil dan beradab (Sila 1 &amp; 2).</p>
 
           <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Empat Tahap Amandemen (1999–2002)</h4>
           <div class="space-y-2 text-xs">
             <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Amandemen I (19 Okt 1999):</strong> Pembatasan masa jabatan Presiden/Wapres maksimal 2 periode (Pasal 7). Pergeseran kekuasaan pembentukan UU ke DPR (Pasal 20).
+              <strong>• Amandemen I (19 Okt 1999):</strong> Pembatasan masa jabatan Presiden/Wapres maksimal 2 periode (Pasal 7), kekuasaan membentuk UU pada DPR (Pasal 20).
             </div>
             <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Amandemen II (18 Ags 2000):</strong> Otonomi daerah desentralisasi (Pasal 18, 18A, 18B), penguatan fungsi DPR (Pasal 19-22), Bab lengkap Hak Asasi Manusia (Pasal 28A-28J), dan Sishankamrata (Pasal 30).
+              <strong>• Amandemen II (18 Ags 2000):</strong> Otonomi daerah (Pasal 18, 18A, 18B), fungsi &amp; hak DPR (Pasal 20A), Bab XA HAM (Pasal 28A–28J), Hankam (Pasal 30), serta Bendera/Bahasa/Lambang/Lagu (Pasal 35–36C).
             </div>
             <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Amandemen III (9 Nov 2001):</strong> Kedaulatan rakyat berdasar UUD (Pasal 1 ayat 2), Pilpres langsung (Pasal 6A), pembentukan DPD, pembentukan MK (Mahkamah Konstitusi) dan KY (Komisi Yudisial), serta BPK mandiri.
+              <strong>• Amandemen III (9 Nov 2001):</strong> Kedaulatan rakyat menurut UUD &amp; negara hukum (Pasal 1 ayat 2 &amp; 3), Pilpres langsung (Pasal 6A), DPD, Pemilu (Pasal 22E), BPK mandiri (Bab VIIIA), serta MA, KY, dan MK (Bab IX).
             </div>
             <div class="p-3 bg-slate-50 border rounded-xl">
-              <strong>• Amandemen IV (10 Ags 2002):</strong> Penghapusan DPA, Bank Sentral independen (Pasal 23D), anggaran pendidikan minimal 20% APBN (Pasal 31 ayat 4), serta penetapan bahwa bentuk NKRI tidak dapat diubah (Pasal 37 ayat 5).
+              <strong>• Amandemen IV (10 Ags 2002):</strong> Susunan MPR (DPR + DPD), penghapusan DPA &amp; Dewan Pertimbangan (Pasal 16), mata uang &amp; Bank Sentral (Pasal 23B &amp; 23D), Pendidikan &amp; Kebudayaan (Pasal 31–32), Ekonomi &amp; Kesejahteraan Sosial (Pasal 33–34), serta prosedur perubahan UUD (Pasal 37).
             </div>
           </div>
         `,
@@ -952,23 +919,18 @@
       {
         id: "twk-tatanegara-kebijakan",
         category: "TWK",
-        title: "Modul 6: Sistem Tata Negara, Hubungan Pusat-Daerah, & Kebijakan Fiskal/Moneter",
+        title: "Modul 6: Sistem Tata Negara, Otonomi Daerah, &amp; Hierarki Hukum",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Sistem Pembagian Kekuasaan (Checks and Balances)</h4>
-          <p>• <strong>Eksekutif:</strong> Presiden dan Wapres memegang kekuasaan pemerintahan (rule application function).<br>
-          • <strong>Legislatif:</strong> DPR (fungsi legislasi, anggaran, pengawasan), DPD (aspirasi daerah), dan MPR (mengubah/menetapkan UUD serta melantik Presiden).<br>
-          • <strong>Yudikatif:</strong> MA (kasasi dan uji materiil peraturan di bawah UU) dan MK (uji materiil UU terhadap UUD, sengketa kewenangan, pembubaran parpol, perselisihan pemilu).<br>
-          • <strong>Eksaminatif:</strong> BPK (pemeriksaan tanggung jawab keuangan negara bebas dan mandiri).</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Kewenangan Lembaga Negara &amp; Hak Presiden</h4>
+          <p>• <strong>MPR:</strong> Mengubah/menetapkan UUD, melantik Presiden/Wapres, memutus pemberhentian Presiden/Wapres atas usul DPR setelah putusan MK.<br>
+          • <strong>DPR &amp; DPD:</strong> DPR memegang kekuasaan membentuk UU, anggaran, dan pengawasan (hak interpelasi, angket, menyatakan pendapat). DPD mengajukan/membahas/mengawasi RUU terkait otonomi daerah, hubungan pusat-daerah, SDA, dan perimbangan keuangan.<br>
+          • <strong>Hak Presiden (Pasal 14):</strong> Grasi &amp; rehabilitasi (pertimbangan MA); amnesti &amp; abolisi (pertimbangan DPR).</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Urusan Pemerintahan Pusat vs Daerah (UU No. 23/2014)</h4>
-          <p>• <strong>Urusan Absolut (Murni Pusat):</strong> 1) Politik Luar Negeri, 2) Pertahanan, 3) Keamanan, 4) Yustisi/Peradilan, 5) Moneter & Fiskal Nasional, 6) Agama.<br>
-          • <strong>Urusan Konkuren:</strong> Dibagi antara pusat, provinsi, dan kabupaten/kota dengan asas akuntabilitas, efisiensi, dan eksternalitas.<br>
-          • <strong>Tiga Asas Pelaksanaan:</strong> Desentralisasi (penyerahan wewenang otonom), Dekonsentrasi (pelimpahan ke gubernur/perangkat vertikal), dan Tugas Pembantuan.</p>
-
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Kebijakan Moneter & Kebijakan Fiskal</h4>
-          <p>• <strong>Kebijakan Moneter (Bank Indonesia):</strong> Mengatur peredaran uang dan suku bunga. <em>Tight Money Policy</em> (mengurangi uang beredar untuk rem inflasi dengan menaikkan suku bunga & cadangan kas) vs <em>Easy Money Policy</em> (menambah uang beredar untuk genjot ekonomi).<br>
-          • <strong>Kebijakan Fiskal (Pemerintah/Kemenkeu):</strong> Mengatur penerimaan (pajak/PNBP) dan alokasi belanja negara (APBN).</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Urusan Pemerintahan &amp; Asas Otonomi Daerah</h4>
+          <p>• <strong>6 Urusan Absolut Pusat:</strong> Politik luar negeri, pertahanan, keamanan, yustisi, moneter &amp; fiskal nasional, dan agama.<br>
+          • <strong>Asas Penyelenggaraan:</strong> Desentralisasi, Dekonsentrasi, dan Tugas Pembantuan.<br>
+          • <strong>Hierarki Peraturan Perundang-undangan (UU No. 12/2011):</strong> UUD 1945 &rarr; Tap MPR &rarr; UU/Perppu &rarr; PP &rarr; Perpres &rarr; Perda Provinsi &rarr; Perda Kabupaten/Kota.</p>
         `,
         quiz: {
           q: "Menurut UU No. 23 Tahun 2014, urusan pemerintahan yang sepenuhnya tetap menjadi kewenangan absolut pemerintah pusat dan tidak diserahkan ke daerah otonom adalah....",
@@ -983,23 +945,45 @@
         }
       },
       {
-        id: "twk-anti-radikalisme",
+        id: "twk-sejarah-perjanjian",
         category: "TWK",
-        title: "Modul 7: Anti-Radikalisme, Kerukunan Sosial & Karakter Moderasi Beragama",
+        title: "Modul 7: Sejarah Perjuangan, Perjanjian Penting, &amp; Sistem Demokrasi",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Pengertian dan Karakteristik Radikalisme</h4>
-          <p>Radikalisme berasal dari kata <em>radix</em> (akar), yaitu paham atau gerakan yang menginginkan perubahan atau penjebolan tatanan sosial-politik secara drastis dengan cara kekerasan, intoleransi, dan pemaksaan kehendak. Dalam konteks kebangsaan, radikalisme menolak konsensus Pancasila, UUD 1945, dan keutuhan NKRI.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Perjanjian-Perjanjian Penting Masa Revolusi</h4>
+          <p>• <strong>Perjanjian Kalijati (8 Maret 1942):</strong> Belanda menyerah tanpa syarat kepada Jepang.<br>
+          • <strong>Perjanjian Linggarjati (25 Maret 1947):</strong> Belanda mengakui RI secara de facto atas Jawa, Madura, dan Sumatera; rencana pembentukan RIS dan Uni Indonesia-Belanda.<br>
+          • <strong>Perjanjian Renville (17 Jan 1948):</strong> Ditengahi KTN (AS, Australia, Belgia); garis demarkasi Van Mook, hijrah TNI.<br>
+          • <strong>Perjanjian Roem-Royen (7 Mei 1949):</strong> Pengembalian pemerintahan RI ke Yogyakarta, gencatan senjata, dan persiapan KMB.<br>
+          • <strong>Konferensi Meja Bundar / KMB (23 Ags–2 Nov 1949):</strong> Pengakuan kedaulatan RIS pada Desember 1949, status Irian Barat dibahas 1 tahun kemudian.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Faktor Pemicu Radikalisme</h4>
-          <ul class="list-disc list-inside space-y-1">
-            <li><strong>Faktor Pemikiran Dangkal:</strong> Memahami doktrin agama secara tekstual, kaku (rigid), dan eksklusif tanpa memahami substansi kedamaian.</li>
-            <li><strong>Faktor Ekonomi & Sosial:</strong> Kemiskinan dan rasa termarjinalkan yang dimanfaatkan oknum penyebar doktrin kebencian.</li>
-            <li><strong>Faktor Ruang Digital (Media Sosial):</strong> Penyebaran narasi hoaks, disinformasi SARA, dan segregasi kelompok di dunia maya.</li>
-          </ul>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Dinamika Konstitusi &amp; Dekrit Presiden 5 Juli 1959</h4>
+          <p>Setelah UUD 1945 (1945–1949), Konstitusi RIS (27 Des 1949–17 Ags 1950), dan UUDS 1950 (17 Ags 1950–5 Juli 1959), terbit <strong>Dekrit Presiden 5 Juli 1959</strong> yang berisi: (1) pembubaran Konstituante, (2) berlakunya kembali UUD 1945, (3) tidak berlakunya UUDS 1950, (4) pembentukan MPRS, dan (5) pembentukan DPAS.</p>
+        `,
+        quiz: {
+          q: "Salah satu isi Dekrit Presiden 5 Juli 1959 adalah....",
+          options: [
+            "Membentuk negara serikat Republik Indonesia Serikat",
+            "Membubarkan Konstituante dan memberlakukan kembali UUD 1945 serta meniadakan UUDS 1950",
+            "Menyerahkan Irian Barat kepada Belanda selama 5 tahun",
+            "Mengubah sistem pemerintahan menjadi parlementer multipartai"
+          ],
+          correct: 1,
+          explanation: "Dekrit Presiden 5 Juli 1959 membubarkan Konstituante, memberlakukan kembali UUD 1945, menyatakan UUDS 1950 tidak berlaku, serta membentuk MPRS dan DPAS."
+        }
+      },
+      {
+        id: "twk-anti-radikalisme",
+        category: "TWK",
+        title: "Modul 8: Anti-Radikalisme, Deradikalisasi, &amp; Kewaspadaan Dini",
+        readTime: "8 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Pengertian &amp; Ciri Paham Radikalisme</h4>
+          <p>Radikalisme (dari bahasa Latin <em>radix</em> = akar) adalah paham atau sikap yang menghendaki perubahan sosial-politik secara drastis/ekstrem dengan menolak nilai toleransi, kebhinnekaan, serta konsensus Pancasila dan NKRI. Ciri-cirinya: klaim kebenaran tunggal, intoleran, fanatik/eksklusif, mudah menyalahkan pihak berbeda, dan cenderung ekstrem/anarkis.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Peran ASN dalam Menangkal Radikalisme</h4>
-          <p>ASN wajib berperan sebagai <strong>perekat dan pemersatu bangsa</strong> (UU No. 5/2014). Sikap yang harus diambil: proaktif mengklarifikasi hoaks, mengedepankan dialog lintas keyakinan, melaporkan potensi ancaman ke atasan secara prosedural, dan menolak doktrin intoleran di lingkungan kerja.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Deradikalisasi &amp; Kewaspadaan Dini (FKDM / Kominda)</h4>
+          <p>• <strong>Deradikalisasi:</strong> Upaya menetralisir paham radikal melalui rehabilitasi, reedukasi, resosialisasi, pembinaan wawasan kebangsaan, moderasi beragama, dan kewirausahaan.<br>
+          • <strong>Kewaspadaan Dini:</strong> Kepekaan, kesiagaan, dan antisipasi menghadapi potensi AGHT (Ancaman, Gangguan, Hambatan, Tantangan) melalui deteksi dini dan peringatan dini, termasuk peran FKDM dan Kominda serta pelaporan fakta secara objektif (5W+1H).</p>
         `,
         quiz: {
           q: "Langkah terbaik seorang aparatur negara dalam menangkal penyebaran narasi radikalisme dan hoaks bernuansa SARA di media sosial adalah....",
@@ -1014,25 +998,49 @@
         }
       },
       {
+        id: "twk-ejaan-bahasa",
+        category: "TWK",
+        title: "Modul 9: Pedoman Ejaan Bahasa Indonesia, Kata Baku, &amp; Kalimat Efektif",
+        readTime: "7 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Huruf Kapital, Kata Depan, &amp; Gabungan Kata</h4>
+          <p>• <strong>Kata depan (di, ke, dari):</strong> Ditulis terpisah dari kata yang mengikutinya jika menunjukkan tempat/arah (<em>ke kantor, di meja, dari desa</em>), kecuali imbuhan <em>di-</em> pada kata kerja pasif (<em>ditulis, dibawa</em>) atau gabungan padu (<em>kemari, kepada</em>).<br>
+          • <strong>Partikel:</strong> <em>-lah, -kah, -tah</em> ditulis serangkai; <em>pun</em> ditulis terpisah kecuali kata penghubung yang sudah padu (<em>meskipun, walaupun, adapun, bagaimanapun, sekalipun</em>).<br>
+          • <strong>Bentuk terikat:</strong> Dirangkai dengan tanda hubung (-) bila diikuti huruf kapital (<em>non-Indonesia, anti-PKI</em>).</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Kata Baku &amp; Kalimat Efektif</h4>
+          <p>Contoh kata baku sesuai KBBI: <em>apotek, analisis, praktik, atlet, nasihat, izin, risiko, kualitas, kuantitas, sistem</em>. Kalimat efektif harus memiliki kejelasan subjek-predikat, hemat kata (hindari pleonasme seperti <em>saling bantu-membantu, sangat ... sekali, demi untuk</em>), dan mematuhi tanda baca (koma sebelum <em>tetapi, melainkan, sedangkan</em> pada kalimat majemuk setara).</p>
+        `,
+        quiz: {
+          q: "Penulisan gabungan kata dan kata baku yang tepat sesuai kaidah ejaan bahasa Indonesia adalah....",
+          options: [
+            "Apotik melayani praktek dokter setiap hari",
+            "Apotek melayani praktik dokter dengan risiko minimal",
+            "Kita harus bekerja keras demi untuk mencapai hasil terbaik",
+            "Semua peserta-peserta hadir dalam rapat koordinasi"
+          ],
+          correct: 1,
+          explanation: "Bentuk baku yang benar adalah apotek, praktik, dan risiko; sedangkan 'demi untuk' boros kata dan 'semua peserta-peserta' mengalami reduplikasi ganda yang tidak baku."
+        }
+      },
+      {
         id: "tiu-verbal-trik",
         category: "TIU",
-        title: "Modul 8: Strategi Jitu TIU Verbal (Sinonim, Antonim, Analogi, & Silogisme)",
+        title: "Modul 10: Strategi Jitu TIU Verbal (Sinonim, Antonim, Analogi, &amp; Silogisme)",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Trik Menaklukkan Tes Sinonim & Antonim</h4>
-          <p>• <strong>Jangan terjebak bunyi mirip:</strong> Pilihan jawaban yang bunyinya paling mirip dengan soal hampir selalu merupakan pengecoh (distractor)!<br>
-          • <strong>Kembalikan ke kata dasar/bahasa asing:</strong> Misalnya kata <em>mortalitas</em> berasal dari <em>mortality</em> (kematian), <em>akselerasi</em> dari <em>acceleration</em> (percepatan).<br>
-          • <strong>Pada tes Antonim:</strong> Ingat selalu bahwa yang dicari adalah <em>lawan kata</em>! Soal antonim sering menyematkan sinonim di pilihan A/B untuk menjebak peserta yang tergesa-gesa.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Trik Menaklukkan Tes Sinonim &amp; Antonim</h4>
+          <p>• <strong>Jangan terjebak bunyi mirip:</strong> Pilihan jawaban yang bunyinya paling mirip dengan soal hampir selalu merupakan pengecoh (distractor).<br>
+          • <strong>Pahami konteks istilah:</strong> Misalnya <em>militan</em> (bersemangat tinggi/agresif memperjuangkan paham), <em>bonafide</em> (dapat dipercaya), <em>residu</em> (sisa/ampas), <em>prolog</em> lawan dari <em>epilog</em>, dan <em>nomaden</em> lawan dari <em>menetap</em>.</p>
 
           <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Rumus Analogi (Padanan Hubungan Kata)</h4>
-          <p>Buat kalimat penghubung spesifik antara Kata 1 dan Kata 2, lalu terapkan pola yang sama persis dari kiri ke kanan. Hubungan umum: <em>Alat : Fungsi, Sebab : Akibat, Bagian : Kesatuan, Tempat : Objek, Bahan : Produk</em>.</p>
+          <p>Rumuskan kalimat hubungan yang logis dan setara antara pasangan kata di soal (misal: <em>Ibu Kota Negara, Alat : Fungsi, Bagian : Keseluruhan, Kata Kiasan : Makna</em>), lalu terapkan pada pilihan jawaban.</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Tiga Kaidah Penarikan Kesimpulan (Silogisme)</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Kaidah Penarikan Kesimpulan (Silogisme &amp; Penalaran Analitis)</h4>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>Modus Ponens:</strong> [p &rarr; q, p] &rarr; Kesimpulan: <strong>q</strong>.</li>
-            <li><strong>Modus Tollens:</strong> [p &rarr; q, ~q] &rarr; Kesimpulan: <strong>~p</strong>.</li>
-            <li><strong>Silogisme Hipotesis:</strong> [p &rarr; q, q &rarr; r] &rarr; Kesimpulan: <strong>p &rarr; r</strong>.</li>
-            <li><strong>Aturan Kuantor:</strong> Jika terdapat premis partikular (<em>sebagian / beberapa / ada</em>), maka kesimpulan wajib partikular. Jika ada satu premis negatif (<em>tidak / bukan</em>), kesimpulan wajib bernilai negatif.</li>
+            <li>Jika ada premis partikular (<em>sebagian / beberapa</em>), kesimpulan wajib partikular.</li>
+            <li>Jika ada premis negatif (<em>tidak / bukan</em>), kesimpulan wajib bernilai negatif.</li>
+            <li>Pada soal urutan/posisi/analitis bersyarat, buat notasi singkat (&gt;, &lt;, =) atau tabel agar tidak tertukar.</li>
           </ul>
         `,
         quiz: {
@@ -1050,23 +1058,23 @@
       {
         id: "tiu-numerik-aljabar",
         category: "TIU",
-        title: "Modul 9: Trik Cepat Aritmetika Sosial, Aljabar, Deret & Perbandingan",
+        title: "Modul 11: Trik Cepat Aritmetika Sosial, Aljabar, Deret &amp; Perbandingan",
         readTime: "9 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Aritmetika Sosial & Persentase</h4>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Aritmetika Sosial, Persentase, &amp; Satuan</h4>
           <ul class="list-disc list-inside space-y-1">
-            <li><strong>Untung & Rugi:</strong> Untung = Jual - Beli; %Untung = (Untung / Beli) × 100%.</li>
-            <li><strong>Bruto, Neto, Tara:</strong> Bruto (kotor) = Neto (bersih) + Tara (kemasan). %Tara dihitung dari Bruto.</li>
-            <li><strong>Bunga Tunggal Bank:</strong> Bunga = Modal × Persen Bunga × Waktu.</li>
+            <li><strong>Untung &amp; Rugi:</strong> %Untung = ((HJ - HB) / HB) × 100%; %Rugi = ((HB - HJ) / HB) × 100%.</li>
+            <li><strong>Bruto, Neto, Tara:</strong> Bruto = Neto + Tara.</li>
+            <li><strong>Konversi Satuan:</strong> 1 kuintal = 100 kg, 1 ton = 1.000 kg, 1 kg = 2 pon = 10 ons, 1 rim = 500 lembar, 1 kodi = 20 helai, 1 lusin = 12 buah, 1 gros = 144 buah.</li>
           </ul>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Perbandingan Senilai vs Berbalik Nilai</h4>
-          <p>• <strong>Senilai:</strong> Nilai A naik &rarr; B ikut naik (jarak tempuh vs bensin). Rumus: A1 / B1 = A2 / B2.<br>
-          • <strong>Berbalik Nilai:</strong> Nilai A naik &rarr; B malah turun (jumlah pekerja vs lama hari pengerjaan, kecepatan vs waktu tempuh). Rumus: A1 × B1 = A2 × B2.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Perbandingan Senilai, Berbalik Nilai, &amp; Jarak-Waktu-Kecepatan</h4>
+          <p>• <strong>Senilai:</strong> A1 / B1 = A2 / B2.<br>
+          • <strong>Berbalik Nilai:</strong> A1 × B1 = A2 × B2 (misal: banyak pekerja vs waktu kerja, kecepatan vs waktu tempuh).<br>
+          • <strong>Jarak, Kecepatan, Waktu:</strong> s = v × t; t_susul = (v1 / (v2 - v1)) × &Delta;t; t_papasan = s / (v1 + v2).</p>
 
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Trik Hitung Cepat & Deret Angka</h4>
-          <p>• Gunakan bentuk aljabar: $a^2 - b^2 = (a-b)(a+b)$. Misal: $65^2 - 35^2 = (65-35)(65+35) = 30 \times 100 = 3.000$.<br>
-          • <strong>Pola Deret:</strong> Perhatikan selisih tetap (aritmetika), rasio (geometri), selisih bertingkat, barisan Fibonacci (jumlah 2 suku sebelumnya), atau deret larik berseling ganjil-genap.</p>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">3. Pola Deret Angka &amp; Huruf</h4>
+          <p>Perhatikan barisan aritmetika (selisih tetap), geometri (rasio tetap), deret bertingkat, deret larik/berseling, bilangan prima, maupun deret kombinasi operasi.</p>
         `,
         quiz: {
           q: "Suatu pekerjaan renovasi gedung dapat diselesaikan oleh 15 orang pekerja dalam 24 hari. Jika renovasi ingin diselesaikan dalam 18 hari, berapa jumlah total pekerja yang dibutuhkan?",
@@ -1076,19 +1084,37 @@
         }
       },
       {
-        id: "tkp-mastery",
-        category: "TKP",
-        title: "Modul 10: Mindset Skor 5 Karakteristik Pribadi (Pelayanan, Jejaring, TIK & Profesionalisme)",
+        id: "tiu-statistika-himpunan",
+        category: "TIU",
+        title: "Modul 12: Statistika Dasar, Himpunan Beririsan, &amp; Peluang",
         readTime: "8 menit",
         content: `
-          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Formula Jawaban Nilai 5 TKP</h4>
-          <p>TKP tidak memiliki jawaban salah bernilai 0 (skala nilai 1 sampai 5). Kunci mendapatkan skor 5 adalah memilih opsi jawaban yang paling mencerminkan <strong>profil ideal Aparatur Sipil Negara</strong>:</p>
-          <ul class="list-disc list-inside space-y-1">
-            <li><strong>Pelayanan Publik (Skor 5):</strong> Responsif, ramah, menomorsatukan kepuasan pemohon layanan dengan tetap mematuhi SOP resmi. Mengutamakan lansia/ibu hamil tanpa menimbulkan kekacauan antrean.</li>
-            <li><strong>Jejaring Kerja (Skor 5):</strong> Mau mendengarkan pendapat orang lain, kolaboratif, tidak memaksakan kehendak, dan membangun sinergi tim lintas instansi.</li>
-            <li><strong>Teknologi Informasi (Skor 5):</strong> Adaptif terhadap sistem digital kantor yang baru, mau belajar mandiri, dan sigap mendampingi rekan senior yang kesulitan.</li>
-            <li><strong>Profesionalisme & Integritas (Skor 5):</strong> Menyelesaikan tugas sebelum batas waktu (tuntas), memisahkan urusan dinas dan pribadi, serta menolak gratifikasi/suap secara tegas dan beretika.</li>
-          </ul>
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Mean, Median, &amp; Modus</h4>
+          <p>• <strong>Rata-rata (Mean):</strong> Jumlah seluruh nilai dibagi banyaknya data (&Sigma;x / n). Pada soal rata-rata gabungan, gunakan bobot masing-masing kelompok.<br>
+          • <strong>Median:</strong> Nilai tengah setelah data diurutkan dari terkecil ke terbesar.<br>
+          • <strong>Modus:</strong> Nilai/data yang paling sering muncul.</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Himpunan Dua &amp; Tiga Kelompok</h4>
+          <p>Rumus dasar 2 himpunan: <strong>n(S) = n(A) + n(B) - n(A &cap; B) + n(A &cup; B)'</strong>. Perhatikan istilah <em>"hanya menyukai A"</em> = n(A) - n(A &cap; B), dan <em>"tidak menyukai keduanya"</em> = n(A &cup; B)'.</p>
+        `,
+        quiz: {
+          q: "Dalam kelompok 40 siswa, 24 siswa gemar matematika, 18 siswa gemar fisika, dan 7 siswa gemar keduanya. Berapa siswa yang tidak gemar matematika maupun fisika?",
+          options: ["3 orang", "5 orang", "7 orang", "9 orang"],
+          correct: 1,
+          explanation: "n(S) = n(A) + n(B) - n(A &cap; B) + tidak keduanya &rarr; 40 = 24 + 18 - 7 + x &rarr; 40 = 35 + x &rarr; x = 5 siswa."
+        }
+      },
+      {
+        id: "tkp-pelayanan-jejaring",
+        category: "TKP",
+        title: "Modul 13: TKP Pelayanan Publik &amp; Jejaring Kerja",
+        readTime: "8 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Orientasi Pelayanan Publik (Skor 5)</h4>
+          <p>Tampilkan sikap ramah, responsif, empatik, dan solutif sesuai tugas pokok serta SOP. Utamakan kepentingan masyarakat tanpa diskriminasi, dahulukan kelompok rentan/lansia secara tertib, dan tolak pungli/gratifikasi.</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Jejaring Kerja (Skor 5)</h4>
+          <p>Bangun komunikasi terbuka, hargai gagasan rekan kerja, selaraskan visi tim, dan beradaptasi secara efektif dalam kelompok atau kemitraan kerja berdasarkan kesamaan visi-misi, kepercayaan (trust), dan manfaat bersama.</p>
         `,
         quiz: {
           q: "Saat Anda sedang melayani masyarakat di loket kantor, seorang pemohon komplain dengan nada tinggi karena merasa sistem online instansi lambat. Respon paling tepat bernilai bobot tertinggi adalah....",
@@ -1101,12 +1127,83 @@
           correct: 1,
           explanation: "Mendengarkan secara tenang dan empatik, mencatat keluhan, dan menyelesaikan masalah secara prosedural adalah ciri pelayanan publik prima (skor 5)."
         }
+      },
+      {
+        id: "tkp-sosialbudaya-tik",
+        category: "TKP",
+        title: "Modul 14: TKP Sosial Budaya &amp; Teknologi Informasi Komunikasi (TIK)",
+        readTime: "7 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Sosial Budaya dalam Masyarakat Majemuk</h4>
+          <p>Mampu beradaptasi dan bekerja efektif di tengah keberagaman agama, suku, adat, dan budaya dengan sikap toleran, terbuka, dan menghormati kearifan lokal selama tidak bertentangan dengan nilai Pancasila dan hukum.</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Pemanfaatan TIK Secara Efektif &amp; Etis</h4>
+          <p>Manfaatkan teknologi informasi dan komunikasi secara produktif, aman, dan etis untuk meningkatkan kinerja serta membantu rekan yang mengalami kendala teknis, sembari menjaga keamanan data dan informasi.</p>
+        `,
+        quiz: {
+          q: "Kantor Anda mewajibkan pelaporan kerja harian secara daring menggunakan aplikasi baru yang belum sepenuhnya dikuasai beberapa rekan. Sikap paling tepat adalah....",
+          options: [
+            "Menolak menggunakan aplikasi karena sudah terbiasa cara lama",
+            "Segera mempelajari penggunaan aplikasi tersebut dan membantu rekan kerja yang kesulitan agar target pelaporan tim tetap tercapai",
+            "Menunggu instruksi ulang berbulan-bulan sebelum mencoba",
+            "Menyuruh orang lain mengerjakan seluruh pelaporan Anda"
+          ],
+          correct: 1,
+          explanation: "Mempelajari sistem TIK baru secara proaktif dan saling membantu dalam tim menunjukkan adaptasi teknologi dan kerja sama yang bernilai tinggi."
+        }
+      },
+      {
+        id: "tkp-profesionalisme-integritas",
+        category: "TKP",
+        title: "Modul 15: TKP Profesionalisme, Integritas, &amp; Bekerja Tuntas",
+        readTime: "8 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Profesionalisme &amp; Ketuntasan Tugas</h4>
+          <p>Laksanakan tugas dan fungsi jabatan secara disiplin, mandiri, dan tuntas sesuai standar serta tenggat waktu. Saat menghadapi kendala atau atasan berhalangan, ambil langkah proaktif yang tetap berada dalam koridor SOP dan kebijakan organisasi.</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Pengendalian Diri &amp; Evaluasi Berkelanjutan</h4>
+          <p>Kendalikan emosi saat dikritik atau menghadapi kegagalan, lakukan introspeksi serta perbaikan upaya, dan jadikan masukan konstruktif sebagai bahan peningkatan kinerja.</p>
+        `,
+        quiz: {
+          q: "Draft laporan yang Anda susun bersama tim ditolak pimpinan karena dinilai kurang akurat. Sikap profesional yang paling tepat adalah....",
+          options: [
+            "Menyalahkan anggota tim lain atas kekurangan laporan",
+            "Mencari-cari alasan keterbatasan waktu dan mengabaikannya",
+            "Menerima evaluasi dengan lapang dada, segera memperbaiki bagian yang kurang akurat, dan mengajukan kembali tepat waktu",
+            "Membatalkan penyusunan laporan tersebut"
+          ],
+          correct: 2,
+          explanation: "Sikap profesional ditunjukkan dengan menerima evaluasi secara objektif, segera merevisi kekurangan, dan menuntaskan tanggung jawab."
+        }
+      },
+      {
+        id: "tkp-antiradikalisme",
+        category: "TKP",
+        title: "Modul 16: TKP Anti-Radikalisme, Moderasi, &amp; Keutuhan Bangsa",
+        readTime: "7 menit",
+        content: `
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">1. Sikap Tegas &amp; Moderat Menghadapi Radikalisme</h4>
+          <p>Dalam isu anti-radikalisme, ASN harus bersikap jelas mendukung Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika, menolak segala bentuk intoleransi, ujaran kebencian, atau kekerasan, serta melakukan verifikasi fakta sebelum menyikapi informasi.</p>
+
+          <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-4 mb-2">2. Peran Aktif di Lingkungan Kerja &amp; Masyarakat</h4>
+          <p>Dorong dialog yang konstruktif dan damai, jaga netralitas serta keadilan pelayanan tanpa membeda-bedakan latar belakang, dan laporkan indikasi pelanggaran hukum/keamanan melalui jalur yang tepat.</p>
+        `,
+        quiz: {
+          q: "Di grup percakapan lingkungan tempat tinggal beredar informasi yang belum terverifikasi kebenarannya dan memicu ajakan aksi anarkis. Sikap Anda adalah....",
+          options: [
+            "Langsung meneruskan pesan tersebut ke grup lain agar banyak yang tahu",
+            "Menguji kebenaran informasi dari sumber resmi, menenangkan suasana dengan fakta yang jelas, dan mengajak bersikap bijak serta damai",
+            "Keluar dari grup secara emosional tanpa memberi klarifikasi",
+            "Membiarkan perdebatan memanas karena bukan urusan pribadi"
+          ],
+          correct: 1,
+          explanation: "Menguji fakta, meredam provokasi dengan informasi yang valid, dan mengajak bersikap bijak merupakan respons moderat dan anti-radikalisme."
+        }
       }
     ];
 
     /* ========================================================
-       DATABASE BANK SOAL KOMPREHENSIF (EKSTRAKSI LENGKAP DARI 4 PDF)
-       Lengkap dengan Pembahasan Detail & Mudah Dipahami
+       DATABASE BANK SOAL KOMPREHENSIF (SINTESIS SELURUH PDF)
        ======================================================== */
     const MASTER_QUESTIONS = [
   {
@@ -2728,18 +2825,431 @@
     ],
     "explanation": "Opsi D (Skor 5) mendefinisikan disintegrasi secara tepat menurut KBBI, yaitu keadaan tidak bersatu padu dan hilangnya keutuhan persatuan.",
     "weights": [2, 2, 3, 5, 1]
+  },
+  {
+    "id": 109,
+    "type": "TWK",
+    "category": "pancasila",
+    "question": "Ikut menjadi kelompok separatis yang menyerukan berdirinya wilayah sendiri merupakan pelanggaran terhadap Pancasila khususnya sila ....",
+    "options": [
+      "a. Padi dan Kapas",
+      "b. Kepala Banteng",
+      "c. Rantai Emas",
+      "d. Pohon Beringin",
+      "e. Bintang"
+    ],
+    "explanation": "Gerakan separatisme berupaya memisahkan diri dari NKRI dan bertentangan langsung dengan Sila ke-3 (Persatuan Indonesia) yang dilambangkan dengan Pohon Beringin.",
+    "correct": 3
+  },
+  {
+    "id": 110,
+    "type": "TWK",
+    "category": "pancasila",
+    "question": "Dalam fungsinya sebagai pandangan hidup bangsa, Pancasila merupakan suatu ....",
+    "options": [
+      "a. Perjanjian luhur yang harus dijunjung tinggi dan pedoman sikap hidup bersama",
+      "b. Aturan teknis pelaksanaan anggaran daerah",
+      "c. Dokumen perjanjian internasional",
+      "d. Ketentuan hukum pidana khusus",
+      "e. Program kerja kementerian teknis"
+    ],
+    "explanation": "Sebagai pandangan hidup bangsa (way of life), Pancasila menjadi pedoman sikap, nilai moral, dan petunjuk arah dalam kehidupan bermasyarakat, berbangsa, dan bernegara.",
+    "correct": 0
+  },
+  {
+    "id": 111,
+    "type": "TWK",
+    "category": "pancasila",
+    "question": "Simbol bintang tunggal di tengah perisai Garuda Pancasila melambangkan sila ....",
+    "options": [
+      "a. Pertama",
+      "b. Kedua",
+      "c. Ketiga",
+      "d. Keempat",
+      "e. Kelima"
+    ],
+    "explanation": "Bintang tunggal berwarna emas melambangkan Sila Pertama (Ketuhanan Yang Maha Esa) sebagai landasan moral dan spiritual bangsa.",
+    "correct": 0
+  },
+  {
+    "id": 112,
+    "type": "TWK",
+    "category": "uud",
+    "question": "UUD 1945 disebut sebagai konstitusi rigid karena dalam perubahannya memerlukan syarat dan prosedur khusus, antara lain ....",
+    "options": [
+      "a. Cukup diubah melalui keputusan presiden",
+      "b. Diubah oleh MPR dengan kehadiran minimal 2/3 anggota dan persetujuan sekurang-kurangnya 50% ditambah 1 dari seluruh anggota MPR",
+      "c. Diubah oleh Mahkamah Agung secara sepihak",
+      "d. Diubah melalui peraturan pemerintah pengganti undang-undang",
+      "e. Diubah oleh gubernur di masing-masing provinsi"
+    ],
+    "explanation": "Pasal 37 UUD 1945 mengatur prosedur khusus/ketat perubahan UUD: usul min. 1/3 anggota MPR, sidang dihadiri min. 2/3 anggota MPR, dan putusan disetujui min. 50% + 1 dari seluruh anggota MPR.",
+    "correct": 1
+  },
+  {
+    "id": 113,
+    "type": "TWK",
+    "category": "sejarah",
+    "question": "Tokoh Proklamator Kemerdekaan Indonesia yang membacakan naskah Proklamasi pada 17 Agustus 1945 adalah ....",
+    "options": [
+      "a. Ir. Soekarno dan Mr. Muh. Yamin",
+      "b. Drs. Moh. Hatta dan Mr. Ahmad Soebardjo",
+      "c. Ir. Soekarno dan Drs. Moh. Hatta",
+      "d. Sutan Syahrir dan Sukarni",
+      "e. dr. Radjiman Wedyodiningrat dan Sayuti Melik"
+    ],
+    "explanation": "Ir. Soekarno dan Drs. Mohammad Hatta adalah Dwi-Tunggal Proklamator Kemerdekaan Republik Indonesia.",
+    "correct": 2
+  },
+  {
+    "id": 114,
+    "type": "TWK",
+    "category": "pancasila",
+    "question": "Menurut Prof. Notonegoro dan Prof. Darji Darmodiharjo, nilai kemanusiaan yang universal dan beradab dalam Pancasila terkandung dalam sila ....",
+    "options": [
+      "a. Kedua",
+      "b. Ketiga",
+      "c. Keempat",
+      "d. Kelima",
+      "e. Pertama"
+    ],
+    "explanation": "Nilai kemanusiaan yang adil dan beradab terkandung pada Sila Kedua yang menjunjung tinggi harkat martabat manusia, keadilan, dan hak asasi.",
+    "correct": 0
+  },
+  {
+    "id": 115,
+    "type": "TWK",
+    "category": "tatanegara",
+    "question": "Pasal 30 UUD 1945 mengatur tentang ....",
+    "options": [
+      "a. Perekonomian nasional dan kesejahteraan sosial",
+      "b. Pendidikan dan kebudayaan nasional",
+      "c. Pertahanan dan keamanan negara",
+      "d. Wilayah negara kepulauan berciri nusantara",
+      "e. Bendera, bahasa, lambang negara, dan lagu kebangsaan"
+    ],
+    "explanation": "Bab XII Pasal 30 ayat (1)–(5) UUD 1945 mengatur hak dan kewajiban warga negara dalam usaha pertahanan dan keamanan negara melalui Sishankamrata.",
+    "correct": 2
+  },
+  {
+    "id": 116,
+    "type": "TWK",
+    "category": "kebijakan",
+    "question": "Korupsi memiliki 7 jenis tindak pidana menurut KPK. Berikut ini yang BUKAN termasuk 7 bentuk korupsi menurut KPK adalah ....",
+    "options": [
+      "a. Kerugian keuangan negara",
+      "b. Suap-menyuap",
+      "c. Penggelapan dalam jabatan",
+      "d. Benturan kepentingan dalam pengadaan",
+      "e. Kelalaian administratif karena ketidaktahuan teknis"
+    ],
+    "explanation": "7 bentuk korupsi menurut buku saku KPK: (1) kerugian keuangan negara, (2) suap-menyuap, (3) penggelapan dalam jabatan, (4) pemerasan, (5) perbuatan curang, (6) benturan kepentingan dalam pengadaan, dan (7) gratifikasi.",
+    "correct": 4
+  },
+  {
+    "id": 117,
+    "type": "TWK",
+    "category": "kebijakan",
+    "question": "Lembaga negara independen yang berwenang mengawasi penyelenggaraan pelayanan publik yang diselenggarakan oleh penyelenggara negara dan pemerintahan adalah ....",
+    "options": [
+      "a. Badan Pengawasan Keuangan dan Pembangunan (BPKP)",
+      "b. Ombudsman Republik Indonesia",
+      "c. Komisi Yudisial",
+      "d. Lembaga Kebijakan Pengadaan Barang/Jasa Pemerintah",
+      "e. Badan Kepegawaian Negara"
+    ],
+    "explanation": "Ombudsman Republik Indonesia (UU No. 37 Tahun 2008) berwenang mengawasi penyelenggaraan pelayanan publik baik oleh instansi pemerintah, BUMN/BUMD, maupun badan swasta/perseorangan yang diberi tugas pelayanan publik.",
+    "correct": 1
+  },
+  {
+    "id": 118,
+    "type": "TWK",
+    "category": "sejarah",
+    "question": "Keputusan Mahkamah Internasional (ICJ) pada tanggal 17 Desember 2002 menetapkan kedaulatan atas Pulau Sipadan dan Ligitan jatuh kepada ....",
+    "options": [
+      "a. Indonesia",
+      "b. Malaysia",
+      "c. Filipina",
+      "d. Brunei Darussalam",
+      "e. Singapura"
+    ],
+    "explanation": "Pada 17 Desember 2002, Mahkamah Internasional (ICJ) memutuskan sengketa kedaulatan Pulau Sipadan dan Ligitan dimenangkan oleh Malaysia berdasarkan pertimbangan effectivités.",
+    "correct": 1
+  },
+  {
+    "id": 119,
+    "type": "TWK",
+    "category": "tatanegara",
+    "question": "Nasionalisme organik atau nasionalisme identitas yang merupakan kelanjutan nasionalisme etnis di mana negara memperoleh legitimasi politik secara alamiah dari bangsa atau ras disebut ....",
+    "options": [
+      "a. Nasionalisme kewarganegaraan",
+      "b. Nasionalisme romantik",
+      "c. Nasionalisme budaya",
+      "d. Nasionalisme agama",
+      "e. Nasionalisme konstitusional"
+    ],
+    "explanation": "Nasionalisme romantik (organik/identitas) memandang bangsa sebagai kesatuan alamiah/organik yang berakar pada tradisi, cerita rakyat, dan identitas etnis/budaya.",
+    "correct": 1
+  },
+  {
+    "id": 120,
+    "type": "TWK",
+    "category": "sejarah",
+    "question": "Pada tanggal 12 November 2019 diterbitkan Surat Keputusan Bersama (SKB) tentang Penanganan Radikalisme ASN yang ditandatangani oleh 10 kementerian/lembaga. Salah satu fungsi tim Satgas lintas K/L berdasarkan SKB tersebut adalah ....",
+    "options": [
+      "a. Menjatuhkan vonis pidana penjara secara langsung tanpa peradilan",
+      "b. Menerima laporan, menindaklanjuti, dan memberikan rekomendasi penanganan kepada pimpinan K/L terkait",
+      "c. Membubarkan seluruh organisasi masyarakat keagamaan",
+      "d. Mengganti nilai ambang batas seleksi CPNS",
+      "e. Mengambil alih anggaran belanja pegawai seluruh daerah"
+    ],
+    "explanation": "Berdasarkan SKB Penanganan Radikalisme ASN, tim Satgas lintas K/L bertugas menerima laporan, menindaklanjuti, dan memberikan rekomendasi penanganan kepada pimpinan K/L terkait dengan tembusan ke instansi pembina ASN.",
+    "correct": 1
+  },
+  {
+    "id": 121,
+    "type": "TWK",
+    "category": "bahasaindonesia",
+    "question": "Penulisan unsur serapan dari bahasa asing yang tepat menurut Pedoman Umum Ejaan Bahasa Indonesia (PUEBI) adalah ....",
+    "options": [
+      "a. System, effect, frequency",
+      "b. Sistem, efek, frekuensi",
+      "c. Sistim, effek, frekwensi",
+      "d. Sistem, effek, frequensi",
+      "e. Sytem, efek, frekuency"
+    ],
+    "explanation": "Menurut kaidah penulisan unsur serapan PUEBI: system -> sistem, effect -> efek, dan frequency -> frekuensi.",
+    "correct": 1
+  },
+  {
+    "id": 122,
+    "type": "TWK",
+    "category": "bahasaindonesia",
+    "question": "Penulisan kata depan 'di' dan 'ke' yang benar sesuai kaidah ejaan bahasa Indonesia terdapat pada kalimat ....",
+    "options": [
+      "a. Dia pergi kesekolah lalu duduk dimeja guru",
+      "b. Dia pergi ke sekolah lalu duduk di meja guru",
+      "c. Surat itu diletakkan keatas meja dikantor",
+      "d. Mereka berjalan kemuka dan kebelakang barisan",
+      "e. Buku itu disimpan dipustaka dikota Bandung"
+    ],
+    "explanation": "Kata depan 'ke' dan 'di' yang menunjukkan arah atau tempat ditulis terpisah dari kata yang mengikutinya: 'ke sekolah' dan 'di meja'.",
+    "correct": 1
+  },
+  {
+    "id": 123,
+    "type": "TIU",
+    "category": "verbal",
+    "question": "INSINUASI bersinonim dengan kata ....",
+    "options": [
+      "a. Inisiatif",
+      "b. Sindiran halus tidak langsung",
+      "c. Pujian terbuka",
+      "d. Perintah tegas",
+      "e. Khayalan"
+    ],
+    "explanation": "Insinuasi berarti sindiran atau tuduhan tidak langsung dan tersembunyi.",
+    "correct": 1
+  },
+  {
+    "id": 124,
+    "type": "TIU",
+    "category": "verbal",
+    "question": "DELIK dalam istilah hukum berarti ....",
+    "options": [
+      "a. Pelanggaran hukum / perbuatan pidana",
+      "b. Surat izin kepolisian",
+      "c. Pencabutan hak pilih",
+      "d. Sidang praperadilan",
+      "e. Ganti rugi perdata"
+    ],
+    "explanation": "Delik adalah perbuatan yang dapat dikenakan hukuman karena merupakan pelanggaran terhadap undang-undang pidana.",
+    "correct": 0
+  },
+  {
+    "id": 125,
+    "type": "TIU",
+    "category": "verbal",
+    "question": "KAMPIUN berlawanan makna (antonim) dengan kata ....",
+    "options": [
+      "a. Pensiun",
+      "b. Amatir / pemula",
+      "c. Canggih",
+      "d. Bermutu",
+      "e. Cerdas"
+    ],
+    "explanation": "Kampiun berarti juara atau ahli berpengalaman. Lawan katanya adalah amatir atau pemula.",
+    "correct": 1
+  },
+  {
+    "id": 126,
+    "type": "TIU",
+    "category": "verbal",
+    "question": "Semua warga negara yang memenuhi syarat berhak mengikuti pemilu. Budi adalah warga negara yang memenuhi syarat. Kesimpulannya adalah ....",
+    "options": [
+      "a. Budi belum tentu berhak mengikuti pemilu",
+      "b. Budi berhak mengikuti pemilu",
+      "c. Hanya Budi yang berhak mengikuti pemilu",
+      "d. Budi tidak boleh mengikuti pemilu",
+      "e. Semua pemilih adalah Budi"
+    ],
+    "explanation": "Pola Modus Ponens: jika p maka q; p terjadi; maka kesimpulannya q (Budi berhak mengikuti pemilu).",
+    "correct": 1
+  },
+  {
+    "id": 127,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Lanjutkan deret angka berikut: 5, 7, 10, 12, 15, 17, 20, ..., ....",
+    "options": [
+      "a. 23, 25",
+      "b. 22, 25",
+      "c. 22, 26",
+      "d. 23, 26",
+      "e. 21, 25"
+    ],
+    "explanation": "Pola berselang +2, +3: 5 (+2) = 7 (+3) = 10 (+2) = 12 (+3) = 15 (+2) = 17 (+3) = 20 (+2) = 22 (+3) = 25.",
+    "correct": 1
+  },
+  {
+    "id": 128,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Lanjutkan deret angka berikut: 8, 12, 10, 15, 12, 18, ..., ....",
+    "options": [
+      "a. 13, 19",
+      "b. 19, 20",
+      "c. 14, 21",
+      "d. 15, 23",
+      "e. 17, 32"
+    ],
+    "explanation": "Ada dua subderet: ganjil (8, 10, 12, 14) bertambah +2; genap (12, 15, 18, 21) bertambah +3. Jadi 14 dan 21.",
+    "correct": 2
+  },
+  {
+    "id": 129,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Lanjutkan deret angka berikut: 1, 3, 4, 7, 11, 18, 29, ....",
+    "options": [
+      "a. 39",
+      "b. 33",
+      "c. 47",
+      "d. 31",
+      "e. 36"
+    ],
+    "explanation": "Pola deret penjumlahan dua suku sebelumnya (mirip Fibonacci): 18 + 29 = 47.",
+    "correct": 2
+  },
+  {
+    "id": 130,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Angka 9 adalah 150 persen dari bilangan ....",
+    "options": [
+      "a. 3",
+      "b. 5",
+      "c. 12",
+      "d. 15",
+      "e. 6"
+    ],
+    "explanation": "150% × x = 9 -> (150/100) × x = 9 -> 1,5x = 9 -> x = 9 / 1,5 = 6.",
+    "correct": 4
+  },
+  {
+    "id": 131,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Jika 6 × 6 × t = 18 × 18, maka nilai t adalah ....",
+    "options": [
+      "a. 9",
+      "b. 98",
+      "c. 54",
+      "d. 108",
+      "e. 38"
+    ],
+    "explanation": "36 × t = 324 -> t = 324 / 36 = 9.",
+    "correct": 0
+  },
+  {
+    "id": 132,
+    "type": "TIU",
+    "category": "tiu",
+    "question": "Seorang pengendara sepeda motor melaju dari kota A ke kota B dengan kecepatan 60 km/jam selama 2,5 jam. Jika jarak yang sama ditempuh dengan kecepatan 75 km/jam, berapa jam waktu tempuhnya?",
+    "options": [
+      "a. 1,5 jam",
+      "b. 2 jam",
+      "c. 2,25 jam",
+      "d. 3 jam",
+      "e. 3,5 jam"
+    ],
+    "explanation": "Jarak s = 60 × 2,5 = 150 km. Waktu baru t = s / v = 150 / 75 = 2 jam.",
+    "correct": 1
+  },
+  {
+    "id": 133,
+    "type": "TKP",
+    "category": "tkp",
+    "question": "Anda bekerja di bagian pelayanan dan melihat rekan kerja mengutip biaya tambahan di luar ketentuan resmi untuk layanan yang seharusnya gratis. Sikap Anda adalah ....",
+    "options": [
+      "a. Membiarkannya karena khawatir memicu konflik di kantor",
+      "b. Menegur rekan kerja tersebut dengan baik agar menghentikan pungutan liar serta melaporkannya sesuai prosedur pengawasan instansi",
+      "c. Ikut meminta uang tambahan secara diam-diam",
+      "d. Menganggap hal tersebut lumrah terjadi di mana saja",
+      "e. Meminta bagian uang tersebut kepada rekan kerja"
+    ],
+    "explanation": "Menegur secara etis dan melaporkan pelanggaran pungutan liar sesuai mekanisme resmi menunjukkan integritas dan komitmen pelayanan publik yang bersih.",
+    "weights": [2, 5, 1, 1, 1]
+  },
+  {
+    "id": 134,
+    "type": "TKP",
+    "category": "tkp",
+    "question": "Dalam rapat tim, rekan kerja Anda mengajukan ide program yang menurut analisis Anda berisiko tinggi dan kurang realistis. Saat Anda menyampaikan sanggahan, ia terlihat kurang berkenan. Sikap Anda adalah ....",
+    "options": [
+      "a. Memaksakan pendapat Anda agar diterima oleh seluruh peserta rapat",
+      "b. Diam saja dan menyetujui ide berisiko tersebut demi menghindari ketegangan",
+      "c. Mengajak berdiskusi secara tenang dan santai dengan fokus pada tujuan bersama serta mengevaluasi risiko dan alternatif solusinya",
+      "d. Keluar dari ruangan rapat karena merasa tidak dihargai",
+      "e. Menjelekkan ide tersebut di belakang rekan Anda"
+    ],
+    "explanation": "Mengajak berdiskusi santai, objektif, dan berfokus pada tujuan bersama menjaga jejaring kerja tetap sehat sekaligus memitigasi risiko program.",
+    "weights": [2, 2, 5, 1, 1]
+  },
+  {
+    "id": 135,
+    "type": "TKP",
+    "category": "tkp",
+    "question": "Anda ditugaskan ke daerah dengan adat istiadat dan kebiasaan sosial yang berbeda dari daerah asal Anda. Sikap yang paling tepat adalah ....",
+    "options": [
+      "a. Mempertahankan kebiasaan lama tanpa peduli kondisi lingkungan sekitar",
+      "b. Mengeluh kepada atasan karena merasa tidak nyaman",
+      "c. Menyesuaikan diri secara wajar, menghormati adat istiadat setempat yang tidak bertentangan dengan nilai dasar dan hukum, serta aktif berinteraksi",
+      "d. Membatasi pergaulan hanya dengan orang dari daerah asal Anda",
+      "e. Mengkritik kebiasaan masyarakat setempat secara terbuka"
+    ],
+    "explanation": "Adaptasi sosial budaya yang efektif dilakukan dengan menghormati kearifan lokal, bersikap terbuka, dan tetap berpegang pada prinsip kebangsaan.",
+    "weights": [1, 2, 5, 2, 1]
+  },
+  {
+    "id": 136,
+    "type": "TKP",
+    "category": "tkp",
+    "question": "Atasan Anda sedang berhalangan hadir dan tidak dapat dihubungi, sementara ada tamu yang memerlukan kepastian tindakan segera sesuai prosedur kerja. Sikap Anda adalah ....",
+    "options": [
+      "a. Menunda keputusan berhari-hari sampai atasan kembali ke kantor",
+      "b. Mengambil keputusan secara bertanggung jawab sesuai SOP dan kebijakan resmi instansi yang berlaku",
+      "c. Memberikan janji di luar kewenangan agar tamu merasa senang",
+      "d. Meminta tamu menyelesaikan urusannya sendiri",
+      "e. Panik dan tidak bertindak apa pun"
+    ],
+    "explanation": "Bertindak cepat dan tepat sesuai SOP serta kewenangan yang diatur organisasi mencerminkan profesionalisme dan ketanggapan pelayanan.",
+    "weights": [2, 5, 1, 2, 1]
   }
 ];
 
-    // Lengkapi cadangan variasi agar total bank soal CAT mencapai standar penuh 110 nomor
-    while (MASTER_QUESTIONS.length < 110) {
-      const copyQ = { ...MASTER_QUESTIONS[MASTER_QUESTIONS.length % 22] };
-      copyQ.id = MASTER_QUESTIONS.length + 1;
-      MASTER_QUESTIONS.push(copyQ);
-    }
-
     /* ========================================================
-       STATE APLIKASI & LOGIKA RANDOM ROTATION
+       STATE APLIKASI & ROTASI ANTI-SOAL-SAMA (LOCALSTORAGE)
        ======================================================== */
     let currentQuestions = [];
     let userAnswers = {};
@@ -2755,14 +3265,77 @@
     let drillAnsweredMap = {};
     let deferredPrompt = null;
 
-    // Course & Mobile UI State
     let currentLessonIdx = 0;
     let completedLessons = {};
     let activeCourseCategory = 'all';
     let isMobileSyllabusOpen = false;
     let isMobilePaletteOpen = false;
 
-    /* Fisher-Yates Shuffle Utility */
+    const USED_POOL_STORAGE_KEY = 'pejuang_nip_used_question_ids_v1';
+
+    function loadUsedQuestionIds() {
+      try {
+        const raw = localStorage.getItem(USED_POOL_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveUsedQuestionIds(ids) {
+      try {
+        localStorage.setItem(USED_POOL_STORAGE_KEY, JSON.stringify(ids));
+      } catch (e) {}
+    }
+
+    /**
+     * Memilih sejumlah soal secara acak dengan memprioritaskan soal yang belum
+     * pernah muncul sebelumnya. Jika soal yang belum dipakai tidak mencukupi,
+     * riwayat lama direset otomatis lalu dilengkapi dari soal yang sudah dipakai.
+     */
+    function pickRotatedQuestions(pool, count) {
+      const shuffledPool = shuffleArray(pool);
+      if (shuffledPool.length <= count) {
+        return shuffledPool;
+      }
+
+      let usedIds = loadUsedQuestionIds();
+      let fresh = shuffledPool.filter(q => !usedIds.includes(q.id));
+
+      if (fresh.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        usedIds = usedIds.filter(id => !poolIds.has(id));
+        fresh = shuffleArray(pool);
+      }
+
+      const chosen = fresh.slice(0, count);
+      const chosenIds = chosen.map(q => q.id);
+      const updatedUsed = Array.from(new Set([...usedIds, ...chosenIds]));
+      saveUsedQuestionIds(updatedUsed);
+
+      return chosen;
+    }
+
+    /**
+     * Mengurutkan daftar drill agar soal yang belum pernah muncul berada di depan
+     * (diacak secara merata), diikuti soal yang sudah pernah muncul.
+     */
+    function buildRotatedDrillQueue(filteredPool) {
+      const usedIds = loadUsedQuestionIds();
+      const unseen = shuffleArray(filteredPool.filter(q => !usedIds.includes(q.id)));
+      const seen = shuffleArray(filteredPool.filter(q => usedIds.includes(q.id)));
+
+      if (unseen.length === 0) {
+        const poolIds = new Set(filteredPool.map(q => q.id));
+        const remainingUsed = loadUsedQuestionIds().filter(id => !poolIds.has(id));
+        saveUsedQuestionIds(remainingUsed);
+        return shuffleArray(filteredPool);
+      }
+
+      return [...unseen, ...seen];
+    }
+
     function shuffleArray(arr) {
       const array = [...arr];
       for (let i = array.length - 1; i > 0; i--) {
@@ -2772,7 +3345,6 @@
       return array;
     }
 
-    /* Web Audio Synthesis */
     const audioCtx = (window.AudioContext || window.webkitAudioContext) ? new (window.AudioContext || window.webkitAudioContext)() : null;
     function playBeep(frequency = 600, duration = 0.08, type = 'sine') {
       if (!isSoundEnabled || !audioCtx) return;
@@ -2787,9 +3359,7 @@
         gain.connect(audioCtx.destination);
         osc.start();
         osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {
-        // fail silently
-      }
+      } catch (e) {}
     }
 
     function toggleSound() {
@@ -2806,7 +3376,6 @@
       lucide.createIcons();
     }
 
-    /* Tab Switcher (Desktop & Mobile Sync) */
     function switchTab(tabId) {
       playBeep(450, 0.05);
       const tabs = ['study', 'sim', 'quiz'];
@@ -2822,7 +3391,7 @@
             nav.classList.remove('text-slate-600', 'hover:bg-slate-100');
           }
           if (mnav) {
-            mnav.classList.add('text-blue-600', 'bg-blue-50/80');
+            mnav.classList.add('mnav-active');
             mnav.classList.remove('hover:bg-slate-50');
           }
         } else {
@@ -2833,7 +3402,7 @@
             nav.classList.add('text-slate-600', 'hover:bg-slate-100');
           }
           if (mnav) {
-            mnav.classList.remove('text-blue-600', 'bg-blue-50/80');
+            mnav.classList.remove('mnav-active');
             mnav.classList.add('hover:bg-slate-50');
           }
         }
@@ -2842,7 +3411,6 @@
       lucide.createIcons();
     }
 
-    /* Toast Notification */
     function showToast(message) {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
@@ -2861,9 +3429,6 @@
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
 
-    /* ========================================================
-       MOBILE DRAWER / COLLAPSIBLE CONTROLS
-       ======================================================== */
     function toggleMobileSyllabus(forceState = null) {
       playBeep(500, 0.04);
       isMobileSyllabusOpen = (forceState !== null) ? forceState : !isMobileSyllabusOpen;
@@ -2907,7 +3472,7 @@
     }
 
     /* ========================================================
-       COURSE LMS ENGINE (ACADEMY PEJUANG NIP)
+       COURSE LMS ENGINE
        ======================================================== */
     function renderCourseSyllabus(filterKeyword = '') {
       const container = document.getElementById('course-lesson-list');
@@ -2932,7 +3497,6 @@
         }`;
         itemBtn.onclick = () => {
           selectLesson(idx);
-          // Tutup otomatis daftar modul di HP setelah memilih bab agar materi langsung terlihat jelas
           if (window.innerWidth < 1024) {
             toggleMobileSyllabus(false);
           }
@@ -3121,7 +3685,7 @@
     }
 
     /* ========================================================
-       SIMULASI TRY OUT CAT ENGINE (DENGAN ROTASI ACAK SOAL)
+       SIMULASI TRY OUT CAT ENGINE (ROTASI ANTI-SOAL-SAMA)
        ======================================================== */
     function startTryOutPrompt() {
       switchTab('sim');
@@ -3138,23 +3702,23 @@
     function startTryOut(mode = 'full') {
       playBeep(700, 0.1);
 
-      const poolTWK = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TWK'));
-      const poolTIU = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TIU'));
-      const poolTKP = shuffleArray(MASTER_QUESTIONS.filter(q => q.type === 'TKP'));
+      const poolTWK = MASTER_QUESTIONS.filter(q => q.type === 'TWK');
+      const poolTIU = MASTER_QUESTIONS.filter(q => q.type === 'TIU');
+      const poolTKP = MASTER_QUESTIONS.filter(q => q.type === 'TKP');
 
       let selectedTWK = [];
       let selectedTIU = [];
       let selectedTKP = [];
 
       if (mode === 'full') {
-        selectedTWK = poolTWK.slice(0, 30);
-        selectedTIU = poolTIU.slice(0, 35);
-        selectedTKP = poolTKP.slice(0, 45);
+        selectedTWK = pickRotatedQuestions(poolTWK, 30);
+        selectedTIU = pickRotatedQuestions(poolTIU, 35);
+        selectedTKP = pickRotatedQuestions(poolTKP, 45);
         remainingSeconds = 100 * 60;
       } else {
-        selectedTWK = poolTWK.slice(0, 10);
-        selectedTIU = poolTIU.slice(0, 10);
-        selectedTKP = poolTKP.slice(0, 10);
+        selectedTWK = pickRotatedQuestions(poolTWK, 10);
+        selectedTIU = pickRotatedQuestions(poolTIU, 10);
+        selectedTKP = pickRotatedQuestions(poolTKP, 10);
         remainingSeconds = 27 * 60;
       }
 
@@ -3172,7 +3736,7 @@
       renderNumberPalette();
       renderExamQuestion(currentQIdx);
       startTimer();
-      showToast(`Try Out ${mode === 'full' ? 'Lengkap (110 Soal)' : 'Kilat (30 Soal)'} Dimulai!`);
+      showToast(`Try Out ${mode === 'full' ? 'Lengkap (110 Soal)' : 'Kilat (30 Soal)'} Dimulai (Prioritas Soal Baru)!`);
     }
 
     function startTimer() {
@@ -3347,7 +3911,7 @@
     }
 
     /* ========================================================
-       SUPPORT DEVELOPER MODAL (QRIS + FALLBACK .JPG)
+       SUPPORT DEVELOPER MODAL
        ======================================================== */
     const supportModal = document.getElementById('supportModal');
     const qrisImg = document.getElementById('qrisImage');
@@ -3556,7 +4120,7 @@
           <div class="p-3.5 rounded-xl bg-slate-100/90 text-xs text-slate-700 border border-slate-200 leading-relaxed break-words text-justify">
             <div class="font-bold text-slate-900 mb-1 flex items-center space-x-1.5">
               <i data-lucide="info" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
-              <span>Pembahasan & Logika Pemecahan Masalah:</span>
+              <span>Pembahasan &amp; Logika Pemecahan Masalah:</span>
             </div>
             <div>${q.explanation}</div>
           </div>
@@ -3578,13 +4142,22 @@
     }
 
     /* ========================================================
-       TAB 3: DRILL KILAT ENGINE (DROPDOWN, BENAR/SALAH & RESET)
+       TAB 3: DRILL KILAT ENGINE (ROTASI ANTI-SOAL-SAMA)
        ======================================================== */
     function updateDrillScoreboard() {
       const correctEl = document.getElementById('drill-correct-count');
       const wrongEl = document.getElementById('drill-wrong-count');
       if (correctEl) correctEl.textContent = String(drillCorrectCount);
       if (wrongEl) wrongEl.textContent = String(drillWrongCount);
+    }
+
+    function markDrillQuestionAsUsed(q) {
+      if (!q || q.id === undefined) return;
+      const usedIds = loadUsedQuestionIds();
+      if (!usedIds.includes(q.id)) {
+        usedIds.push(q.id);
+        saveUsedQuestionIds(usedIds);
+      }
     }
 
     function setDrillCategory(cat = null) {
@@ -3598,7 +4171,7 @@
       let filtered = MASTER_QUESTIONS.filter(q => q.category === selectedCat || selectedCat === 'all');
       if (filtered.length === 0) filtered = MASTER_QUESTIONS;
       
-      drillQuestions = shuffleArray(filtered);
+      drillQuestions = buildRotatedDrillQueue(filtered);
       drillIndex = 0;
       drillCorrectCount = 0;
       drillWrongCount = 0;
@@ -3611,8 +4184,13 @@
       playBeep(520, 0.06);
       const selectEl = document.getElementById('drillCategorySelect');
       const currentCat = selectEl ? selectEl.value : 'all';
+      const filtered = MASTER_QUESTIONS.filter(q => q.category === currentCat || currentCat === 'all');
+      const poolIds = new Set(filtered.map(q => q.id));
+      const remainingUsed = loadUsedQuestionIds().filter(id => !poolIds.has(id));
+      saveUsedQuestionIds(remainingUsed);
+
       setDrillCategory(currentCat);
-      showToast("Drill direset: hitungan benar/salah dikembalikan ke 0 dan soal diacak ulang.");
+      showToast("Drill direset: riwayat kategori diacak ulang dari awal & skor kembali ke 0.");
     }
 
     function renderDrillQuestion() {
@@ -3620,6 +4198,7 @@
       const q = drillQuestions[drillIndex];
       if (!q) return;
 
+      markDrillQuestionAsUsed(q);
       const existingRecord = drillAnsweredMap[drillIndex];
 
       let optionsHtml = '';
@@ -3665,7 +4244,7 @@
 
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-bold text-blue-600 uppercase">Drill ${drillIndex + 1}/${drillQuestions.length} (Acak)</span>
+          <span class="text-xs font-bold text-blue-600 uppercase">Drill ${drillIndex + 1}/${drillQuestions.length} (Rotasi Acak)</span>
           <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase shrink-0">${q.type}</span>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words text-justify">${q.question}</div>
@@ -3673,7 +4252,7 @@
         ${feedbackHtml}
         <div class="flex justify-between items-center pt-4 border-t border-slate-200 gap-2">
           <button onclick="navigateDrill(-1)" ${drillIndex === 0 ? 'disabled' : ''} class="text-xs font-bold text-slate-500 hover:text-slate-800 disabled:opacity-30 py-1">Sebelumnya</button>
-          <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700 py-1">Soal Acak Berikutnya →</button>
+          <button onclick="navigateDrill(1)" class="text-xs font-bold text-blue-600 hover:text-blue-700 py-1">Soal Berikutnya →</button>
         </div>
       `;
       lucide.createIcons();
@@ -3817,8 +4396,7 @@
     }
 
     function getSwScriptContent() {
-      return `// Ubah versi cache (v1 -> v2 -> v3) setiap kali melakukan update besar pada kode
-const CACHE_NAME = 'pejuang-nip-v1';
+      return `const CACHE_NAME = 'pejuang-nip-v2';
 
 const CORE_ASSETS = [
   './',
@@ -3828,34 +4406,27 @@ const CORE_ASSETS = [
   './icon-512.png'
 ];
 
-// 1. Tahap Install: Simpan aset inti ke cache
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(CORE_ASSETS))
-      .catch((err) => console.warn('Gagal cache aset awal:', err))
+      .catch(() => {})
   );
 });
 
-// 2. Tahap Activate: Hapus cache versi lama
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((oldKey) => caches.delete(oldKey))
+        keys.filter((key) => key !== CACHE_NAME).map((oldKey) => caches.delete(oldKey))
       ))
       .then(() => self.clients.claim())
   );
 });
 
-// 3. Tahap Fetch: Ambil dari internet dulu, gunakan cache jika offline
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-
-  // Abaikan request API eksternal agar tidak di-cache
   if (event.request.url.includes('googleapis.com')) return;
 
   event.respondWith(
@@ -3971,9 +4542,10 @@ self.addEventListener('fetch', (event) => {
       const stringManifest = JSON.stringify(manifest, null, 2);
       const blob = new Blob([stringManifest], { type: 'application/manifest+json' });
       const manifestURL = URL.createObjectURL(blob);
-      document.querySelector('#manifest-placeholder').setAttribute('href', manifestURL);
+      const manifestPlaceholder = document.querySelector('#manifest-placeholder');
+      if (manifestPlaceholder) manifestPlaceholder.setAttribute('href', manifestURL);
 
-      if ('serviceWorker' in navigator) {
+      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         const swBlob = new Blob([getSwScriptContent()], { type: 'application/javascript' });
         const swUrl = URL.createObjectURL(swBlob);
         navigator.serviceWorker.register(swUrl).catch(() => {});
@@ -4065,13 +4637,22 @@ self.addEventListener('fetch', (event) => {
       }
     }
 
-    /* Initialize Application on Window Load */
-    window.onload = function() {
-      lucide.createIcons();
-      setupPWA();
+    function initPejuangNipApp() {
+      try {
+        if (typeof lucide !== 'undefined' && lucide.createIcons) {
+          lucide.createIcons();
+        }
+      } catch (e) {}
       selectLesson(0);
       setDrillCategory('all');
-    };
+      setupPWA().catch(() => {});
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPejuangNipApp);
+    } else {
+      initPejuangNipApp();
+    }
   </script>
 </body>
 </html>
