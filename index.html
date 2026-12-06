@@ -630,6 +630,11 @@
                   <span>Reset</span>
                 </button>
 
+                <div id="drill-timer-badge" class="h-10 flex items-center justify-center space-x-1.5 bg-blue-50/90 border border-blue-200/90 text-blue-900 rounded-xl px-3 text-xs font-extrabold shrink-0" title="Waktu pengerjaan soal saat ini">
+                  <i data-lucide="timer" class="w-3.5 h-3.5 text-blue-600 shrink-0"></i>
+                  <span id="drill-question-timer" class="font-mono tracking-wider">00:00</span>
+                </div>
+
                 <div class="h-10 flex items-center justify-center space-x-2.5 bg-slate-50 border border-slate-200/90 rounded-xl px-3.5 text-xs font-extrabold shrink-0">
                   <span class="text-emerald-700 flex items-center space-x-1" title="Jumlah Benar">
                     <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
@@ -5069,6 +5074,9 @@
     let drillCorrectCount = 0;
     let drillWrongCount = 0;
     let drillAnsweredMap = {};
+    let drillTimerInterval = null;
+    let drillElapsedSeconds = 0;
+    let drillQuestionTimers = {};
     let deferredPrompt = null;
 
     let currentLessonIdx = 0;
@@ -6063,6 +6071,66 @@
       if (wrongEl) wrongEl.textContent = String(drillWrongCount);
     }
 
+    function formatDrillDuration(totalSec) {
+      const safeSec = Math.max(0, Math.floor(totalSec || 0));
+      const mins = Math.floor(safeSec / 60);
+      const secs = safeSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateDrillTimerDisplay() {
+      const timerEl = document.getElementById('drill-question-timer');
+      const badgeEl = document.getElementById('drill-timer-badge');
+      if (timerEl) {
+        timerEl.textContent = formatDrillDuration(drillElapsedSeconds);
+      }
+      if (badgeEl) {
+        const isDone = !!drillAnsweredMap[drillIndex];
+        badgeEl.className = isDone
+          ? "h-10 flex items-center justify-center space-x-1.5 bg-slate-100 border border-slate-300 text-slate-700 rounded-xl px-3 text-xs font-extrabold shrink-0"
+          : "h-10 flex items-center justify-center space-x-1.5 bg-blue-50/90 border border-blue-200/90 text-blue-900 rounded-xl px-3 text-xs font-extrabold shrink-0";
+      }
+    }
+
+    function stopDrillQuestionTimer() {
+      if (drillTimerInterval) {
+        clearInterval(drillTimerInterval);
+        drillTimerInterval = null;
+      }
+      drillQuestionTimers[drillIndex] = drillElapsedSeconds;
+      updateDrillTimerDisplay();
+    }
+
+    function startDrillQuestionTimer(resetElapsed = true) {
+      if (drillTimerInterval) {
+        clearInterval(drillTimerInterval);
+        drillTimerInterval = null;
+      }
+
+      if (resetElapsed) {
+        drillElapsedSeconds = 0;
+        drillQuestionTimers[drillIndex] = 0;
+      } else {
+        drillElapsedSeconds = drillQuestionTimers[drillIndex] || 0;
+      }
+
+      updateDrillTimerDisplay();
+
+      if (drillAnsweredMap[drillIndex]) {
+        return;
+      }
+
+      drillTimerInterval = setInterval(() => {
+        if (drillAnsweredMap[drillIndex]) {
+          stopDrillQuestionTimer();
+          return;
+        }
+        drillElapsedSeconds += 1;
+        drillQuestionTimers[drillIndex] = drillElapsedSeconds;
+        updateDrillTimerDisplay();
+      }, 1000);
+    }
+
     function markDrillQuestionAsUsed(q) {
       if (!q || q.id === undefined) return;
       const usedIds = loadUsedQuestionIds();
@@ -6088,8 +6156,11 @@
       drillCorrectCount = 0;
       drillWrongCount = 0;
       drillAnsweredMap = {};
+      drillQuestionTimers = {};
+      drillElapsedSeconds = 0;
       updateDrillScoreboard();
       renderDrillQuestion();
+      startDrillQuestionTimer(true);
     }
 
     function resetDrillSession() {
@@ -6157,7 +6228,10 @@
       box.innerHTML = `
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-blue-600 uppercase">Drill Kilat</span>
-          <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase shrink-0">${q.type}</span>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="text-[11px] font-mono font-bold text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded-full" title="Durasi pengerjaan soal ini">⏱ ${formatDrillDuration(existingRecord ? (existingRecord.durationSec ?? drillQuestionTimers[drillIndex] ?? 0) : drillElapsedSeconds)}</span>
+            <span class="text-[11px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full uppercase">${q.type}</span>
+          </div>
         </div>
         <div class="text-xs sm:text-sm font-semibold text-slate-900 leading-relaxed whitespace-pre-line break-words text-justify">${q.question}</div>
         <div class="space-y-2 pt-2">${optionsHtml}</div>
@@ -6173,6 +6247,9 @@
     function checkDrillAnswer(chosenIdx) {
       if (drillAnsweredMap[drillIndex]) return;
 
+      stopDrillQuestionTimer();
+      const durationSec = drillElapsedSeconds;
+
       const q = drillQuestions[drillIndex];
       const feedback = document.getElementById('drill-feedback');
       feedback.classList.remove('hidden');
@@ -6186,18 +6263,18 @@
           playBeep(850, 0.1);
           drillCorrectCount++;
           const fClass = "bg-emerald-50 border border-emerald-200 text-emerald-900";
-          const fContent = `<strong>Tepat Sekali!</strong> Jawaban Anda benar (+5).<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
+          const fContent = `<strong>Tepat Sekali!</strong> Jawaban Anda benar (+5) dalam <strong>${formatDrillDuration(durationSec)}</strong>.<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
           feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
           feedback.innerHTML = fContent;
-          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: true, feedbackClass: fClass, feedbackContent: fContent };
+          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: true, durationSec, feedbackClass: fClass, feedbackContent: fContent };
         } else {
           playBeep(320, 0.15, 'sawtooth');
           drillWrongCount++;
           const fClass = "bg-red-50 border border-red-200 text-red-900";
-          const fContent = `<strong>Kurang Tepat.</strong> Kunci yang benar adalah pilihan <strong>${String.fromCharCode(65 + q.correct)}</strong>.<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
+          const fContent = `<strong>Kurang Tepat.</strong> Waktu pengerjaan: <strong>${formatDrillDuration(durationSec)}</strong>. Kunci yang benar adalah pilihan <strong>${String.fromCharCode(65 + q.correct)}</strong>.<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
           feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
           feedback.innerHTML = fContent;
-          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: false, feedbackClass: fClass, feedbackContent: fContent };
+          drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: false, durationSec, feedbackClass: fClass, feedbackContent: fContent };
         }
       } else {
         playBeep(750, 0.08);
@@ -6209,14 +6286,15 @@
           drillWrongCount++;
         }
         const fClass = "bg-blue-50 border border-blue-200 text-blue-900";
-        const fContent = `<strong>Pilihan Diterima.</strong> Anda memperoleh bobot <strong>${bobot} dari 5 poin</strong>.<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
+        const fContent = `<strong>Pilihan Diterima.</strong> Waktu pengerjaan: <strong>${formatDrillDuration(durationSec)}</strong>. Anda memperoleh bobot <strong>${bobot} dari 5 poin</strong>.<br><span class="mt-1 block">${q.explanation.replace(/\n/g, '<br>')}</span>`;
         feedback.className = `mt-4 p-4 rounded-xl text-xs leading-relaxed break-words text-justify ${fClass}`;
         feedback.innerHTML = fContent;
-        drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: isMaxWeight, feedbackClass: fClass, feedbackContent: fContent };
+        drillAnsweredMap[drillIndex] = { chosenIdx, isCorrect: isMaxWeight, durationSec, feedbackClass: fClass, feedbackContent: fContent };
       }
 
       updateDrillScoreboard();
       renderDrillQuestion();
+      updateDrillTimerDisplay();
     }
 
     function navigateDrill(step) {
@@ -6225,6 +6303,7 @@
       if (next >= 0 && next < drillQuestions.length) {
         drillIndex = next;
         renderDrillQuestion();
+        startDrillQuestionTimer(!drillAnsweredMap[drillIndex]);
       }
     }
 
